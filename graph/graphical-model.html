@@ -1,0 +1,1137 @@
+
+<!DOCTYPE html>
+
+
+<html lang="ko" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>11장. 부분상관 네트워크 — 통증, 기능, 우울은 서로 어떻게 연결되는가 &#8212; 재활 데이터 분석 I</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=27851fe8" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=ae323b5b"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = '표시하려면 클릭';</script>
+    <script>let toggleHintHide = '숨기려면 클릭';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../_static/translations.js?v=e33e7ba0"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'graph/graphical-model';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/custom.js?v=be83e09b"></script>
+    <link rel="index" title="색인" href="../genindex.html" />
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="연구" href="../research/index.html" />
+    <link rel="prev" title="그래프 모형" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="ko"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">재활 데이터 분석 I</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../knee.html">무릎 골관절염 — 어떤 질환인가</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../data/index.html">데이터</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../data/data-and-measures.html">1장. 데이터와 측정</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/multiple-imputation.html">2장. 결측의 다중 대체</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../regression/index.html">회귀</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../regression/structure-and-symptoms.html">3장. 구조와 증상</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../regression/logistic-regression.html">4장. 로지스틱 회귀</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../longitudinal/index.html">종단 분석</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../longitudinal/pain-trajectories.html">5장. 통증의 궤적</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../survival/index.html">생존 분석</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../survival/time-to-replacement.html">6장. 인공관절 치환술까지의 시간</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../survival/competing-risks.html">7장. 경쟁 위험</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../causal/index.html">인과 추론</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../causal/activity-and-pain.html">8장. 신체활동과 통증</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal/propensity-score.html">9장. 성향점수</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal/causal-ml.html">10장. 인과 머신러닝</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">그래프 모형</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">11장. 부분상관 네트워크</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../research/index.html">연구</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../research/joint-model.html">A장. 결합모형과 동적 예측</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../research/su-normal-joint-model.html">B장. 기능 궤적과 치환술 시간의 SU정규 결합모형</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../research/nonparanormal.html">C장. Nonparanormal 그래프 모형</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/pilsunchoi/rehab-data-analysis" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="소스 저장소"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="이 페이지 다운로드">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/graph/graphical-model.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="소스 파일 다운로드"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="PDF로 인쇄"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="전체 화면으로보기"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>11장. 부분상관 네트워크 — 통증, 기능, 우울은 서로 어떻게 연결되는가</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> 내용 </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-i">11.1 질문과 데이터</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-i-1">11.1.1 상관은 다른 변수를 거친 것일 수 있다</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-i-2">11.1.2 데이터</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-ii">11.2 부분상관</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-ii-1">11.2.1 정의</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-ii-2">11.2.2 변수 셋의 예</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-iii">11.3 정밀도 행렬</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-iii-1">11.3.1 역행렬 하나로 모든 부분상관을 구한다</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-iii-2">11.3.2 0인 원소와 조건부 독립</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-iv">11.4 정규 그래프 모형</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-iv-1">11.4.1 그래프</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-iv-2">11.4.2 표본에서의 추정</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-v">11.5 그래프 라쏘</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-v-1">11.5.1 벌점을 준 추정</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-v-2">11.5.2 벌점의 크기를 고르기</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-v-3">11.5.3 표본이 작을 때</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-vi">11.6 그래프를 읽는 법</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-vi-1">11.6.1 두 그래프</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-vi-2">11.6.2 읽을 때의 규칙</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-vii">11.7 노드를 고르는 일</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-vii-1">11.7.1 거의 같은 것을 측정하는 노드</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-vii-2">11.7.2 그래프는 노드 집합에 대한 진술이다</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-viii">11.8 해석</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-viii-1">11.8.1 엣지는 인과가 아니다</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-viii-2">11.8.2 조건으로 두어서 생기는 엣지</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-viii-3">11.8.3 이 그래프가 말해 주는 것</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-ix">11.9 (선택) 가정의 점검</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-ix-1">11.9.1 정규 가정</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-ix-2">11.9.2 엣지의 안정성</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-x">11.10 이 방법을 사용한 연구</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id32">참고문헌</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="graph-1">
+<span id="id1"></span><h1>11장. 부분상관 네트워크 — 통증, 기능, 우울은 서로 어떻게 연결되는가<a class="headerlink" href="#graph-1" title="Link to this heading">#</a></h1>
+<p>지금까지의 장은 결과 변수 하나를 정하고 그것을 다른 변수로 설명했다. 통증을 구조 손상으로, 치환술(total knee replacement)을 기능으로, 통증을 운동으로 설명하는 식이다. 재활에서 다루는 변수들은 그렇게 한 방향으로만 놓이지 않는다. 통증은 기능을 떨어뜨리고, 기능이 떨어지면 활동이 줄고, 활동이 줄면 체중이 늘고, 체중은 다시 무릎에 부담을 준다. 우울은 이 모든 것과 얽혀 있다. 어느 하나를 결과로 정하지 않고 여러 변수 사이의 관계를 한꺼번에 보려면 다른 도구가 필요하다.</p>
+<p>이 장은 그 도구로 그래프 모형(graphical model)을 소개한다. 변수를 점(노드)으로, 두 변수 사이의 관계를 선(엣지, edge)으로 나타낸다. 핵심은 엣지가 무엇을 뜻하는지다. 두 변수가 상관되어 있다는 것만으로는 엣지를 긋지 않는다. 나머지 변수를 모두 조건으로 둔 뒤에도 남는 연관이 있을 때만 엣지를 긋는다. 그 연관을 측정하는 것이 부분상관(partial correlation)이다. 부분상관의 정의(<a class="reference internal" href="#graph-1-ii"><span class="std std-ref">11.2절</span></a>), 그것을 한꺼번에 구하는 정밀도 행렬(<a class="reference internal" href="#graph-1-iii"><span class="std std-ref">11.3절</span></a>), 부분상관으로 그린 그래프와 그 검정(<a class="reference internal" href="#graph-1-iv"><span class="std std-ref">11.4절</span></a>), 약한 엣지를 0으로 만드는 그래프 라쏘(<a class="reference internal" href="#graph-1-v"><span class="std std-ref">11.5절</span></a>), 그래프를 읽는 법(<a class="reference internal" href="#graph-1-vi"><span class="std std-ref">11.6절</span></a>), 노드를 고르는 일이 결과를 어떻게 바꾸는지(<a class="reference internal" href="#graph-1-vii"><span class="std std-ref">11.7절</span></a>)의 순서로 간다.</p>
+<section id="graph-1-i">
+<span id="id2"></span><h2>11.1 질문과 데이터<a class="headerlink" href="#graph-1-i" title="Link to this heading">#</a></h2>
+<section id="graph-1-i-1">
+<span id="id3"></span><h3>11.1.1 상관은 다른 변수를 거친 것일 수 있다<a class="headerlink" href="#graph-1-i-1" title="Link to this heading">#</a></h3>
+<p><a class="reference internal" href="../regression/structure-and-symptoms.html#regression-1"><span class="std std-ref">3장</span></a>은 X선의 구조 손상(KL 등급)과 통증의 상관이 약하다는 것을 보였다. 약하지만 0은 아니다. 그 상관은 무엇을 거쳐 생기는가. 구조 손상이 직접 통증을 만든다면, 다른 조건이 모두 같은 두 사람 가운데 손상이 큰 쪽이 더 아플 것이다. 구조 손상이 기능을 떨어뜨리고 기능이 떨어진 사람이 통증을 더 보고하는 것이라면, 기능이 같은 두 사람 사이에서는 손상과 통증이 무관할 것이다. 두 경우에 손상과 통증의 상관은 같을 수 있다. 둘을 구분하려면 기능을 조건으로 둔 뒤의 연관을 보아야 한다.</p>
+<p>변수가 셋이면 조건으로 둘 변수가 하나다. 변수가 13개이면 두 변수의 쌍이 78개이고, 쌍마다 나머지 11개를 조건으로 둔 연관을 물을 수 있다. 그래프 모형은 이 78개의 질문에 한꺼번에 답하고 그 답을 그림 하나로 요약한다.</p>
+</section>
+<section id="graph-1-i-2">
+<span id="id4"></span><h3>11.1.2 데이터<a class="headerlink" href="#graph-1-i-2" title="Link to this heading">#</a></h3>
+<p>데이터는 OAI의 기준 방문이다. 사람 하나가 한 행이므로 <a class="reference internal" href="../regression/structure-and-symptoms.html#regression-1"><span class="std std-ref">3장</span></a>과 <a class="reference internal" href="../longitudinal/pain-trajectories.html#longitudinal-1"><span class="std std-ref">5장</span></a>에서 다룬 군집(cluster)의 문제는 없다. 무릎마다 측정한 값은 두 무릎 가운데 나쁜 쪽을 쓰고, KL 등급은 높은 쪽을 사용한다. 노드는 13개다. 무릎의 증상(WOMAC 통증, 기능, 뻣뻣함, KOOS 삶의 질), 심리(CES-D), 전반적 건강(SF-12의 신체와 정신 요약 점수, BMI), 활동과 수행(PASE 총점, 20m 보행 속도, 의자에서 다섯 번 일어서는 속도), 구조(KL 등급), 나이다. 척도의 뜻은 <a class="reference internal" href="../data/data-and-measures.html#data-1-iii"><span class="std std-ref">1.3절</span></a>에 있다. 노드가 모두 관측된 4,177명을 사용한다.</p>
+<p>표 11-1은 노드마다 평균, 표준편차, 가장 낮은 값에 있는 사람의 비율을 제시한 것이다. 마지막 열은 그 척도에서 값이 클수록 상태가 나쁜지를 적었다. 엣지의 부호를 해석할 때 필요하다.</p>
+<p><strong>표 11-1. 노드의 분포 (기준 방문)</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>노드</p></th>
+<th class="head text-right"><p>평균</p></th>
+<th class="head text-right"><p>표준편차</p></th>
+<th class="head text-right"><p>최저값의 비율(%)</p></th>
+<th class="head text-left"><p>값이 클수록</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>WOMAC 통증</p></td>
+<td class="text-right"><p>3.3</p></td>
+<td class="text-right"><p>3.6</p></td>
+<td class="text-right"><p>28.7</p></td>
+<td class="text-left"><p>나쁨</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>WOMAC 기능</p></td>
+<td class="text-right"><p>10.0</p></td>
+<td class="text-right"><p>11.5</p></td>
+<td class="text-right"><p>24.7</p></td>
+<td class="text-left"><p>나쁨</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>WOMAC 뻣뻣함</p></td>
+<td class="text-right"><p>1.9</p></td>
+<td class="text-right"><p>1.7</p></td>
+<td class="text-right"><p>29.7</p></td>
+<td class="text-left"><p>나쁨</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>KOOS 삶의 질</p></td>
+<td class="text-right"><p>68.3</p></td>
+<td class="text-right"><p>21.9</p></td>
+<td class="text-right"><p>0.4</p></td>
+<td class="text-left"><p>좋음</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>CES-D</p></td>
+<td class="text-right"><p>6.4</p></td>
+<td class="text-right"><p>6.8</p></td>
+<td class="text-right"><p>12.8</p></td>
+<td class="text-left"><p>나쁨</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>SF-12 신체</p></td>
+<td class="text-right"><p>49.5</p></td>
+<td class="text-right"><p>8.7</p></td>
+<td class="text-right"><p>0.0</p></td>
+<td class="text-left"><p>좋음</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>SF-12 정신</p></td>
+<td class="text-right"><p>53.7</p></td>
+<td class="text-right"><p>7.9</p></td>
+<td class="text-right"><p>0.0</p></td>
+<td class="text-left"><p>좋음</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>BMI</p></td>
+<td class="text-right"><p>28.5</p></td>
+<td class="text-right"><p>4.8</p></td>
+<td class="text-right"><p>0.0</p></td>
+<td class="text-left"><p></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>PASE</p></td>
+<td class="text-right"><p>162.8</p></td>
+<td class="text-right"><p>81.0</p></td>
+<td class="text-right"><p>0.1</p></td>
+<td class="text-left"><p>활동적</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>보행 속도</p></td>
+<td class="text-right"><p>1.3</p></td>
+<td class="text-right"><p>0.2</p></td>
+<td class="text-right"><p>0.0</p></td>
+<td class="text-left"><p>좋음</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>의자 일어서기</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>0.2</p></td>
+<td class="text-right"><p>0.0</p></td>
+<td class="text-left"><p>좋음</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>KL 등급</p></td>
+<td class="text-right"><p>1.6</p></td>
+<td class="text-right"><p>1.3</p></td>
+<td class="text-right"><p>28.5</p></td>
+<td class="text-left"><p>나쁨</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>나이</p></td>
+<td class="text-right"><p>61.0</p></td>
+<td class="text-right"><p>9.1</p></td>
+<td class="text-right"><p>1.5</p></td>
+<td class="text-left"><p></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>표에서 WOMAC의 세 점수는 가장 낮은 값인 0점에 많은 사람이 몰려 있다. 통증이 0점인 사람이 29%다. <a class="reference internal" href="../data/data-and-measures.html#data-1"><span class="std std-ref">1장</span></a>에서 본 바닥 효과(floor effect)다. 이 장의 방법은 변수들이 다변량 정규분포를 따른다고 가정하므로 이 분포는 가정에 맞지 않는다. 그 영향은 <a class="reference internal" href="#graph-1-ix"><span class="std std-ref">11.9절</span></a>에서 점검한다. 변수마다 단위가 다르므로 아래의 계산은 모두 상관행렬에서 출발한다.</p>
+</section>
+</section>
+<section id="graph-1-ii">
+<span id="id5"></span><h2>11.2 부분상관<a class="headerlink" href="#graph-1-ii" title="Link to this heading">#</a></h2>
+<section id="graph-1-ii-1">
+<span id="id6"></span><h3>11.2.1 정의<a class="headerlink" href="#graph-1-ii-1" title="Link to this heading">#</a></h3>
+<p>두 변수 <span class="math notranslate nohighlight">\(X_j\)</span>, <span class="math notranslate nohighlight">\(X_k\)</span>와 조건으로 둘 변수들의 벡터 <span class="math notranslate nohighlight">\(Z\)</span>가 있다. <span class="math notranslate nohighlight">\(X_j\)</span>를 <span class="math notranslate nohighlight">\(Z\)</span>에 회귀한 잔차를 <span class="math notranslate nohighlight">\(e_j\)</span>, <span class="math notranslate nohighlight">\(X_k\)</span>를 <span class="math notranslate nohighlight">\(Z\)</span>에 회귀한 잔차를 <span class="math notranslate nohighlight">\(e_k\)</span>라 하자. 잔차는 그 변수에서 <span class="math notranslate nohighlight">\(Z\)</span>로 설명되는 부분을 뺀 나머지다. 두 잔차의 상관이 <span class="math notranslate nohighlight">\(Z\)</span>를 조건으로 둔 <span class="math notranslate nohighlight">\(X_j\)</span>와 <span class="math notranslate nohighlight">\(X_k\)</span>의 부분상관이다.</p>
+<div class="math notranslate nohighlight">
+\[\rho_{jk \cdot Z} = \mathrm{Cor}(e_j, e_k), \qquad e_j = X_j - \hat E[X_j \mid Z], \quad e_k = X_k - \hat E[X_k \mid Z]\]</div>
+<p><span class="math notranslate nohighlight">\(Z\)</span>가 변수 하나일 때는 세 상관으로 바로 쓸 수 있다.</p>
+<div class="math notranslate nohighlight">
+\[\rho_{jk \cdot z} = \frac{\rho_{jk} - \rho_{jz}\rho_{kz}}{\sqrt{(1 - \rho_{jz}^2)(1 - \rho_{kz}^2)}}\]</div>
+<p>분자가 이 식의 뜻을 보여 준다. 두 변수의 상관 <span class="math notranslate nohighlight">\(\rho_{jk}\)</span>에서, 둘이 각각 <span class="math notranslate nohighlight">\(z\)</span>와 상관되어 있어서 생기는 몫 <span class="math notranslate nohighlight">\(\rho_{jz}\rho_{kz}\)</span>를 뺀다. <span class="math notranslate nohighlight">\(j\)</span>와 <span class="math notranslate nohighlight">\(k\)</span>의 상관이 모두 <span class="math notranslate nohighlight">\(z\)</span>를 거친 것이면 분자가 0이 된다.</p>
+<p>부분상관은 회귀 계수와 동일한 정보를 담는다. <span class="math notranslate nohighlight">\(X_j\)</span>를 <span class="math notranslate nohighlight">\(X_k\)</span>와 <span class="math notranslate nohighlight">\(Z\)</span>에 회귀했을 때 <span class="math notranslate nohighlight">\(X_k\)</span>의 계수가 0이면 부분상관도 0이고, 부호도 같다. <a class="reference internal" href="../causal/activity-and-pain.html#causal-1-ii"><span class="std std-ref">8.2절</span></a>에서 PASE의 계수가 통제 변수를 늘릴수록 0으로 간 것을 부분상관으로 다시 말하면, 우울과 동반질환을 조건으로 둔 PASE와 통증의 부분상관이 0에 가깝다는 것이다. 차이는 대칭성이다. 회귀 계수는 어느 쪽을 결과로 두는지에 따라 값이 달라지지만 부분상관은 두 변수에 대칭이다.</p>
+</section>
+<section id="graph-1-ii-2">
+<span id="id7"></span><h3>11.2.2 변수 셋의 예<a class="headerlink" href="#graph-1-ii-2" title="Link to this heading">#</a></h3>
+<p>통증, KL 등급, 기능 셋으로 계산해 본다. 통증과 KL 등급의 상관은 0.26이다. 통증과 기능의 상관은 0.85, KL 등급과 기능의 상관은 0.28이다. 통증을 기능에 회귀한 잔차와 KL 등급을 기능에 회귀한 잔차의 상관을 구하면 0.05이다. 위의 식에 세 상관을 넣어도 같은 값 0.05가 나온다.</p>
+<p>통증과 KL 등급의 상관 0.26 가운데 기능을 조건으로 두고 남는 것은 0.05이다. 기능이 같은 사람들 사이에서는 X선 손상이 큰 사람이 통증을 더 보고하는 정도가 그만큼 약하다는 뜻이다. 이 결과를 “구조 손상은 통증에 직접 영향을 주지 않는다”로 해석할 수는 없다. 그 이유는 <a class="reference internal" href="#graph-1-vii"><span class="std std-ref">11.7절</span></a>과 <a class="reference internal" href="#graph-1-viii"><span class="std std-ref">11.8절</span></a>에서 다룬다.</p>
+</section>
+</section>
+<section id="graph-1-iii">
+<span id="id8"></span><h2>11.3 정밀도 행렬<a class="headerlink" href="#graph-1-iii" title="Link to this heading">#</a></h2>
+<section id="graph-1-iii-1">
+<span id="id9"></span><h3>11.3.1 역행렬 하나로 모든 부분상관을 구한다<a class="headerlink" href="#graph-1-iii-1" title="Link to this heading">#</a></h3>
+<p>변수가 13개이면 쌍 78개마다 회귀를 두 번씩 해야 한다. 그럴 필요가 없다. 공분산 행렬의 역행렬에 모든 부분상관이 들어 있다. 공분산 행렬을 <span class="math notranslate nohighlight">\(\Sigma\)</span>, 그 역행렬을 <span class="math notranslate nohighlight">\(\Theta = \Sigma^{-1}\)</span>라 하고 <span class="math notranslate nohighlight">\(\Theta\)</span>의 원소를 <span class="math notranslate nohighlight">\(\theta_{jk}\)</span>라 하면, 나머지 변수를 모두 조건으로 둔 <span class="math notranslate nohighlight">\(j\)</span>와 <span class="math notranslate nohighlight">\(k\)</span>의 부분상관은 다음과 같다.</p>
+<div class="math notranslate nohighlight">
+\[\rho_{jk \cdot \mathrm{rest}} = -\frac{\theta_{jk}}{\sqrt{\theta_{jj}\theta_{kk}}}\]</div>
+<p><span class="math notranslate nohighlight">\(\Theta\)</span>를 정밀도 행렬(precision matrix)이라 한다. 대각 원소 <span class="math notranslate nohighlight">\(\theta_{jj}\)</span>는 <span class="math notranslate nohighlight">\(X_j\)</span>를 나머지 모든 변수에 회귀한 잔차 분산의 역수다. 비대각 원소 <span class="math notranslate nohighlight">\(\theta_{jk}\)</span>는 그 회귀에서 <span class="math notranslate nohighlight">\(X_k\)</span>의 계수에 비례한다. 그래서 정밀도 행렬의 한 행은 그 변수를 나머지에 회귀한 결과를 담고 있고, 행렬 전체는 13개의 회귀를 한꺼번에 담고 있다. 부호가 음인 것에 주의한다. <span class="math notranslate nohighlight">\(\theta_{jk}\)</span>가 음수이면 부분상관이 양수다.</p>
+<p>R에서는 두 줄이다. <code class="docutils literal notranslate"><span class="pre">R</span></code>은 상관행렬이다.</p>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">Theta</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">solve</span><span class="p">(</span><span class="n">R</span><span class="p">)</span>
+<span class="n">partial</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="o">-</span><span class="nf">cov2cor</span><span class="p">(</span><span class="n">Theta</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="graph-1-iii-2">
+<span id="id10"></span><h3>11.3.2 0인 원소와 조건부 독립<a class="headerlink" href="#graph-1-iii-2" title="Link to this heading">#</a></h3>
+<p>변수들이 다변량 정규분포를 따르면 <span class="math notranslate nohighlight">\(\theta_{jk} = 0\)</span>은 조건부 독립(conditional independence)과 같다(Lauritzen, 1996).</p>
+<div class="math notranslate nohighlight">
+\[\theta_{jk} = 0 \iff X_j \perp X_k \mid X_{\mathrm{rest}}\]</div>
+<p>나머지 변수의 값을 알고 나면 <span class="math notranslate nohighlight">\(X_k\)</span>가 <span class="math notranslate nohighlight">\(X_j\)</span>에 대해 더 알려 주는 것이 없다는 뜻이다. 정규분포가 아니면 부분상관이 0이라는 것은 선형 관계가 남지 않았다는 뜻일 뿐이고, 비선형 의존은 남아 있을 수 있다.</p>
+<p>상관행렬과 정밀도 행렬은 서로 다른 질문에 답한다. 상관행렬의 원소가 0이면 두 변수가 주변적으로 무관하고, 정밀도 행렬의 원소가 0이면 조건부로 무관하다. 한쪽이 0이라고 다른 쪽이 0이 되지 않는다. 상관은 있는데 부분상관이 0일 수 있고(제3의 변수를 거친 연관), 상관은 0에 가까운데 부분상관이 클 수도 있다(<a class="reference internal" href="#graph-1-iv-2"><span class="std std-ref">11.4.2절</span></a>의 예).</p>
+</section>
+</section>
+<section id="graph-1-iv">
+<span id="id11"></span><h2>11.4 정규 그래프 모형<a class="headerlink" href="#graph-1-iv" title="Link to this heading">#</a></h2>
+<section id="graph-1-iv-1">
+<span id="id12"></span><h3>11.4.1 그래프<a class="headerlink" href="#graph-1-iv-1" title="Link to this heading">#</a></h3>
+<p>정규 그래프 모형(Gaussian graphical model)은 정밀도 행렬의 0이 아닌 원소를 엣지로 그린 것이다. 노드는 변수이고, <span class="math notranslate nohighlight">\(\theta_{jk} \ne 0\)</span>이면 <span class="math notranslate nohighlight">\(j\)</span>와 <span class="math notranslate nohighlight">\(k\)</span> 사이에 엣지를 긋는다. 엣지가 없는 두 노드는 나머지를 조건으로 두면 독립이다. 엣지에는 방향이 없다. 부분상관이 대칭이기 때문이다.</p>
+<p>그래프에서 조건부 독립을 알아내는 규칙은 하나다. 두 노드 사이의 모든 경로가 어떤 노드 집합을 지나야 한다면, 그 집합을 조건으로 두었을 때 두 노드는 독립이다. 통증과 KL 등급 사이에 엣지가 없고 둘을 잇는 경로가 모두 기능을 지난다면, 기능을 알면 KL 등급은 통증에 대해 더 알려 주는 것이 없다.</p>
+</section>
+<section id="graph-1-iv-2">
+<span id="id13"></span><h3>11.4.2 표본에서의 추정<a class="headerlink" href="#graph-1-iv-2" title="Link to this heading">#</a></h3>
+<p>표본에서는 정밀도 행렬의 원소가 정확히 0으로 나오지 않는다. 가장 단순한 방법은 표본 상관행렬의 역행렬로 부분상관을 모두 구하고, 하나씩 0인지 검정하는 것이다. 표본 부분상관 <span class="math notranslate nohighlight">\(r\)</span>에 Fisher 변환을 하면 근사적으로 정규분포를 따른다. <span class="math notranslate nohighlight">\(n\)</span>은 표본 크기, <span class="math notranslate nohighlight">\(p\)</span>는 변수의 수다.</p>
+<div class="math notranslate nohighlight">
+\[z = \frac{1}{2}\log\frac{1 + r}{1 - r}, \qquad \sqrt{n - p - 1} \ z \ \sim \ N(0, 1)\]</div>
+<p><strong>표 11-2. 부분상관의 절대값이 큰 10쌍</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>두 노드</p></th>
+<th class="head text-right"><p>상관</p></th>
+<th class="head text-right"><p>부분상관</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>CES-D, SF-12 정신</p></td>
+<td class="text-right"><p>-0.70</p></td>
+<td class="text-right"><p>-0.73</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>WOMAC 통증, WOMAC 기능</p></td>
+<td class="text-right"><p>0.85</p></td>
+<td class="text-right"><p>0.57</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>SF-12 신체, SF-12 정신</p></td>
+<td class="text-right"><p>-0.13</p></td>
+<td class="text-right"><p>-0.39</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>WOMAC 기능, WOMAC 뻣뻣함</p></td>
+<td class="text-right"><p>0.76</p></td>
+<td class="text-right"><p>0.33</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>CES-D, SF-12 신체</p></td>
+<td class="text-right"><p>-0.21</p></td>
+<td class="text-right"><p>-0.31</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>PASE, 나이</p></td>
+<td class="text-right"><p>-0.33</p></td>
+<td class="text-right"><p>-0.27</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>KL 등급, 나이</p></td>
+<td class="text-right"><p>0.22</p></td>
+<td class="text-right"><p>0.26</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>WOMAC 기능, KOOS 삶의 질</p></td>
+<td class="text-right"><p>-0.73</p></td>
+<td class="text-right"><p>-0.25</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>보행 속도, 의자 일어서기</p></td>
+<td class="text-right"><p>0.40</p></td>
+<td class="text-right"><p>0.22</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>BMI, KL 등급</p></td>
+<td class="text-right"><p>0.25</p></td>
+<td class="text-right"><p>0.21</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>표 11-2는 78쌍 가운데 부분상관의 절대값이 큰 순서로 10쌍의 상관과 부분상관을 함께 제시한 것이다. 부분상관은 나머지 11개 노드를 모두 조건으로 둔 값이다.</p>
+<p>표에서 가장 굵은 연결은 같은 것을 다른 문항으로 측정하는 척도들 사이에 있다. CES-D와 SF-12 정신 점수의 부분상관은 -0.73, WOMAC 통증과 기능은 0.57이다. 통증과 기능의 상관은 0.85이지만 부분상관은 그보다 작다. 둘의 상관 가운데 일부는 뻣뻣함, 삶의 질과 함께 움직이는 몫이었다.</p>
+<p>상관보다 부분상관이 큰 쌍도 있다. 가장 두드러진 쌍은 SF-12 신체, SF-12 정신이며 상관은 -0.13, 부분상관은 -0.39이다. 조건으로 둔 변수가 두 변수와 서로 반대 방향으로 관련되어 있으면, 그 변수를 조건으로 두기 전에는 두 변수의 연관이 가려져 있다가 조건으로 두면 드러난다. SF-12의 신체 점수와 정신 점수가 그 예다. 두 점수는 같은 12문항에 서로 다른 가중치를 주어 만들고, 서로 상관이 낮아지도록 설계되어 있다. 우울 점수를 조건으로 두면 그 설계가 만든 음의 관계가 드러난다. 이 엣지는 사람의 신체 건강과 정신 건강 사이의 관계가 아니라 점수를 만드는 방식에서 온 것이다.</p>
+<p>78쌍을 하나씩 검정하면 5% 수준에서 0과 구분되는 것이 47쌍이고, 검정의 수를 Bonferroni 방법으로 보정해도 36쌍이다. 부분상관의 절대값이 0.1을 넘는 것은 24쌍이다. 유의한 쌍이 많은 것은 표본이 4,177명으로 크기 때문이다. 이 표본에서는 부분상관 0.030도 5% 수준에서 유의하다. 유의하다는 것과 크다는 것은 다르고, 엣지를 그을지를 유의성만으로 정하면 표본이 클수록 그래프가 빽빽해진다.</p>
+</section>
+</section>
+<section id="graph-1-v">
+<span id="id14"></span><h2>11.5 그래프 라쏘<a class="headerlink" href="#graph-1-v" title="Link to this heading">#</a></h2>
+<section id="graph-1-v-1">
+<span id="id15"></span><h3>11.5.1 벌점을 준 추정<a class="headerlink" href="#graph-1-v-1" title="Link to this heading">#</a></h3>
+<p>쌍마다 검정해서 엣지를 정하는 방법에는 두 가지 문제가 있다. 검정이 많아 기준을 정하기 어렵고, 표본이 작을 때는 표본 상관행렬의 역행렬 자체가 불안정하다. 변수의 수가 표본 크기에 가까워지면 역행렬의 원소가 크게 흔들리고, 변수가 표본보다 많으면 역행렬이 없다.</p>
+<p>그래프 라쏘(graphical lasso; Friedman et al., 2008)는 정밀도 행렬을 추정할 때 비대각 원소의 절대값에 벌점을 준다. 표본 공분산 행렬을 <span class="math notranslate nohighlight">\(S\)</span>라 하면 다음을 최대화한다.</p>
+<div class="math notranslate nohighlight">
+\[\hat\Theta_\lambda = \arg\max_{\Theta \succ 0} \left\lbrace \log\det\Theta - \mathrm{tr}(S\Theta) - \lambda \sum_{j \ne k} |\theta_{jk}| \right\rbrace\]</div>
+<p>앞의 두 항은 다변량 정규분포의 로그가능도다. 셋째 항이 벌점이다. 절대값에 주는 벌점은 작은 원소를 0에 가깝게 줄이는 데서 그치지 않고 정확히 0으로 만든다. 선형 회귀(linear regression)의 라쏘가 계수를 0으로 만드는 것과 같은 원리다. <span class="math notranslate nohighlight">\(\lambda\)</span>가 0이면 벌점이 없는 추정이고, <span class="math notranslate nohighlight">\(\lambda\)</span>가 커질수록 엣지가 줄어들어 충분히 크면 엣지가 하나도 남지 않는다. 추정과 엣지의 선택이 한 번에 이루어진다.</p>
+</section>
+<section id="graph-1-v-2">
+<span id="id16"></span><h3>11.5.2 벌점의 크기를 고르기<a class="headerlink" href="#graph-1-v-2" title="Link to this heading">#</a></h3>
+<p><span class="math notranslate nohighlight">\(\lambda\)</span>는 정보 기준으로 고른다. 여러 <span class="math notranslate nohighlight">\(\lambda\)</span>에서 피팅하고, 적합도와 엣지의 수를 함께 반영한 기준이 가장 작은 것을 고른다. 그래프 모형에서는 확장 베이즈 정보 기준(EBIC)을 흔히 사용한다(Chen and Chen, 2008; Foygel and Drton, 2010). <span class="math notranslate nohighlight">\(\ell\)</span>은 로그가능도, <span class="math notranslate nohighlight">\(|E|\)</span>는 0이 아닌 엣지의 수다.</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{EBIC}_\gamma = -2\ell(\hat\Theta_\lambda) + |E| \log n + 4\gamma |E| \log p, \qquad \ell(\Theta) = \frac{n}{2}\left\lbrace \log\det\Theta - \mathrm{tr}(S\Theta) \right\rbrace\]</div>
+<p>둘째 항까지가 보통의 BIC이고, 셋째 항은 후보가 되는 그래프의 수가 많다는 점을 반영해 엣지에 벌점을 더 준다. <span class="math notranslate nohighlight">\(\gamma\)</span>는 0에서 1 사이에서 정하며 0.5가 관행이다(Epskamp and Fried, 2018). <span class="math notranslate nohighlight">\(\gamma\)</span>가 클수록 성긴 그래프가 선택된다.</p>
+<p><strong>표 11-3. 벌점의 크기에 따른 엣지의 수와 EBIC (전체 표본)</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>λ</p></th>
+<th class="head text-right"><p>엣지의 수</p></th>
+<th class="head text-right"><p>로그가능도</p></th>
+<th class="head text-right"><p>EBIC</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>0.5000</p></td>
+<td class="text-right"><p>9</p></td>
+<td class="text-right"><p>-23,586</p></td>
+<td class="text-right"><p>47,293</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>0.1398</p></td>
+<td class="text-right"><p>40</p></td>
+<td class="text-right"><p>-17,571</p></td>
+<td class="text-right"><p>35,680</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>0.0339</p></td>
+<td class="text-right"><p>51</p></td>
+<td class="text-right"><p>-15,841</p></td>
+<td class="text-right"><p>32,369</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>0.0145</p></td>
+<td class="text-right"><p>58</p></td>
+<td class="text-right"><p>-15,658</p></td>
+<td class="text-right"><p>32,097</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>0.0082</p></td>
+<td class="text-right"><p>66</p></td>
+<td class="text-right"><p>-15,612</p></td>
+<td class="text-right"><p>32,112</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>0.0020</p></td>
+<td class="text-right"><p>71</p></td>
+<td class="text-right"><p>-15,580</p></td>
+<td class="text-right"><p>32,117</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>표 11-3은 <span class="math notranslate nohighlight">\(\lambda\)</span>를 0.5에서 0.002까지 40단계로 줄여 가며 피팅한 결과 가운데 일부다. 엣지의 수는 정밀도 행렬의 비대각 원소 가운데 0이 아닌 것의 수이고, EBIC가 가장 작은 행이 선택된 모형이다.</p>
+<p>표에서 <span class="math notranslate nohighlight">\(\lambda\)</span>가 작아질수록 엣지가 늘고 로그가능도가 커진다. EBIC는 <span class="math notranslate nohighlight">\(\lambda\)</span> = 0.0145에서 가장 작고, 이때 78쌍 가운데 58쌍에 엣지가 남는다. 벌점이 없는 추정과 비교하면 부분상관의 가장 큰 차이가 0.07이다. 표본이 4,177명이고 변수가 13개이므로 벌점이 없는 추정도 이미 안정적이고, 그래프 라쏘는 0에 가까운 엣지를 지우는 일만 한다.</p>
+</section>
+<section id="graph-1-v-3">
+<span id="id17"></span><h3>11.5.3 표본이 작을 때<a class="headerlink" href="#graph-1-v-3" title="Link to this heading">#</a></h3>
+<p>벌점이 왜 필요한지는 표본이 작을 때 드러난다. 전체 표본에서 무작위로 100명을 뽑아 벌점이 없는 추정과 그래프 라쏘를 각각 피팅하고, 전체 표본의 벌점 없는 추정을 기준값으로 삼아 비교한다. 이것을 100번 되풀이했다. 표 11-4는 그 평균이다. 첫 행은 78쌍의 부분상관이 기준값에서 벗어난 정도(평균제곱오차의 제곱근)이고, 둘째 행은 기준값의 절대값이 0.05보다 작은데 100명의 추정에서 0.15를 넘은 엣지의 수다. 없는 엣지를 있다고 그리게 되는 경우를 센 것이다.</p>
+<p><strong>표 11-4. 100명의 부분 표본에서 두 추정의 비교 (100회 반복의 평균)</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>지표</p></th>
+<th class="head text-right"><p>벌점 없는 추정</p></th>
+<th class="head text-right"><p>그래프 라쏘</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>부분상관의 오차(RMSE)</p></td>
+<td class="text-right"><p>0.105</p></td>
+<td class="text-right"><p>0.095</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>없는 엣지를 0.15 넘게 추정한 수</p></td>
+<td class="text-right"><p>7.0</p></td>
+<td class="text-right"><p>0.2</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>0이 아닌 엣지의 수</p></td>
+<td class="text-right"><p>78</p></td>
+<td class="text-right"><p>28.8</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>표에서 100명으로 추정하면 벌점이 없는 추정은 실제로는 0에 가까운 엣지 가운데 평균 7.0개를 0.15보다 크게 추정한다. 그래프 라쏘에서는 그 수가 0.2개다. 부분상관의 오차는 벌점 없는 추정이 0.105, 그래프 라쏘가 0.095이다. 그래프 라쏘가 남긴 엣지는 평균 29개다. 벌점은 표본이 감당할 수 있는 만큼만 엣지를 남긴다. 대가도 있다. 남은 엣지의 부분상관은 0 쪽으로 줄어들어 있고, 실제로 있는 약한 엣지는 지워진다. 그래프 라쏘로 그린 그래프에 엣지가 없다는 것은 그 표본으로는 엣지를 확인하지 못했다는 뜻이지 엣지가 없다는 증거가 아니다.</p>
+<p>재활 연구의 표본은 100명 안팎인 경우가 많고, 문항 수준으로 내려가면 노드가 수십 개가 된다. 그런 데이터에서 벌점 없이 그린 그래프는 표 11-4의 첫 열과 동일한 상태에 있다.</p>
+</section>
+</section>
+<section id="graph-1-vi">
+<span id="id18"></span><h2>11.6 그래프를 읽는 법<a class="headerlink" href="#graph-1-vi" title="Link to this heading">#</a></h2>
+<section id="graph-1-vi-1">
+<span id="id19"></span><h3>11.6.1 두 그래프<a class="headerlink" href="#graph-1-vi-1" title="Link to this heading">#</a></h3>
+<p>그림 11-1은 전체 표본의 두 그래프다. 왼쪽은 상관으로, 오른쪽은 그래프 라쏘가 추정한 부분상관으로 그렸다. 두 그래프 모두 절대값이 0.1 이상인 것만 선으로 그었고, 선의 굵기는 절대값에 비례한다. 실선은 양의 값, 점선은 음의 값이다. 노드는 원 위에 표 11-1의 순서대로 놓았다.</p>
+<figure class="align-default" id="id33">
+<img alt="그림 11-1. 상관 그래프와 부분상관 그래프 (절대값 0.1 이상인 엣지)" src="../_images/graphical-model-fig1-1.png" />
+<figcaption>
+<p><span class="caption-number">그림 10 </span><span class="caption-text"><strong>그림 11-1. 상관 그래프와 부분상관 그래프 (절대값 0.1 이상인 엣지)</strong></span><a class="headerlink" href="#id33" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>그림에서 상관 그래프는 78쌍 가운데 54쌍에 선이 있고, 부분상관 그래프는 24쌍에 선이 있다. 상관 그래프에서는 거의 모든 노드가 서로 이어져 있다. 무릎이 나쁜 사람은 통증, 기능, 삶의 질, 보행 속도가 함께 나쁘므로 이 변수들은 모두 서로 상관된다. 부분상관 그래프는 그 가운데 다른 노드를 거치지 않고 남는 연결만 보여 준다.</p>
+</section>
+<section id="graph-1-vi-2">
+<span id="id20"></span><h3>11.6.2 읽을 때의 규칙<a class="headerlink" href="#graph-1-vi-2" title="Link to this heading">#</a></h3>
+<p>부분상관 그래프를 볼 때 지킬 것은 넷이다.</p>
+<p>첫째, 엣지는 나머지 노드를 모두 조건으로 둔 연관이다. 통증과 기능 사이의 굵은 실선은 삶의 질, 우울, 보행 속도 등이 같은 사람들 사이에서도 통증이 높은 사람이 기능이 나쁘다는 뜻이다.</p>
+<p>둘째, 부호는 척도의 방향과 함께 해석한다. 표 11-1의 마지막 열에서 보듯 WOMAC과 CES-D는 클수록 나쁘고 KOOS 삶의 질과 SF-12는 클수록 좋다. WOMAC 기능과 KOOS 삶의 질 사이의 점선은 기능이 나쁜 사람이 삶의 질이 낮다는 뜻이며, 방향이 반대인 두 척도 사이의 음의 관계는 예상한 것이다.</p>
+<p>셋째, 노드의 위치와 노드 사이의 거리에는 뜻이 없다. 이 그림은 노드를 원 위에 정해진 순서로 놓았다. 네트워크 분석에서 흔히 쓰는 배치 알고리듬은 연결이 많은 노드를 가운데로 모으는데, 그 위치는 알고리듬과 난수에 따라 달라지고 그림을 그릴 때마다 바뀔 수 있다. 가까이 놓인 노드가 더 강하게 연결된 것이 아니다. 뜻이 있는 것은 엣지의 유무와 굵기와 부호뿐이다.</p>
+<p>넷째, 엣지가 많은 노드를 중요한 노드로 해석하지 않는다. 노드에 붙은 엣지의 수나 굵기의 합을 중심성이라 부르고 그 값이 큰 노드를 개입의 표적으로 해석하는 관행이 있다. 중심성은 어떤 노드를 그래프에 넣었는지에 따라 달라지고(<a class="reference internal" href="#graph-1-vii"><span class="std std-ref">11.7절</span></a>), 표본에 따라서도 크게 흔들린다. 이 장은 중심성을 계산하지 않는다.</p>
+</section>
+</section>
+<section id="graph-1-vii">
+<span id="id21"></span><h2>11.7 노드를 고르는 일<a class="headerlink" href="#graph-1-vii" title="Link to this heading">#</a></h2>
+<section id="graph-1-vii-1">
+<span id="id22"></span><h3>11.7.1 거의 같은 것을 측정하는 노드<a class="headerlink" href="#graph-1-vii-1" title="Link to this heading">#</a></h3>
+<p><a class="reference internal" href="#graph-1-ii-2"><span class="std std-ref">11.2.2절</span></a>에서 기능을 조건으로 두자 통증과 KL 등급의 연관이 거의 사라졌다. 그림 11-1의 부분상관 그래프에서도 통증과 KL 등급, 통증과 우울, 통증과 BMI 사이에는 선이 없다. 이것을 구조 손상, 우울, 체중이 통증과 직접 관련되지 않는다는 결과로 해석하기 전에 조건으로 둔 변수가 무엇인지를 보아야 한다.</p>
+<p>WOMAC의 통증, 기능, 뻣뻣함은 같은 설문의 세 부분이고 같은 무릎의 같은 시기에 대한 응답이다. 통증 문항은 걸을 때, 계단을 오를 때의 통증을 묻고, 기능 문항은 걷기와 계단 오르기가 얼마나 어려운지를 묻는다. 기능 점수를 조건으로 둔다는 것은 통증과 거의 같은 것을 측정하는 변수를 고정한다는 뜻이다. 그러고 나면 통증에 남는 변동은 기능 점수가 담지 못한 작은 몫뿐이고, 그 몫이 KL 등급이나 우울과 관련될 여지는 작다.</p>
+<p>노드를 바꾸어 다시 추정하면 이 점이 드러난다. 표 11-5는 통증과 다른 노드의 부분상관을 세 가지 노드 집합에서 구한 것이다. 첫째는 13개 노드 전부, 둘째는 WOMAC 기능과 뻣뻣함을 뺀 집합, 셋째는 KOOS 삶의 질까지 뺀 집합이다. KOOS 삶의 질도 무릎 때문에 겪는 불편을 묻는 점수다. 모두 벌점이 없는 추정이다.</p>
+<p><strong>표 11-5. 노드 집합에 따른 WOMAC 통증의 부분상관</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>통증과의 쌍</p></th>
+<th class="head text-right"><p>상관</p></th>
+<th class="head text-right"><p>노드 전부</p></th>
+<th class="head text-right"><p>기능, 뻣뻣함 제외</p></th>
+<th class="head text-right"><p>삶의 질도 제외</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>KL 등급</p></td>
+<td class="text-right"><p>0.26</p></td>
+<td class="text-right"><p>0.03</p></td>
+<td class="text-right"><p>0.04</p></td>
+<td class="text-right"><p>0.18</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>CES-D</p></td>
+<td class="text-right"><p>0.26</p></td>
+<td class="text-right"><p>0.01</p></td>
+<td class="text-right"><p>0.04</p></td>
+<td class="text-right"><p>0.04</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>BMI</p></td>
+<td class="text-right"><p>0.26</p></td>
+<td class="text-right"><p>-0.00</p></td>
+<td class="text-right"><p>0.06</p></td>
+<td class="text-right"><p>0.05</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>SF-12 신체</p></td>
+<td class="text-right"><p>-0.53</p></td>
+<td class="text-right"><p>-0.07</p></td>
+<td class="text-right"><p>-0.21</p></td>
+<td class="text-right"><p>-0.41</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>보행 속도</p></td>
+<td class="text-right"><p>-0.28</p></td>
+<td class="text-right"><p>-0.01</p></td>
+<td class="text-right"><p>-0.07</p></td>
+<td class="text-right"><p>-0.06</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>의자 일어서기</p></td>
+<td class="text-right"><p>-0.30</p></td>
+<td class="text-right"><p>0.01</p></td>
+<td class="text-right"><p>-0.07</p></td>
+<td class="text-right"><p>-0.12</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>PASE</p></td>
+<td class="text-right"><p>-0.03</p></td>
+<td class="text-right"><p>0.01</p></td>
+<td class="text-right"><p>0.04</p></td>
+<td class="text-right"><p>0.06</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>나이</p></td>
+<td class="text-right"><p>-0.04</p></td>
+<td class="text-right"><p>-0.05</p></td>
+<td class="text-right"><p>-0.01</p></td>
+<td class="text-right"><p>-0.11</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>SF-12 정신</p></td>
+<td class="text-right"><p>-0.10</p></td>
+<td class="text-right"><p>-0.01</p></td>
+<td class="text-right"><p>-0.04</p></td>
+<td class="text-right"><p>-0.09</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>KOOS 삶의 질</p></td>
+<td class="text-right"><p>-0.68</p></td>
+<td class="text-right"><p>-0.11</p></td>
+<td class="text-right"><p>-0.51</p></td>
+<td class="text-right"><p></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>표에서 통증의 부분상관은 무엇을 조건으로 두는지에 따라 달라진다. 통증과 KL 등급의 부분상관은 노드 전부에서 0.03, 기능과 뻣뻣함을 빼면 0.04, 삶의 질까지 빼면 0.18이다. 통증과 SF-12 신체 점수는 -0.07에서 -0.21, -0.41로 달라진다. 무릎 증상을 측정하는 다른 점수를 조건에서 빼면 통증이 그 점수들이 맡고 있던 자리를 대신하고, 다른 노드와의 연결이 통증에 붙는다. 모든 쌍이 그렇게 달라지는 것은 아니다. 통증과 CES-D의 부분상관은 세 집합 어디에서도 0.04을 넘지 않고, 통증과 BMI도 0.06을 넘지 않는다. 이 두 쌍 사이에는 SF-12의 두 점수처럼 세 집합에 모두 남아 있는 노드가 있다.</p>
+</section>
+<section id="graph-1-vii-2">
+<span id="id23"></span><h3>11.7.2 그래프는 노드 집합에 대한 진술이다<a class="headerlink" href="#graph-1-vii-2" title="Link to this heading">#</a></h3>
+<p>어느 집합이 옳은가는 통계가 정해 주지 않는다. 질문이 정한다. 통증이 기능과 별개로 구조 손상과 관련되는지를 묻는다면 기능을 넣어야 한다. 무릎의 증상 전체가 구조 손상과 관련되는지를 묻는다면 증상을 대표하는 노드 하나만 넣어야 한다. 두 그래프는 서로 다른 질문의 답이고 둘 다 맞다.</p>
+<p>실제 분석에서 지킬 것은 둘이다. 같은 것을 측정하는 척도를 여러 개 넣으면 그 척도들끼리 굵은 엣지로 묶이고 다른 노드와의 엣지는 그 가운데 하나에만 붙거나 사라진다. 척도의 겹침이 그래프의 모양을 정하게 된다. 그리고 그래프를 보고할 때는 어떤 노드를 넣었고 왜 넣었는지를 함께 밝힌다. “통증과 우울 사이에는 엣지가 없다”는 문장은 조건으로 둔 노드의 목록 없이는 뜻이 정해지지 않는다.</p>
+</section>
+</section>
+<section id="graph-1-viii">
+<span id="id24"></span><h2>11.8 해석<a class="headerlink" href="#graph-1-viii" title="Link to this heading">#</a></h2>
+<section id="graph-1-viii-1">
+<span id="id25"></span><h3>11.8.1 엣지는 인과가 아니다<a class="headerlink" href="#graph-1-viii-1" title="Link to this heading">#</a></h3>
+<p>부분상관 그래프의 엣지에는 방향이 없고, 한 시점의 데이터로는 방향을 정할 수 없다. 통증과 기능 사이의 엣지는 통증이 기능을 떨어뜨려서 생겼을 수도, 기능이 나쁜 사람이 통증을 더 느껴서 생겼을 수도, 둘 다 관측하지 않은 무릎의 상태에서 나왔을 수도 있다. <a class="reference internal" href="../causal/activity-and-pain.html#causal-1"><span class="std std-ref">8장</span></a>이 활동량과 통증에 대해 물은 방향의 질문은 이 그래프로 답할 수 없다.</p>
+<p>엣지가 없다는 것도 인과가 없다는 뜻이 아니다. 구조 손상이 기능을 거쳐 통증에 영향을 준다면, 기능을 조건으로 둔 그래프에서 손상과 통증 사이에 엣지가 없는 것이 맞다. 그 경우 손상은 통증의 원인이지만 엣지는 없다. 조건으로 둔 변수가 원인과 결과 사이의 경로 위에 있으면 그 경로를 통한 영향은 부분상관에서 빠진다. <a class="reference internal" href="../causal/propensity-score.html#causal-2-viii-2"><span class="std std-ref">9.8.2절</span></a>에서 처치의 영향을 받은 변수를 보정하면 효과의 일부가 제거된다고 한 것과 같은 원리다.</p>
+</section>
+<section id="graph-1-viii-2">
+<span id="id26"></span><h3>11.8.2 조건으로 두어서 생기는 엣지<a class="headerlink" href="#graph-1-viii-2" title="Link to this heading">#</a></h3>
+<p>조건으로 두는 것이 연관을 없애기만 하는 것은 아니다. 서로 무관한 두 변수가 제3의 변수에 함께 영향을 줄 때, 그 변수를 조건으로 두면 두 변수 사이에 없던 연관이 생긴다(Hernán and Robins, 2020). 통증과 근력 저하가 서로 무관하게 보행 속도를 떨어뜨린다고 하자. 보행 속도가 같은 사람들만 보면, 통증이 심하지 않은데 그만큼 느리다는 것은 근력이 약하다는 뜻이므로 통증과 근력 사이에 음의 연관이 나타난다. <a class="reference internal" href="#graph-1-iv-2"><span class="std std-ref">11.4.2절</span></a>에서 본 SF-12의 두 점수 사이의 엣지도 조건으로 두어서 드러난 것이다.</p>
+<p>부분상관 그래프는 모든 노드를 서로의 조건으로 둔다. 어떤 노드가 다른 두 노드의 공통 결과이면 그 두 노드 사이에 엣지가 그려진다. 방향이 있는 인과 그래프를 방향 없는 그래프로 옮길 때 공통 결과를 가진 두 원인을 엣지로 잇는 것은 이 때문이다. 그래서 부분상관 그래프의 엣지는 직접적인 인과 관계가 있을 수 있는 쌍의 후보이기는 하지만, 그 쌍만 포함하지도 않고 그 쌍을 모두 포함하지도 않는다.</p>
+</section>
+<section id="graph-1-viii-3">
+<span id="id27"></span><h3>11.8.3 이 그래프가 말해 주는 것<a class="headerlink" href="#graph-1-viii-3" title="Link to this heading">#</a></h3>
+<p>그림 11-1의 부분상관 그래프에서 알 수 있는 것은 다음 정도다. 무릎의 증상을 측정하는 네 점수는 서로 강하게 묶여 있다. 수행 검사 둘(보행 속도, 의자 일어서기)은 서로 이어져 있고 나이, 신체 건강 점수와 이어져 있다. 우울 점수는 SF-12의 정신 점수와 묶여 있고 무릎의 증상과는 직접 이어지지 않는다. KL 등급은 나이, BMI, 삶의 질과 이어지고 통증과는 직접 이어지지 않는다.</p>
+<p>이것은 변수들이 어떤 묶음으로 함께 움직이는지에 대한 기술이다. 통증에 관한 연구를 설계할 때 무엇을 함께 측정하고 무엇을 통제 변수로 고려할지를 정하는 데 쓸 수 있고, 척도들이 얼마나 겹치는지를 확인하는 데 쓸 수 있다. 어디에 개입해야 하는지는 이 그래프가 말해 주지 않는다.</p>
+</section>
+</section>
+<section id="graph-1-ix">
+<span id="id28"></span><h2>11.9 (선택) 가정의 점검<a class="headerlink" href="#graph-1-ix" title="Link to this heading">#</a></h2>
+<section id="graph-1-ix-1">
+<span id="id29"></span><h3>11.9.1 정규 가정<a class="headerlink" href="#graph-1-ix-1" title="Link to this heading">#</a></h3>
+<p>부분상관이 0이라는 것이 조건부 독립과 같으려면 변수들이 다변량 정규분포를 따라야 한다. 표 11-1에서 보았듯 WOMAC 점수는 0에 몰려 있고 KL 등급은 값이 다섯 가지인 순서 척도(ordinal scale)다. 한 가지 대안은 변수마다 단조 변환을 하면 다변량 정규가 된다고 가정하는 것이다(Liu et al., 2009). 그 가정 아래에서는 순위에 기반한 상관으로 같은 계산을 할 수 있다. 여기서는 Pearson 상관 대신 Spearman 순위상관(rank correlation)으로 상관행렬을 만들고 같은 식으로 부분상관을 구해 비교한다.</p>
+<p>78쌍에서 두 방식의 부분상관은 상관이 0.986이다. 가장 크게 다른 쌍은 CES-D, SF-12 정신이며 Pearson 기반이 -0.73, Spearman 기반이 -0.59이다. 부분상관의 절대값이 0.1을 넘는 쌍 가운데 두 방식에서 부호가 다른 것은 없다. 이 데이터에서는 정규 가정이 깨진 정도가 그래프의 모양을 바꾸지 않는다. 엣지의 굵기는 일부 달라진다. 이 점검을 nonparanormal 모형으로 세워 다시 추정하고, 그 결과를 시뮬레이션으로 확인한 분석은 <a class="reference internal" href="../research/nonparanormal.html#research-3"><span class="std std-ref">C장</span></a>(연구 탭)에 있다.</p>
+</section>
+<section id="graph-1-ix-2">
+<span id="id30"></span><h3>11.9.2 엣지의 안정성<a class="headerlink" href="#graph-1-ix-2" title="Link to this heading">#</a></h3>
+<p>추정한 엣지가 표본에 따라 얼마나 흔들리는지는 붓스트랩(bootstrap)으로 본다(Epskamp et al., 2018). 사람을 복원 추출로 다시 뽑아 부분상관을 다시 구하는 일을 300번 되풀이하고, 쌍마다 2.5%와 97.5% 분위수를 신뢰구간으로 삼는다. 표 11-6은 표 11-2의 쌍 가운데 위의 다섯과, 통증과 KL 등급의 쌍에 대한 결과다.</p>
+<p><strong>표 11-6. 부분상관의 붓스트랩 95% 신뢰구간 (벌점 없는 추정)</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>두 노드</p></th>
+<th class="head text-right"><p>부분상관</p></th>
+<th class="head text-right"><p>하한</p></th>
+<th class="head text-right"><p>상한</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>CES-D, SF-12 정신</p></td>
+<td class="text-right"><p>-0.73</p></td>
+<td class="text-right"><p>-0.75</p></td>
+<td class="text-right"><p>-0.71</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>WOMAC 통증, WOMAC 기능</p></td>
+<td class="text-right"><p>0.57</p></td>
+<td class="text-right"><p>0.54</p></td>
+<td class="text-right"><p>0.60</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>SF-12 신체, SF-12 정신</p></td>
+<td class="text-right"><p>-0.39</p></td>
+<td class="text-right"><p>-0.42</p></td>
+<td class="text-right"><p>-0.37</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>WOMAC 기능, WOMAC 뻣뻣함</p></td>
+<td class="text-right"><p>0.33</p></td>
+<td class="text-right"><p>0.30</p></td>
+<td class="text-right"><p>0.36</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>CES-D, SF-12 신체</p></td>
+<td class="text-right"><p>-0.31</p></td>
+<td class="text-right"><p>-0.34</p></td>
+<td class="text-right"><p>-0.28</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>WOMAC 통증, KL 등급</p></td>
+<td class="text-right"><p>0.03</p></td>
+<td class="text-right"><p>0.00</p></td>
+<td class="text-right"><p>0.06</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>78쌍 가운데 신뢰구간이 0을 포함하지 않는 것은 47쌍이고, 신뢰구간의 폭은 평균 0.06이다. 표본이 4,177명이어서 엣지 하나하나가 좁은 구간으로 추정된다. 표 11-4의 100명 표본이라면 같은 구간의 폭이 여러 배로 넓어진다. 표본이 작은 연구에서 그래프를 보고할 때는 엣지마다 이 구간을 함께 제시해야 어느 엣지를 믿을 수 있는지를 독자가 판단할 수 있다.</p>
+</section>
+</section>
+<section id="graph-1-x">
+<span id="id31"></span><h2>11.10 이 방법을 사용한 연구<a class="headerlink" href="#graph-1-x" title="Link to this heading">#</a></h2>
+<p>부분상관 네트워크는 2010년대에 심리학에서 증상들 사이의 관계를 기술하는 방법으로 널리 퍼졌고, 만성 통증과 재활 분야로 넓어지고 있다. 이 분야의 연구는 대개 <code class="docutils literal notranslate"><span class="pre">qgraph</span></code>와 <code class="docutils literal notranslate"><span class="pre">bootnet</span></code>이라는 R 패키지를 사용한다. 이 장이 직접 계산한 그래프 라쏘와 EBIC, 붓스트랩을 한 번에 해 주고, 노드의 배치와 중심성 지표까지 낸다(Epskamp and Fried, 2018; Epskamp et al., 2018).</p>
+<p>OAI에 이 방법을 적용한 연구로 Solmi et al. (2020)이 있다. OAI 참가자의 데이터에서 우울 증상, 인구학적 특성, 영양, 삶의 질, 질병 요인을 노드로 두고 벌점을 준 부분상관 네트워크를 추정했다. 그 연구는 우울 증상을 중심에 두고 식습관과 소득, 교육 같은 생활 요인을 넓게 넣었고, 이 장은 무릎의 증상과 구조를 중심에 두었다. 두 그래프의 노드가 다르므로 엣지를 직접 비교할 수는 없다. <a class="reference internal" href="#graph-1-vii"><span class="std std-ref">11.7절</span></a>에서 본 대로 그래프는 고른 노드 집합에 대한 진술이다.</p>
+</section>
+<section id="id32">
+<h2>참고문헌<a class="headerlink" href="#id32" title="Link to this heading">#</a></h2>
+<p>Chen, J., and Chen, Z. (2008). “Extended Bayesian information criteria for model selection with large model spaces.” <em>Biometrika</em> 95(3), 759–771.</p>
+<p>Epskamp, S., Borsboom, D., and Fried, E. I. (2018). “Estimating psychological networks and their accuracy: A tutorial paper.” <em>Behavior Research Methods</em> 50(1), 195–212.</p>
+<p>Epskamp, S., and Fried, E. I. (2018). “A tutorial on regularized partial correlation networks.” <em>Psychological Methods</em> 23(4), 617–634.</p>
+<p>Foygel, R., and Drton, M. (2010). “Extended Bayesian information criteria for Gaussian graphical models.” <em>Advances in Neural Information Processing Systems</em> 23, 604–612.</p>
+<p>Friedman, J., Hastie, T., and Tibshirani, R. (2008). “Sparse inverse covariance estimation with the graphical lasso.” <em>Biostatistics</em> 9(3), 432–441.</p>
+<p>Hernán, M. A., and Robins, J. M. (2020). <em>Causal Inference: What If</em>. Chapman and Hall/CRC.</p>
+<p>Lauritzen, S. L. (1996). <em>Graphical Models</em>. Oxford University Press.</p>
+<p>Liu, H., Lafferty, J., and Wasserman, L. (2009). “The nonparanormal: Semiparametric estimation of high dimensional undirected graphs.” <em>Journal of Machine Learning Research</em> 10, 2295–2328.</p>
+<p>Solmi, M., Koyanagi, A., Thompson, T., Fornaro, M., Correll, C. U., and Veronese, N. (2020). “Network analysis of the relationship between depressive symptoms, demographics, nutrition, quality of life and medical condition factors in the Osteoarthritis Initiative database cohort of elderly North-American adults with or at risk for osteoarthritis.” <em>Epidemiology and Psychiatric Sciences</em> 29, e14.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./graph"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">이전</p>
+        <p class="prev-next-title">그래프 모형</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../research/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">다음</p>
+        <p class="prev-next-title">연구</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 내용
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-i">11.1 질문과 데이터</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-i-1">11.1.1 상관은 다른 변수를 거친 것일 수 있다</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-i-2">11.1.2 데이터</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-ii">11.2 부분상관</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-ii-1">11.2.1 정의</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-ii-2">11.2.2 변수 셋의 예</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-iii">11.3 정밀도 행렬</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-iii-1">11.3.1 역행렬 하나로 모든 부분상관을 구한다</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-iii-2">11.3.2 0인 원소와 조건부 독립</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-iv">11.4 정규 그래프 모형</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-iv-1">11.4.1 그래프</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-iv-2">11.4.2 표본에서의 추정</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-v">11.5 그래프 라쏘</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-v-1">11.5.1 벌점을 준 추정</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-v-2">11.5.2 벌점의 크기를 고르기</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-v-3">11.5.3 표본이 작을 때</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-vi">11.6 그래프를 읽는 법</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-vi-1">11.6.1 두 그래프</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-vi-2">11.6.2 읽을 때의 규칙</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-vii">11.7 노드를 고르는 일</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-vii-1">11.7.1 거의 같은 것을 측정하는 노드</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-vii-2">11.7.2 그래프는 노드 집합에 대한 진술이다</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-viii">11.8 해석</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-viii-1">11.8.1 엣지는 인과가 아니다</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-viii-2">11.8.2 조건으로 두어서 생기는 엣지</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-viii-3">11.8.3 이 그래프가 말해 주는 것</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-ix">11.9 (선택) 가정의 점검</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-ix-1">11.9.1 정규 가정</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-ix-2">11.9.2 엣지의 안정성</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-1-x">11.10 이 방법을 사용한 연구</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id32">참고문헌</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>© 2026 최필선 · 본문과 그림 <a href='https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko'>CC BY-NC-ND 4.0</a> · 코드 MIT · <a href='https://github.com/pilsunchoi/rehab-data-analysis/blob/main/NOTICE.md'>라이선스 안내</a></p>
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

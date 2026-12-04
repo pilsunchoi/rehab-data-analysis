@@ -1,0 +1,705 @@
+
+<!DOCTYPE html>
+
+
+<html lang="ko" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>A장. 결합모형과 동적 예측 — 기능의 궤적으로 치환술을 예측할 수 있는가 &#8212; 재활 데이터 분석 I</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=27851fe8" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=ae323b5b"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = '표시하려면 클릭';</script>
+    <script>let toggleHintHide = '숨기려면 클릭';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../_static/translations.js?v=e33e7ba0"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'research/joint-model';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/custom.js?v=be83e09b"></script>
+    <link rel="index" title="색인" href="../genindex.html" />
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="B장. 기능 궤적과 치환술 시간의 SU정규 결합모형 — 결합모형을 1분 안에 피팅할 수 있는가" href="su-normal-joint-model.html" />
+    <link rel="prev" title="연구" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="ko"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">재활 데이터 분석 I</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../knee.html">무릎 골관절염 — 어떤 질환인가</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../data/index.html">데이터</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../data/data-and-measures.html">1장. 데이터와 측정</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/multiple-imputation.html">2장. 결측의 다중 대체</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../regression/index.html">회귀</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../regression/structure-and-symptoms.html">3장. 구조와 증상</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../regression/logistic-regression.html">4장. 로지스틱 회귀</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../longitudinal/index.html">종단 분석</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../longitudinal/pain-trajectories.html">5장. 통증의 궤적</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../survival/index.html">생존 분석</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../survival/time-to-replacement.html">6장. 인공관절 치환술까지의 시간</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../survival/competing-risks.html">7장. 경쟁 위험</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../causal/index.html">인과 추론</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../causal/activity-and-pain.html">8장. 신체활동과 통증</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal/propensity-score.html">9장. 성향점수</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal/causal-ml.html">10장. 인과 머신러닝</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../graph/index.html">그래프 모형</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../graph/graphical-model.html">11장. 부분상관 네트워크</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">연구</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">A장. 결합모형과 동적 예측</a></li>
+<li class="toctree-l2"><a class="reference internal" href="su-normal-joint-model.html">B장. 기능 궤적과 치환술 시간의 SU정규 결합모형</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nonparanormal.html">C장. Nonparanormal 그래프 모형</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/pilsunchoi/rehab-data-analysis" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="소스 저장소"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="이 페이지 다운로드">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/research/joint-model.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="소스 파일 다운로드"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="PDF로 인쇄"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="전체 화면으로보기"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>A장. 결합모형과 동적 예측 — 기능의 궤적으로 치환술을 예측할 수 있는가</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> 내용 </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-1">A.1 결합모형</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-1-1">A.1.1 구조</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-1-2">A.1.2 추정</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-2">A.2 동적 예측</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-2-1">A.2.1 방문마다 갱신되는 예측</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-2-2">A.2.2 판별력의 비교</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-3">A.3 정리와 한계</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">참고문헌</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="a">
+<span id="research-1"></span><h1>A장. 결합모형과 동적 예측 — 기능의 궤적으로 치환술을 예측할 수 있는가<a class="headerlink" href="#a" title="Link to this heading">#</a></h1>
+<blockquote>
+<div><p>이 장은 교재의 구성에 넣지 않은 장이다. 기본 방법의 설명이 아니라, <a class="reference internal" href="../survival/time-to-replacement.html#survival-1"><span class="std std-ref">6장</span></a>에서 남긴 문제를 결합모형으로 다룬 분석이다.</p>
+</div></blockquote>
+<p><a class="reference internal" href="../survival/time-to-replacement.html#survival-1-iv"><span class="std std-ref">6.4절</span></a>은 시간에 따라 바뀌는 기능 점수를 Cox 모형에 넣는 두 가지 근사를 다루었다. 직전 방문의 기능 점수를 넣은 모형 B는 측정오차(measurement error)와 방문 사이의 변화를 무시했고, 혼합모형(mixed model)의 기울기를 넣은 모형 C는 미래의 정보를 썼다. <a class="reference internal" href="../longitudinal/pain-trajectories.html#longitudinal-1"><span class="std std-ref">5장</span></a>에서는 치환술(total knee replacement)을 받은 무릎의 통증이 빠르게 나빠졌고, 그 무릎들에게는 무작위 결측(missing at random)이 성립하지 않는다는 것을 보았다. 이 장의 결합모형(joint model)은 두 문제를 한 모형 안에서 다룬다(<a class="reference internal" href="#research-1-i"><span class="std std-ref">A.1절</span></a>). 그리고 그 모형으로 방문마다 갱신되는 예측을 만들어 더 단순한 방법과 비교한다(<a class="reference internal" href="#research-1-ii"><span class="std std-ref">A.2절</span></a>). 데이터와 정의는 <a class="reference internal" href="../survival/time-to-replacement.html#survival-1-i-1"><span class="std std-ref">6.1.1절</span></a>과 같다.</p>
+<section id="a-1">
+<span id="research-1-i"></span><h2>A.1 결합모형<a class="headerlink" href="#a-1" title="Link to this heading">#</a></h2>
+<section id="a-1-1">
+<span id="research-1-i-1"></span><h3>A.1.1 구조<a class="headerlink" href="#a-1-1" title="Link to this heading">#</a></h3>
+<p>결합모형은 기능 점수의 궤적과 치환술의 위험을 공통의 무작위 효과(random effects)로 묶어 한꺼번에 추정한다(Wulfsohn and Tsiatis, 1997; Rizopoulos, 2012). 종단 하위모형은 <a class="reference internal" href="../longitudinal/pain-trajectories.html#longitudinal-1"><span class="std std-ref">5장</span></a>의 혼합모형이다. 관측된 기능 점수를 참 궤적 <span class="math notranslate nohighlight">\(m_i(t)\)</span>와 측정오차로 나누고, 참 궤적은 KL 등급마다 수준과 기울기가 다르며 무릎마다 무작위 절편과 기울기를 갖는다.</p>
+<div class="math notranslate nohighlight">
+\[y_i(t) = m_i(t) + \varepsilon_i(t), \qquad m_i(t) = \beta_0 + \beta_{0k} + (\beta_1 + \beta_{1k}) t + b_{0i} + b_{1i} t\]</div>
+<p>생존 하위모형은 시각 <span class="math notranslate nohighlight">\(t\)</span>의 위험을 그 시각의 참 기능 수준과 변화율에 연결한다.</p>
+<div class="math notranslate nohighlight">
+\[h_i(t) = h_0(t) \exp\left( w_i^\top \gamma + \alpha_1 m_i(t) + \alpha_2 m_i'(t) \right)\]</div>
+<p><span class="math notranslate nohighlight">\(\exp(\alpha_1)\)</span>은 같은 시각에 참 기능 점수가 1점 나쁠 때의 위험비(hazard ratio)이고, <span class="math notranslate nohighlight">\(\exp(\alpha_2)\)</span>는 연간 악화 속도가 1점 빠를 때의 위험비다. 모형 B와 다른 점은 공변량 자리에 관측값 대신 참 값 <span class="math notranslate nohighlight">\(m_i(t)\)</span>가 들어간다는 것이다. <span class="math notranslate nohighlight">\(m_i(t)\)</span>에는 측정오차가 없고 방문 사이에서도 연속적으로 정의되며, 시각 <span class="math notranslate nohighlight">\(t\)</span>의 값은 <span class="math notranslate nohighlight">\(t\)</span>까지의 관측으로만 추정된다. 무릎 <span class="math notranslate nohighlight">\(i\)</span>의 가능도 기여는 무작위 효과에 대한 적분이다.</p>
+<div class="math notranslate nohighlight">
+\[p(y_i, T_i, \delta_i) = \int p(y_i \mid b_i) h_i(T_i \mid b_i)^{\delta_i} \exp\left( -\int_0^{T_i} h_i(s \mid b_i) ds \right) p(b_i) db_i\]</div>
+<p>치환술로 인한 추적의 끝이 공유된 <span class="math notranslate nohighlight">\(b_i\)</span>를 통해 종단 하위모형과 연결되므로, 측정되지 않은 악화 때문에 측정이 끝나는 경우도 이 가능도 안에서 다루어진다. <a class="reference internal" href="../longitudinal/pain-trajectories.html#longitudinal-1-iv"><span class="std std-ref">5.4절</span></a>에서 남겨 둔 문제가 이것이다.</p>
+</section>
+<section id="a-1-2">
+<span id="research-1-i-2"></span><h3>A.1.2 추정<a class="headerlink" href="#a-1-2" title="Link to this heading">#</a></h3>
+<p>추정은 R 패키지 JMbayes2로 한다(Rizopoulos et al., 2026). 마르코프 연쇄 몬테카를로로 사후분포를 추출하며, 기준 위험은 B-스플라인으로 유연하게 둔다. 수렴은 연쇄 3개의 잠재 척도 축소 인자 <span class="math notranslate nohighlight">\(\hat R\)</span>로 진단하고 1.05를 기준으로 삼는다. 이 모형은 피팅에 수십 분이 걸리고 피팅 객체가 커서 이 문서 안에서 하지 않는다. <code class="docutils literal notranslate"><span class="pre">R/fit-jm.R</span></code>이 피팅하고 요약을 <code class="docutils literal notranslate"><span class="pre">outputs/jm-01.rds</span></code>에 저장하며, 이 절은 그 요약을 읽는다. 결합모형의 표본과 중도절단(censoring)은 <a class="reference internal" href="../longitudinal/pain-trajectories.html#longitudinal-1"><span class="std std-ref">5장</span></a>과 동일한 정의(마지막 WOMAC 방문에서 중도절단, 사망은 중도절단)이고 시간 단위는 연이다. 무릎 전체로 피팅하면 피팅의 준비 단계에서 메모리를 20GB 넘게 써서 진행되지 않았다(2026-11-21). 그래서 결합모형은 무작위로 고른 무릎 4,000개로 피팅했다. 표본이 작아진 만큼 신용구간은 넓어지지만, 무작위 표본이므로 추정의 대상은 같다.</p>
+<p>피팅: 2026-11-21 20:51 | 무릎 4,000, 치환술 426, 관측 40,432 | 반복 15,000(버림 3,000) | 16분</p>
+<p><strong>표 A-1. 결합모형의 생존 하위모형 (위험비, 95% 신용구간)</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>항</p></th>
+<th class="head text-right"><p>위험비</p></th>
+<th class="head text-right"><p>하한</p></th>
+<th class="head text-right"><p>상한</p></th>
+<th class="head text-right"><p>Rhat</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>나이 (1세)</p></td>
+<td class="text-right"><p>1.001</p></td>
+<td class="text-right"><p>0.987</p></td>
+<td class="text-right"><p>1.016</p></td>
+<td class="text-right"><p>1.001</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>여성</p></td>
+<td class="text-right"><p>1.330</p></td>
+<td class="text-right"><p>1.060</p></td>
+<td class="text-right"><p>1.668</p></td>
+<td class="text-right"><p>1.000</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>BMI (1)</p></td>
+<td class="text-right"><p>0.990</p></td>
+<td class="text-right"><p>0.969</p></td>
+<td class="text-right"><p>1.012</p></td>
+<td class="text-right"><p>1.004</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>KL 1</p></td>
+<td class="text-right"><p>2.140</p></td>
+<td class="text-right"><p>1.374</p></td>
+<td class="text-right"><p>3.353</p></td>
+<td class="text-right"><p>1.005</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>KL 2</p></td>
+<td class="text-right"><p>4.838</p></td>
+<td class="text-right"><p>3.389</p></td>
+<td class="text-right"><p>7.038</p></td>
+<td class="text-right"><p>1.006</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>KL 3</p></td>
+<td class="text-right"><p>8.355</p></td>
+<td class="text-right"><p>5.789</p></td>
+<td class="text-right"><p>12.159</p></td>
+<td class="text-right"><p>1.006</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>KL 4</p></td>
+<td class="text-right"><p>22.375</p></td>
+<td class="text-right"><p>14.413</p></td>
+<td class="text-right"><p>34.565</p></td>
+<td class="text-right"><p>1.002</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>참 기능 수준 (1점)</p></td>
+<td class="text-right"><p>1.056</p></td>
+<td class="text-right"><p>1.045</p></td>
+<td class="text-right"><p>1.067</p></td>
+<td class="text-right"><p>1.034</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>참 기능 변화율 (연 1점)</p></td>
+<td class="text-right"><p>2.562</p></td>
+<td class="text-right"><p>2.029</p></td>
+<td class="text-right"><p>3.307</p></td>
+<td class="text-right"><p>1.040</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>표 A-1에서 참 기능 수준이 1점 나쁠 때의 위험비는 1.056(95% 신용구간 1.045~1.067)이다. 10점으로 바꾸면 1.72배로, <a class="reference internal" href="../survival/time-to-replacement.html#survival-1"><span class="std std-ref">6장</span></a> 모형 B의 직전 방문 기능 10점의 위험비(1.76배)와 비교할 수 있다. 참 기능 변화율이 연 1점 빠를 때의 위험비는 2.562(2.029~3.307)이다. 두 하위모형을 통틀어 수렴 진단의 가장 큰 <span class="math notranslate nohighlight">\(\hat R\)</span>(1.040)은 기준 1.05 아래다.</p>
+<p>참 기능 수준의 위험비는 10점으로 바꾸어도 모형 B와 거의 같다. 측정오차를 분리하면 수준의 위험비가 커질 것으로 기대했지만, 두 모형은 같은 것을 측정하지 않는다. 결합모형은 수준과 변화율을 함께 넣었으므로, 수준의 위험비는 같은 속도로 변하는 무릎 사이에서 수준이 1점 다를 때의 비다. 모형 B의 기능 점수에는 빨리 나빠지는 무릎이 이미 높은 점수에 있다는 정보가 섞여 있고, 결합모형에서는 그 몫이 변화율로 옮겨 갔다. 측정오차의 영향만 보려면 변화율을 빼고 수준만 넣은 결합모형과 비교해야 한다.</p>
+<p>이 결과에서 새로 드러난 것은 변화율이다. 같은 시점에 기능 점수가 같아도, 연간 악화 속도가 1점 빠른 무릎은 치환술의 위험이 2.6배다. <a class="reference internal" href="../survival/time-to-replacement.html#survival-1"><span class="std std-ref">6장</span></a> 모형 C의 기울기도 비슷한 크기였지만(그 장의 <a class="reference internal" href="../survival/time-to-replacement.html#survival-1"><span class="std std-ref">표 6-4</span></a>), 그것은 추적 전체의 관측으로 구한 기울기를 그대로 넣은 2단계 추정이었다. 결합모형은 기울기의 불확실성을 가능도 안에서 함께 다룬다. 해석에는 주의가 필요하다. 수준과 변화율은 같은 무작위 효과에서 나오므로 사후 상관이 높고, 한쪽의 효과가 다른 쪽으로 옮겨 가기 쉽다. 그리고 이 모형의 변화율은 무릎마다 직선 궤적의 기울기 하나여서, 수술 직전에 갑자기 나빠지는 모양은 그 기울기에 평균되어 들어간다. KL 등급의 위험비는 <a class="reference internal" href="../survival/time-to-replacement.html#survival-1"><span class="std std-ref">표 6-3</span></a>의 모형 A보다 작다. 등급의 영향 가운데 일부가 등급에 따라 다른 기능 궤적을 통해 전달되기 때문이다.</p>
+</section>
+</section>
+<section id="a-2">
+<span id="research-1-ii"></span><h2>A.2 동적 예측<a class="headerlink" href="#a-2" title="Link to this heading">#</a></h2>
+<section id="a-2-1">
+<span id="research-1-ii-1"></span><h3>A.2.1 방문마다 갱신되는 예측<a class="headerlink" href="#a-2-1" title="Link to this heading">#</a></h3>
+<p>결합모형의 쓸모가 가장 크게 드러나는 것은 예측이다. 시각 <span class="math notranslate nohighlight">\(t\)</span>까지 치환술 없이 지냈고 그때까지의 기능 점수 <span class="math notranslate nohighlight">\(\mathcal Y_i(t)\)</span>가 관측된 무릎에 대해, <span class="math notranslate nohighlight">\(u &gt; t\)</span>까지 치환술 없이 지낼 확률은 다음과 같다(Rizopoulos, 2011).</p>
+<div class="math notranslate nohighlight">
+\[\pi_i(u \mid t) = P\left(T_i^{\ast} &gt; u \mid T_i^{\ast} &gt; t, \mathcal Y_i(t)\right) = \int \frac{S_i(u \mid b_i)}{S_i(t \mid b_i)} p\left(b_i \mid T_i^{\ast} &gt; t, \mathcal Y_i(t)\right) db_i\]</div>
+<p>새 방문에서 점수가 하나 더 관측되면 <span class="math notranslate nohighlight">\(b_i\)</span>의 사후분포가 갱신되고 예측도 갱신된다. 같은 일을 더 단순하게 하는 방법이 랜드마크 분석(landmark analysis)이다(van Houwelingen, 2007). 예측 시점 <span class="math notranslate nohighlight">\(t\)</span>(랜드마크)에 사건 없이 남아 있는 무릎만 골라, 그때까지의 마지막 관측값을 공변량으로 하는 Cox 모형을 <span class="math notranslate nohighlight">\(t\)</span>부터 다시 피팅한다. 측정오차와 궤적의 모양은 무시하지만 피팅이 빠르고 가정이 적다.</p>
+</section>
+<section id="a-2-2">
+<span id="research-1-ii-2"></span><h3>A.2.2 판별력의 비교<a class="headerlink" href="#a-2-2" title="Link to this heading">#</a></h3>
+<p>예측의 판별력(discrimination)은 시간의존 AUC(time-dependent AUC)로 측정한다(Heagerty et al., 2000). 랜드마크 <span class="math notranslate nohighlight">\(t\)</span>에서 <span class="math notranslate nohighlight">\(t + \Delta\)</span> 사이에 사건을 겪은 무릎(사례)과 <span class="math notranslate nohighlight">\(t + \Delta\)</span>까지 사건이 없었던 무릎(대조)을 무작위로 하나씩 뽑았을 때, 사례의 예측 위험이 더 높을 확률이다. 0.5는 동전 던지기와 같고 1은 완전한 판별이다. 그 사이에 중도절단된 무릎은 빼는 단순한 정의를 사용한다.</p>
+<p>여기서는 랜드마크를 4년, 예측 기간을 2년으로 두고 세 가지 예측을 같은 무릎에서 비교한다. 첫째는 <a class="reference internal" href="../survival/time-to-replacement.html#survival-1"><span class="std std-ref">6장</span></a>의 모형 A, 즉 등록 시점의 값만 사용한 예측이다. 둘째는 4년 시점의 랜드마크 Cox 모형으로, 4년까지의 마지막 WOMAC 기능을 기준 공변량과 함께 넣는다. 셋째는 결합모형의 동적 예측(dynamic prediction)이다. 결합모형의 예측은 계산이 무거워 <code class="docutils literal notranslate"><span class="pre">R/fit-jm.R</span></code>이 4년 시점에 남은 무릎 가운데 결합모형의 피팅에 쓰지 않은 무릎에서 무작위로 고른 2,500개에 대해서만 했고, 세 예측의 비교는 그 무릎들에서 한다. 결합모형에는 이 무릎들이 처음 보는 데이터이고, 모형 A와 랜드마크 Cox는 모든 무릎으로 피팅했으므로 이 무릎들도 피팅에 들어 있다. 비교는 그만큼 뒤의 두 모형에 조금 유리하다.</p>
+<p><strong>표 A-2. 4년 시점에서 2년 안의 치환술 예측의 판별력 (AUC)</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>표본</p></th>
+<th class="head text-right"><p>무릎</p></th>
+<th class="head text-right"><p>사례</p></th>
+<th class="head text-right"><p>모형 A</p></th>
+<th class="head text-right"><p>랜드마크 Cox</p></th>
+<th class="head text-right"><p>결합모형</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>4년에 남은 무릎 전체</p></td>
+<td class="text-right"><p>7,625</p></td>
+<td class="text-right"><p>139</p></td>
+<td class="text-right"><p>0.838</p></td>
+<td class="text-right"><p>0.885</p></td>
+<td class="text-right"><p>NA</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>결합모형 예측이 있는 무릎</p></td>
+<td class="text-right"><p>2,431</p></td>
+<td class="text-right"><p>40</p></td>
+<td class="text-right"><p>0.832</p></td>
+<td class="text-right"><p>0.874</p></td>
+<td class="text-right"><p>0.886</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>4년 시점에 남아 있던 무릎 전체에서, 4년까지의 마지막 기능 점수를 사용한 랜드마크 Cox(AUC 0.885)는 등록 시점의 값만 사용한 예측(AUC 0.838)보다 판별력이 높다. 결합모형의 예측이 있는 무릎에서 두 예측의 AUC는 표의 둘째 행에 있다(결합모형 0.886, 랜드마크 Cox 0.874).</p>
+<p>판별력의 차이를 해석할 때는 기준선이 이미 높다는 점을 함께 본다. KL 등급과 기능 점수만으로도 앞으로 2년 안에 수술받을 무릎과 그렇지 않은 무릎은 상당히 잘 구분된다. 최근의 기능 점수를 넣으면 그 위에 판별력이 분명히 더해진다. 결합모형은 피팅에 쓰지 않은 무릎에서 평가했는데도 랜드마크 Cox보다 AUC가 조금 높다. 다만 이 비교의 사례는 40건뿐이어서, 그 정도의 차이는 표본의 우연으로 생길 수 있는 범위 안에 있다. 결합모형이 판별력에서 랜드마크 Cox를 넘어선다고 말할 근거는 이 데이터에서 약하다. 결합모형의 강점은 판별력만이 아니라, 방문마다 일관된 확률 모형 안에서 예측을 갱신하고 그 불확실성을 함께 준다는 데 있다. 예측의 보정(calibration), 즉 예측 확률이 관측된 발생률과 맞는지는 이 장에서 다루지 않았다.</p>
+</section>
+</section>
+<section id="a-3">
+<span id="research-1-iii"></span><h2>A.3 정리와 한계<a class="headerlink" href="#a-3" title="Link to this heading">#</a></h2>
+<p>이 장의 결과는 둘이다. 첫째, 측정오차와 궤적을 함께 다루는 결합모형에서는 기능의 수준과 함께 악화 속도가 치환술의 위험과 강하게 관련된다. 둘째, 방문마다 갱신되는 예측의 판별력은 최근의 기능 점수를 사용한 랜드마크 Cox와 비슷했다.</p>
+<p>재활의 관점에서 쓸모 있는 결과물은 <a class="reference internal" href="#research-1-ii"><span class="std std-ref">A.2절</span></a>의 동적 예측이다. 방문마다 앞으로 2년 안의 수술 확률을 갱신해 주면, 확률이 낮은 환자에게는 보존적 치료를 이어 가고, 확률이 오르는 환자에게는 수술 전 재활과 의뢰를 준비하는 판단의 근거가 된다. 다만 이 확률을 진료에 쓰려면 보정의 점검과 다른 코호트에서의 외부 검증이 먼저다.</p>
+<p>한계는 넷이다. 첫째, 결합모형은 한 사람의 두 무릎을 독립으로 다루었다. 둘째, 종단 쪽은 정규 오차를 가정해 기능 점수의 바닥 효과(floor effect)를 무시한다. 셋째, 사망을 중도절단으로 다룬다. 경쟁 위험(competing risks)을 함께 넣는 결합모형은 JMbayes2가 지원하지만 이 장에서는 피팅하지 않았다. 넷째, 무릎 전체가 아니라 무작위로 고른 4,000개로 피팅했다. 무릎 전체로 빠르게 피팅할 수 있는 다른 구조의 결합모형은 SU정규 결합모형 장에서 다룬다.</p>
+</section>
+<section id="id1">
+<h2>참고문헌<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<p>Heagerty, P. J., Lumley, T., and Pepe, M. S. (2000). “Time-dependent ROC curves for censored survival data and a diagnostic marker.” <em>Biometrics</em> 56(2), 337–344.</p>
+<p>Rizopoulos, D. (2011). “Dynamic predictions and prospective accuracy in joint models for longitudinal and time-to-event data.” <em>Biometrics</em> 67(3), 819–829.</p>
+<p>Rizopoulos, D. (2012). <em>Joint Models for Longitudinal and Time-to-Event Data: With Applications in R</em>. Chapman and Hall/CRC.</p>
+<p>Rizopoulos, D., Miranda-Afonso, P., and Papageorgiou, G. (2026). <em>JMbayes2: Extended Joint Models for Longitudinal and Time-to-Event Data</em>. R package version 0.6-5. https://doi.org/10.32614/CRAN.package.JMbayes2</p>
+<p>van Houwelingen, H. C. (2007). “Dynamic prediction by landmarking in event history analysis.” <em>Scandinavian Journal of Statistics</em> 34(1), 70–85.</p>
+<p>Wulfsohn, M. S., and Tsiatis, A. A. (1997). “A joint model for survival and longitudinal data measured with error.” <em>Biometrics</em> 53(1), 330–339.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./research"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">이전</p>
+        <p class="prev-next-title">연구</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="su-normal-joint-model.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">다음</p>
+        <p class="prev-next-title">B장. 기능 궤적과 치환술 시간의 SU정규 결합모형 — 결합모형을 1분 안에 피팅할 수 있는가</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 내용
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-1">A.1 결합모형</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-1-1">A.1.1 구조</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-1-2">A.1.2 추정</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-2">A.2 동적 예측</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-2-1">A.2.1 방문마다 갱신되는 예측</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-2-2">A.2.2 판별력의 비교</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-3">A.3 정리와 한계</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">참고문헌</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>© 2026 최필선 · 본문과 그림 <a href='https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko'>CC BY-NC-ND 4.0</a> · 코드 MIT · <a href='https://github.com/pilsunchoi/rehab-data-analysis/blob/main/NOTICE.md'>라이선스 안내</a></p>
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

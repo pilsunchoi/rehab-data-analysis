@@ -1,0 +1,40 @@
+/* book5(C:\Work\Books\book5\publish\site-template\_static\custom.css)에서 가져옴.
+   보고서 박스, 강의영상 상자, 장·절 제목 띠는 이 책에 없어 뺐다. */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+
+html { --pst-font-family-base: "Pretendard", -apple-system, "Malgun Gothic", sans-serif;
+       --pst-font-family-heading: "Pretendard", -apple-system, "Malgun Gothic", sans-serif; }
+html[data-theme="light"] { --pst-color-background: #fcfcfb; }
+/* Pretendard 한글은 같은 px에서 맑은 고딕보다 작게 그려진다 — 기준 크기 17px (book5와 같음) */
+html { font-size: 17px; }
+body { word-break: keep-all; line-height: 1.75; }
+
+/* 위쪽 머리줄의 검색창은 사이드바 검색과 겹친다 */
+.bd-header .search-button-field, .bd-header .search-button { display: none !important; }
+@media (min-width: 960px) { .bd-header { display: none !important; } }
+
+/* 내려받기 링크는 코드 글꼴·회색 상자 없이 보통 링크처럼 */
+code.xref.download { font-family: inherit; font-size: inherit; background: none; border: none; padding: 0; }
+
+/* 그림 */
+article img { max-width: 100%; }
+article img[src$=".svg"] { width: 100%; height: auto; }
+
+/* 작은 글자 하한 (book5와 같음) */
+.bd-sidebar-primary nav.bd-links a, .bd-sidebar-primary .navbar-nav a { font-size: .95rem; }
+.bd-footer-content, .bd-footer-content p { font-size: .95rem; }
+
+/* 표: 숫자 열이 좁은 화면에서 넘치지 않게 */
+article table { font-size: .95rem; }
+
+/* 묶음 첫 페이지의 장 카드 — 분석 방법과 결과 목록 */
+.sd-card .card-methods { color: var(--pst-color-text-muted); font-size: .92rem; }
+.sd-card .sd-card-body ul { margin-bottom: .2rem; }
+.sd-card .sd-card-body p:last-child { margin-bottom: 0; }
+
+/* 무릎 모식도(knee.md): 그림의 색이 밝은 바탕을 전제하므로 어두운 테마에서도 흰 바탕에 둔다 */
+.knee-fig svg { width: 100%; height: auto; background: #fff; border-radius: 8px; }
+
+/* 그림 번호는 원고의 캡션("그림 1.")이 매긴다. Sphinx가 책 전체로 이어 매기는 번호(numfig)는 숨긴다.
+   _config.yml의 numfig: false는 jupyter-book이 덮어써 듣지 않는다 */
+figcaption .caption-number { display: none; }
