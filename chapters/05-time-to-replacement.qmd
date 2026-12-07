@@ -1,0 +1,240 @@
+---
+title: "생존 분석 1장. 인공관절 치환술까지의 시간 — 누가 언제 수술에 이르는가"
+lang: ko
+format:
+  gfm:
+    toc: true
+    toc-depth: 2
+    df-print: kable
+    wrap: none
+execute:
+  echo: false
+  warning: false
+  message: false
+knitr:
+  opts_chunk:
+    dev: png
+    dpi: 300
+    fig.width: 6
+    fig.height: 3
+---
+
+```{r setup}
+#| include: false
+suppressPackageStartupMessages({
+  library(data.table); library(ggplot2); library(survival); library(lme4)
+})
+ROOT <- if (file.exists("../R/oai.R")) dirname(getwd()) else getwd()
+source(file.path(ROOT, "R", "oai.R"))
+
+windowsFonts(malgun = windowsFont("Malgun Gothic"))
+theme_set(theme_classic(base_family = "malgun", base_size = 9) +
+            theme(panel.grid.major.y = element_line(colour = "grey87", linewidth = 0.3),
+                  strip.background = element_blank(), legend.position = "bottom"))
+
+src <- pick_data(ROOT)
+USE_REAL <- src$real
+d <- cohort_data(src$dir)
+P <- d$person; K <- d$knees; KV <- d$kv
+
+f0 <- function(x) format(round(x), big.mark = ",", scientific = FALSE, trim = TRUE)
+f1 <- function(x, k = 1) formatC(x, format = "f", digits = k, big.mark = ",")
+pc <- function(x, k = 1) formatC(100 * x, format = "f", digits = k)
+tab <- function(x, digits = 2) knitr::kable(x, digits = digits, format.args = list(big.mark = ","))
+fp <- function(p) ifelse(p < 0.001, "<0.001", formatC(p, format = "f", digits = 3))
+kl_lab <- c(klf1 = "KL 1", klf2 = "KL 2", klf3 = "KL 3", klf4 = "KL 4")
+hr_tab <- function(fit, keep, lab) {
+  s <- summary(fit)$coefficients; ci <- summary(fit)$conf.int
+  se_col <- if ("robust se" %in% colnames(s)) "robust se" else "se(coef)"
+  data.table(항 = lab[keep], 위험비 = ci[keep, "exp(coef)"], 하한 = ci[keep, "lower .95"], 상한 = ci[keep, "upper .95"],
+             p = fp(s[keep, ncol(s)]))
+}
+
+
+# 무릎의 사건 시간 표(R/oai.R의 event_table)
+CAP <- max(VISIT_MONTHS)                           # 추적의 끝(개월)
+S <- event_table(d)
+HAS_DEATH <- S[, any(status == 2)]
+```
+
+```{r notice}
+#| output: asis
+if (!USE_REAL) cat("> 이 렌더는 시뮬레이션 데이터로 만든 것이다. 수치를 해석하지 않는다.\n\n")
+```
+
+인공관절 치환술(total knee replacement)은 무릎 골관절염(osteoarthritis)의 마지막 치료다. 재활의 관점에서 치환술은 두 가지 뜻을 갖는다. 하나는 보존적 치료가 더 이상 증상을 관리하지 못했다는 결과이고, 다른 하나는 수술 전후 재활이라는 새로운 시작이다. 누가 언제 수술에 이르는지를 알면 보존적 치료의 강도와 의뢰의 시점을 정하는 데 사용할 수 있다. 이 장은 OAI의 16년 추적에서 무릎마다 치환술까지의 시간을 분석한다.
+
+이 장이 소개하는 것은 생존 분석의 기본이다. 사건 시간 데이터(time-to-event data)와 중도절단(I장), Kaplan-Meier 추정(II장), Cox 비례위험모형(III장), 시간에 따라 바뀌는 공변량(IV장)이다. 이 장은 사망을 중도절단(censoring)으로 둔다. 사망을 치환술의 경쟁 사건(competing event)으로 다루는 방법은 생존 분석 2장에 있다. 종단 측정과 사건 시간을 한 모형에서 함께 다루는 결합모형(joint model)은 기본의 범위를 넘으므로 이 교재의 구성에 넣지 않고 따로 두었다(결합모형과 동적 예측 장).
+
+## I. 사건 시간 데이터
+
+### 1. 시간, 사건, 중도절단
+
+사건 시간 데이터는 세 가지로 정의된다. 시간의 원점, 사건, 그리고 사건을 관측하지 못하게 되는 중도절단이다. 이 장의 원점은 등록 방문이고, 사건은 판정으로 확인된 그 무릎의 치환술이다. 무릎 $i$의 참 사건 시간을 $T_i^{\ast}$, 중도절단 시간을 $C_i$라 하면 관측되는 것은 둘 가운데 이른 시간 $T_i = \min(T_i^{\ast}, C_i)$와 사건 지시자 $\delta_i = I(T_i^{\ast} \le C_i)$다. 중도절단된 무릎은 사건이 없었던 것이 아니라 $C_i$ 이후를 모르는 무릎이다. 중도절단을 사건이 없는 것으로 간주하거나 분석에서 빼면 사건의 위험을 잘못 추정한다. 생존 분석의 방법들은 모두 중도절단된 관측이 $C_i$까지 사건 없이 지냈다는 정보만 사용하도록 만들어져 있다.
+
+이 장의 정의는 다음과 같다. 기준 KL 판독, 기준 WOMAC 기능, 나이, 성별, BMI가 있고 등록 전에 치환술을 받지 않은 무릎을 사용한다. 중도절단 시간은 그 사람의 마지막 접촉 방문과 그 무릎의 마지막 WOMAC 방문 가운데 늦은 쪽이다. 추적은 `r CAP`개월(16년)에서 끝낸다. 사망은 치환술을 받기 전에 일어나면 치환술을 관측할 수 없게 하는 사건이다. 표에는 따로 집계하되, 마지막 접촉 뒤 다음 예정 방문 전에 사망했을 때만 사망으로 분류한다. 그보다 늦은 사망은 그 사이의 치환술을 확인할 길이 없으므로 마지막 접촉에서 중도절단한다. 이 장의 추정에서는 사망한 무릎을 사망 시각에 중도절단한 것으로 다루고, 그 선택이 추정에 주는 영향은 생존 분석 2장에서 본다. 표 1은 이 정의에 따라 무릎을 중도절단, 치환술, 사망의 세 결과로 나눈 것이다. 열은 결과마다 무릎 수, 관측된 시간 $T_i$(년)의 중위값, 전체 무릎 가운데 비율이다.
+
+```{r table1}
+#| output: asis
+t1 <- S[, .(무릎 = .N, `추적 중위값(년)` = median(year)), keyby = .(결과 = factor(status, 0:2, c("중도절단", "치환술", "사망")))]
+t1[, `비율(%)` := 100 * 무릎 / sum(무릎)]
+cat("**표 1. 무릎의 추적 결과**\n\n")
+print(tab(t1, 1))
+n_tkr <- S[status == 1, .N]; n_death <- S[status == 2, .N]
+```
+
+무릎 `r f0(nrow(S))`개(사람 `r f0(uniqueN(S$ID))`명) 가운데 `r f0(n_tkr)`개가 추적 중에 치환술을 받았고, `r f0(n_death)`개는 치환술 없이 그 사람이 사망했다. 표의 추적 중위값은 각 결과에 이른 무릎 사이에서 그 결과까지 걸린 시간의 중위값이다. 치환술 행의 값은 치환술을 받은 무릎이 수술까지 걸린 시간이므로, 전체 무릎이 치환술에 이르는 시간의 중위값으로 해석하지 않는다. 중도절단된 무릎의 수술 여부와 시점은 알 수 없고, 그 정보까지 반영해 치환술의 위험을 추정하는 것이 II장과 III장의 방법이다.
+
+## II. Kaplan-Meier 추정
+
+### 1. 추정량
+
+치환술 없이 지낸 비율 $S(t) = P(T^{\ast} > t)$는 Kaplan-Meier 추정량으로 추정한다(Kaplan and Meier, 1958). 서로 다른 사건 시각을 $\tau_1 < \tau_2 < \cdots$라 하고, 각 시각 직전에 아직 사건도 중도절단도 없이 남아 있는 무릎(위험집합)의 수를 $r_m$, 그 시각의 사건 수를 $d_m$이라 하면 다음과 같다.
+
+$$\hat S(t) = \prod_{m:\ \tau_m \le t} \left(1 - \frac{d_m}{r_m}\right)$$
+
+각 사건 시각에서 그때까지 남은 무릎 가운데 사건을 겪지 않은 비율을 곱해 나간다. 중도절단된 무릎은 중도절단 시각까지 위험집합에 들어 있다가 그 뒤로 빠진다. 분산은 Greenwood (1926)의 식으로 구한다. 이 추정량이 치우치지 않으려면 중도절단이 사건과 독립이어야 한다. 중도절단된 무릎이 같은 시점에 남은 무릎과 동일한 위험을 가졌다는 가정이다. 데이터 1장 IV장에서 본 것처럼 통증이 심한 사람이 더 많이 떠나므로 이 가정은 근사일 뿐이다.
+
+### 2. KL 등급별 추정
+
+표 2는 기준 KL 등급별로 5년, 10년, 15년에 치환술을 받은 누적 비율 $1 - \hat S(t)$를 백분율로 적고, 등급별 무릎 수와 추적 중에 치환술을 받은 무릎 수를 함께 제시한 것이다. 그림 1은 같은 누적 비율을 시간에 따라 그린 것이다. 가로축은 등록 뒤 연수, 세로축은 누적 치환술 비율이고, 선의 모양으로 KL 등급을 구분했다.
+
+```{r table2}
+#| output: asis
+km <- survfit(Surv(year, status == 1) ~ kl, data = S)
+sk <- summary(km, times = c(5, 10, 15), extend = TRUE)
+t2 <- data.table(`KL 등급` = sub("kl=", "", as.character(sk$strata)), 연수 = sk$time,
+                 `누적 치환술(%)` = 100 * (1 - sk$surv), 하한 = 100 * (1 - sk$upper), 상한 = 100 * (1 - sk$lower), `위험집합` = sk$n.risk)
+t2w <- dcast(t2, `KL 등급` ~ 연수, value.var = c("누적 치환술(%)"))
+setnames(t2w, c("KL 등급", "5년(%)", "10년(%)", "15년(%)"))
+t2w <- merge(t2w, S[, .(무릎 = .N, 치환술 = sum(status == 1)), by = .(`KL 등급` = as.character(kl))], by = "KL 등급")
+cat("**표 2. 기준 KL 등급별 누적 치환술 비율 (Kaplan-Meier)**\n\n")
+print(tab(t2w, 1))
+cum_of <- function(k, y) t2[`KL 등급` == as.character(k) & 연수 == y, `누적 치환술(%)`]
+```
+
+```{r fig1}
+#| fig-cap: "**그림 1. 기준 KL 등급별 누적 치환술 비율 (Kaplan-Meier)**"
+kd <- data.table(t = km$time, s = km$surv, strata = rep(names(km$strata), km$strata))
+kd <- rbind(kd[, .(t = 0, s = 1), by = strata], kd)
+kd[, KL := factor(sub("kl=", "KL ", strata))]
+ggplot(kd, aes(t, 1 - s, linetype = KL)) + geom_step(colour = "black") +
+  scale_linetype_manual(values = c("dotted", "dotdash", "dashed", "longdash", "solid"), name = NULL) +
+  scale_y_continuous(labels = scales::label_percent()) + labs(x = "등록 뒤 연수", y = "누적 치환술")
+```
+
+표와 그림에서 치환술의 위험은 기준 KL 등급에 따라 크게 달라진다. 15년 동안 KL 0인 무릎의 `r f1(cum_of(0, 15))`%가 치환술을 받은 반면, KL 3은 `r f1(cum_of(3, 15))`%, KL 4는 `r f1(cum_of(4, 15))`%가 받았다. KL 4 무릎의 치환술은 추적 초반에 몰려 있어 5년 안에 이미 `r f1(cum_of(4, 5))`%다. 기준 시점에 이미 말기에 가까웠던 무릎으로 보인다.
+
+## III. Cox 비례위험모형
+
+### 1. 모형과 부분가능도
+
+여러 공변량을 함께 다루려면 회귀가 필요하다. Cox (1972)의 비례위험모형(proportional hazards model)은 무릎 $i$의 위험함수(hazard function)를 다음과 같이 둔다.
+
+$$h_i(t) = h_0(t) \exp(x_i^\top \beta)$$
+
+위험함수 $h_i(t)$는 시각 $t$까지 사건이 없었던 무릎이 바로 다음 순간에 사건을 겪을 순간 확률이다. $h_0(t)$는 모양을 정하지 않은 기준 위험이고, 공변량은 그것을 일정한 비율로 키우거나 줄인다. $\exp(\beta_k)$는 다른 공변량이 같을 때 $x_k$가 한 단위 클 때의 위험비(hazard ratio)이며, 이 비가 시간에 따라 변하지 않는다는 것이 비례위험 가정(proportional hazards assumption)이다. $\beta$는 부분가능도(partial likelihood)를 최대화해 추정한다. 사건 시각 $\tau_m$의 위험집합을 $R(\tau_m)$이라 하면 다음과 같다.
+
+$$L(\beta) = \prod_{i:\ \delta_i = 1} \frac{\exp(x_i^\top \beta)}{\sum_{l \in R(T_i)} \exp(x_l^\top \beta)}$$
+
+각 사건 시각에 사건이 하나 일어났다는 조건 아래, 위험집합의 무릎 가운데 바로 그 무릎에 사건이 일어날 조건부 확률의 곱이다. $h_0(t)$가 분자와 분모에서 약분되므로 기준 위험의 모양을 정하지 않고도 $\beta$를 추정할 수 있다. 같은 날의 사건은 Efron (1977)의 근사로 처리한다. 한 사람의 두 무릎은 회귀 1장 III장에서처럼 표준오차를 사람 단위로 군집 강건하게 구한다(Lin and Wei, 1989).
+
+### 2. 기준 공변량 모형
+
+모형 A는 기준 시점의 값만 사용한다. KL 등급(KL 0 기준), WOMAC 기능(10점 단위), 나이(10세), 성별, BMI(5 단위)다. 표 3은 그 위험비다. 행은 공변량이고, 괄호 안은 위험비 하나가 가리키는 단위다. 하한과 상한은 사람 단위 군집 강건 표준오차로 구한 위험비의 95% 신뢰구간이고, $p$도 같은 표준오차로 구한 Wald 검정의 $p$값이다.
+
+```{r table3}
+#| output: asis
+mA <- coxph(Surv(year, status == 1) ~ klf + func10 + age10 + female + bmi5, data = S, cluster = ID, ties = "efron")
+labA <- c(kl_lab, func10 = "기준 기능 (10점)", age10 = "나이 (10세)", female = "여성", bmi5 = "BMI (5)")
+t3 <- hr_tab(mA, names(coef(mA)), labA)
+cat("**표 3. 모형 A: 기준 공변량의 위험비 (사람 단위 군집 강건 신뢰구간)**\n\n")
+print(tab(t3, 2))
+zph <- cox.zph(mA)
+hrA <- exp(coef(mA))
+```
+
+표에서 KL 등급의 위험비는 등급마다 크게 오른다. 다른 공변량이 같을 때 KL 4인 무릎의 치환술 위험은 KL 0의 `r f1(hrA["klf4"], 0)`배이고 KL 3은 `r f1(hrA["klf3"], 0)`배다. 같은 등급 안에서도 기준 기능 점수가 10점 나쁘면 위험이 `r f1(hrA["func10"], 2)`배다. 나이, 성별, BMI는 KL 등급과 기능을 통제하면 위험비가 1 가까이에 있다. BMI는 골관절염의 위험 요인이지만, 이미 그 결과인 구조 손상과 기능을 통제하면 치환술에 따로 더하는 것이 작다는 뜻으로 볼 수 있다.
+
+### 3. 비례위험 가정의 점검
+
+비례위험 가정은 Schoenfeld 잔차로 점검한다(Grambsch and Therneau, 1994). 각 사건 시각에서 사건이 난 무릎의 공변량과 위험집합의 가중 평균의 차이를 잔차로 두고, 그 잔차가 시간에 따라 추세를 보이는지 검정한다. 추세가 있으면 그 공변량의 위험비가 시간에 따라 변한다는 뜻이다. 모형 A의 전체 검정과 KL 등급의 검정은 모두 $p$값이 작다(각각 `r fp(zph$table["GLOBAL", "p"])`, `r fp(zph$table["klf", "p"])`).
+
+```{r zph-text}
+#| include: false
+zph_kl <- zph$table["klf", "p"]
+```
+
+KL 등급의 위험비가 시간에 따라 변한다는 증거가 있다. 그림 1에서 보듯 KL 4의 치환술은 초반에 몰려 있고 낮은 등급의 치환술은 뒤로 갈수록 늘어나므로, 등급 사이의 위험비는 추적 초반에 크고 뒤로 갈수록 작아졌을 것이다. 표 3의 위험비는 추적 기간 전체에 걸친 평균적인 비로 해석해야 한다. 위험비가 시간에 따라 변하는 것을 직접 모형화하려면 공변량과 시간의 상호작용을 넣거나 추적 기간을 나누어 따로 추정한다.
+
+## IV. 시간에 따라 바뀌는 공변량
+
+### 1. 계수 과정 표현
+
+모형 A는 등록 시점의 기능 점수만 사용한다. 그러나 수술의 결정에 영향을 주는 것은 수술 직전의 상태다. 공변량이 시간에 따라 바뀌면 위험함수를 $h_i(t) = h_0(t)\exp(x_i(t)^\top \beta)$로 쓰고, 각 사건 시각에서 그때의 공변량 값을 부분가능도에 넣는다. 실제 추정은 무릎마다 방문 사이의 구간 $(t_{ij}, t_{i,j+1}]$을 한 행으로 만드는 계수 과정(counting process) 표현으로 한다(Andersen and Gill, 1982). 각 구간에서 공변량은 구간 시작 방문의 값으로 두고, 사건은 마지막 구간의 끝에만 표시한다. 모형 B는 이렇게 직전 방문의 WOMAC 기능을 다음 방문까지 유지해 넣는다.
+
+### 2. 내부 공변량과 측정오차
+
+모형 B에는 문제가 셋 있다. 첫째, 관측된 기능 점수에는 측정오차(measurement error)가 있고, 오차가 섞인 공변량의 계수는 0 쪽으로 줄어든다(Prentice, 1982). 인과 추론 1장 V장의 감쇠(attenuation)와 동일한 현상이다. 둘째, 방문 사이의 변화를 무시한다. 방문 간격이 1\~4년이므로 직전 방문의 값은 수술 시점의 상태와 꽤 다를 수 있다. 셋째, 기능 점수는 무릎이 아직 치환술을 받지 않았어야 측정되는 내부 공변량(internal covariate)이다(Kalbfleisch and Prentice, 2002). 내부 공변량에서는 위험함수에서 생존함수를 계산하는 관계가 성립하지 않으므로, 모형 B로는 개인별 치환술 확률을 예측할 수 없다.
+
+모형 C는 다른 근사다. 먼저 종단 분석 1장의 선형 혼합모형(linear mixed model)으로 무릎마다의 기능 기울기(BLUP)를 구하고, 그것을 모형 A에 더한다. 측정오차는 줄지만 다른 문제가 생긴다. 기울기를 추적 전체의 관측으로 구하므로 시각 $t$의 위험을 설명하는 데 $t$ 뒤의 정보가 섞이고, 첫 단계의 불확실성이 둘째 단계에 전달되지 않는다(Ye et al., 2008).
+
+표 4는 세 모형에서 기능 점수의 위험비를 모은 것이다. 모형 A와 모형 B는 기능 점수 한 행씩이고, 모형 C는 기준 기능과 연간 기울기의 두 행이다. 세 모형 모두 KL 등급, 나이, 성별, BMI를 함께 넣었지만 표에는 기능 점수의 행만 적었다. 기능은 10점 단위, 기울기는 연간 1점 단위다. 하한과 상한은 사람 단위 군집 강건 표준오차로 구한 95% 신뢰구간이다.
+
+```{r table4}
+#| output: asis
+lv <- KV[!after_tkr & !is.na(func), .(ID, SIDE, month, func)]
+tv <- merge(lv, S[, .(ID, SIDE, knee, time, status, klf, age10, female, bmi5)], by = c("ID", "SIDE"))
+setorder(tv, knee, month)
+tv[, stop := pmin(shift(month, -1, fill = Inf), time), by = knee]
+tv <- tv[month < time & stop > month]
+tv[, ev := as.integer(stop == time & status == 1)]
+tv[, `:=`(start = month / 12, stop = stop / 12, func10t = func / 10)]
+mB <- coxph(Surv(start, stop, ev) ~ klf + func10t + age10 + female + bmi5, data = tv, cluster = ID, ties = "efron")
+lmm <- lmer(func ~ year + (1 + year | knee), data = merge(lv[, .(knee = paste(ID, SIDE, sep = "-"), year = month / 12, func)],
+                                                        S[, .(knee)], by = "knee"), control = lmerControl(calc.derivs = FALSE))
+rs <- ranef(lmm)$knee
+S <- merge(S, data.table(knee = rownames(rs), slope = fixef(lmm)["year"] + rs$year), by = "knee", all.x = TRUE)
+mC <- coxph(Surv(year, status == 1) ~ klf + func10 + slope + age10 + female + bmi5, data = S, cluster = ID, ties = "efron")
+t4 <- rbind(
+  cbind(모형 = "A. 기준 기능", hr_tab(mA, "func10", c(func10 = "기능 (10점)"))),
+  cbind(모형 = "B. 직전 방문의 기능", hr_tab(mB, "func10t", c(func10t = "기능 (10점)"))),
+  cbind(모형 = "C. 기준 기능 + 기울기", hr_tab(mC, c("func10", "slope"), c(func10 = "기능 (10점)", slope = "연간 기울기 (1점)"))))
+cat("**표 4. 기능 점수의 위험비: 기준 값, 시간가변 값, 2단계 기울기**\n\n")
+print(tab(t4, 2))
+hB <- exp(coef(mB))["func10t"]; hC <- exp(coef(mC))["slope"]
+```
+
+표에서 직전 방문의 기능 점수(모형 B)는 기준 기능 점수(모형 A)보다 위험비가 크다. 직전 방문의 기능이 10점 나쁘면 위험이 `r f1(hB, 2)`배다. 수술의 결정이 오래전의 상태보다 최근의 상태에 달려 있다는 당연한 결과다. 모형 C에서 연간 기울기가 1점 클 때의 위험비는 `r f1(hC, 2)`배로, 기능이 나빠지는 속도가 그 수준과 별개로 치환술과 관련된다. 그러나 이 기울기는 수술 직전의 악화까지 포함해 계산된 것이므로 미래의 정보가 섞인 값이고, 이 위험비를 예측에 사용할 수는 없다.
+
+모형 B와 모형 C는 시간에 따라 바뀌는 기능 점수를 Cox 모형에 넣는 두 가지 근사이고 각각 문제를 남긴다. 측정오차와 방문 사이의 변화, 미래의 정보라는 세 문제를 한 모형 안에서 다루는 방법이 종단 측정과 사건 시간의 결합모형이다(결합모형과 동적 예측 장).
+
+## V. 정리와 한계
+
+이 장의 결과는 셋이다. 첫째, 치환술의 위험은 기준 KL 등급에 따라 가장 크게 달라진다. KL 4 무릎은 15년 동안 절반 이상이 수술을 받았고, 그 가운데 많은 수가 초반에 받았다. 둘째, 같은 등급 안에서도 기능 점수가 나쁠수록 위험이 크고, 등록 시점의 기능보다 직전 방문의 기능이 위험과 더 강하게 관련된다. 셋째, KL 등급의 위험비는 시간에 따라 변한다. 비례위험 가정이 성립하지 않으므로 표 3의 위험비는 추적 기간 전체의 평균적인 비로 해석한다.
+
+방법의 관점에서 이 장이 보인 것은 다음과 같다. Kaplan-Meier는 공변량 하나의 수준별로 사건 없이 지낸 비율을 분포의 형태를 가정하지 않고 보여 준다. 다만 중도절단이 사건과 독립이라는 가정은 필요하다. Cox 모형은 여러 공변량을 함께 다루지만 위험비가 시간에 따라 일정하다는 가정을 더하며, 그 가정은 점검할 수 있다. 시간에 따라 바뀌는 공변량(time-varying covariate)은 계수 과정 표현으로 넣을 수 있으나, 그 공변량이 사건이 일어나기 전에만 측정되는 내부 공변량이면 모형을 개인별 확률의 예측에 사용할 수 없다.
+
+한계는 넷이다. 첫째, 치환술의 결정은 증상만이 아니라 의사의 권고, 환자의 선호, 보험과 접근성에 달려 있고, 이 데이터에는 그것이 없다. 둘째, 한 사람의 두 무릎은 군집 강건 표준오차(cluster-robust standard error)로만 다루었다. 셋째, 사망을 중도절단으로 두었다. 사망한 사람이 계속 살았다면 같은 위험으로 치환술을 받았을 것이라고 가정한 셈이며, 생존 분석 2장이 이 가정을 푼다. 넷째, 중도절단이 사건과 독립이라는 가정은 통증이 심한 사람이 더 많이 떠나는 이 코호트에서 근사일 뿐이다.
+
+## 참고문헌
+
+Andersen, P. K., and Gill, R. D. (1982). "Cox's regression model for counting processes: A large sample study." *The Annals of Statistics* 10(4), 1100–1120.
+
+Cox, D. R. (1972). "Regression models and life-tables." *Journal of the Royal Statistical Society: Series B (Methodological)* 34(2), 187–202.
+
+Efron, B. (1977). "The efficiency of Cox's likelihood function for censored data." *Journal of the American Statistical Association* 72(359), 557–565.
+
+Grambsch, P. M., and Therneau, T. M. (1994). "Proportional hazards tests and diagnostics based on weighted residuals." *Biometrika* 81(3), 515–526.
+
+Greenwood, M. (1926). *The Natural Duration of Cancer*. Reports on Public Health and Medical Subjects 33. His Majesty's Stationery Office.
+
+Kalbfleisch, J. D., and Prentice, R. L. (2002). *The Statistical Analysis of Failure Time Data* (2nd ed.). Wiley.
+
+Kaplan, E. L., and Meier, P. (1958). "Nonparametric estimation from incomplete observations." *Journal of the American Statistical Association* 53(282), 457–481.
+
+Lin, D. Y., and Wei, L. J. (1989). "The robust inference for the Cox proportional hazards model." *Journal of the American Statistical Association* 84(408), 1074–1078.
+
+Prentice, R. L. (1982). "Covariate measurement errors and parameter estimation in a failure time regression model." *Biometrika* 69(2), 331–342.
+
+Ye, W., Lin, X., and Taylor, J. M. G. (2008). "Semiparametric modeling of longitudinal measurements and time-to-event data: A two-stage regression calibration approach." *Biometrics* 64(4), 1238–1246.

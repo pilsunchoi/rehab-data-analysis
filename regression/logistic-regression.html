@@ -1,0 +1,1051 @@
+
+<!DOCTYPE html>
+
+
+<html lang="ko" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>4장. 로지스틱 회귀 — X선 손상이 큰 무릎은 통증이 잦은가 &#8212; 재활 데이터 분석 I</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=27851fe8" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=ae323b5b"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = '표시하려면 클릭';</script>
+    <script>let toggleHintHide = '숨기려면 클릭';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../_static/translations.js?v=e33e7ba0"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'regression/logistic-regression';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/custom.js?v=be83e09b"></script>
+    <link rel="index" title="색인" href="../genindex.html" />
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="종단 분석" href="../longitudinal/index.html" />
+    <link rel="prev" title="3장. 구조와 증상 — X선 손상과 통증은 얼마나 일치하는가" href="structure-and-symptoms.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="ko"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">재활 데이터 분석 I</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../knee.html">무릎 골관절염 — 어떤 질환인가</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../data/index.html">데이터</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../data/data-and-measures.html">1장. 데이터와 측정</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/multiple-imputation.html">2장. 결측의 다중 대체</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">회귀</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="structure-and-symptoms.html">3장. 구조와 증상</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">4장. 로지스틱 회귀</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../longitudinal/index.html">종단 분석</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../longitudinal/pain-trajectories.html">5장. 통증의 궤적</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../survival/index.html">생존 분석</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../survival/time-to-replacement.html">6장. 인공관절 치환술까지의 시간</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../survival/competing-risks.html">7장. 경쟁 위험</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../causal/index.html">인과 추론</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../causal/activity-and-pain.html">8장. 신체활동과 통증</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal/propensity-score.html">9장. 성향점수</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal/causal-ml.html">10장. 인과 머신러닝</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../graph/index.html">그래프 모형</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../graph/graphical-model.html">11장. 부분상관 네트워크</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../research/index.html">연구</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../research/joint-model.html">A장. 결합모형과 동적 예측</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../research/su-normal-joint-model.html">B장. 기능 궤적과 치환술 시간의 SU정규 결합모형</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../research/nonparanormal.html">C장. Nonparanormal 그래프 모형</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/pilsunchoi/rehab-data-analysis" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="소스 저장소"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="이 페이지 다운로드">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/regression/logistic-regression.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="소스 파일 다운로드"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="PDF로 인쇄"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="전체 화면으로보기"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>4장. 로지스틱 회귀 — X선 손상이 큰 무릎은 통증이 잦은가</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> 내용 </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-i">4.1 질문과 데이터</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-ii">4.2 위험, 오즈, 오즈비</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-ii-1">4.2.1 세 가지 요약</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-ii-2">4.2.2 계산</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-ii-3">4.2.3 오즈비는 위험비가 아니다</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-iii">4.3 선형 회귀를 사용하면</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-iv">4.4 로지스틱 회귀 모형</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-iv-1">4.4.1 로짓 변환</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-iv-2">4.4.2 계수와 오즈비</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-iv-3">4.4.3 최대가능도 추정</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-v">4.5 추정</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-vi">4.6 확률로 되돌리기</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-vi-1">4.6.1 표준화 위험</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-vi-2">4.6.2 한 무릎의 예측 확률</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-vii">4.7 모형의 점검</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-vii-1">4.7.1 보정</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-vii-2">4.7.2 판별력</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-viii">4.8 해석</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-viii-1">4.8.1 오즈비를 해석할 때</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-viii-2">4.8.2 이 분석으로 알 수 없는 것</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-ix">4.9 (선택) 같은 사람의 두 무릎</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-x">4.10 이 방법을 사용한 연구</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id23">참고문헌</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="x">
+<span id="regression-2"></span><h1>4장. 로지스틱 회귀 — X선 손상이 큰 무릎은 통증이 잦은가<a class="headerlink" href="#x" title="Link to this heading">#</a></h1>
+<p><a class="reference internal" href="structure-and-symptoms.html#regression-1"><span class="std std-ref">3장</span></a>은 X선의 구조 손상과 통증의 관계를 다루면서 통증을 0~20점의 점수로 두었다. 진료와 연구에서는 통증을 점수가 아니라 있음과 없음으로 묻는 일이 많다. 무릎이 자주 아픈지, 약을 먹는지, 수술을 받았는지가 그 예다. 무릎 골관절염(osteoarthritis)의 역학 연구는 “잦은 무릎 통증”이 있는지를 결과로 삼는 것이 표준에 가깝다. 결과가 둘 중 하나일 때는 선형 회귀(linear regression) 대신 로지스틱 회귀(logistic regression)를 사용한다.</p>
+<p>이 장은 <a class="reference internal" href="structure-and-symptoms.html#regression-1"><span class="std std-ref">3장</span></a>과 동일한 질문을 결과의 형태만 바꾸어 다시 분석한다. X선 손상이 큰 무릎에 통증이 잦은지를 묻는다. 다루는 것은 다음과 같다. 결과가 둘일 때 두 집단을 비교하는 세 가지 요약인 위험 차이, 위험비, 오즈비(<a class="reference internal" href="#regression-2-ii"><span class="std std-ref">4.2절</span></a>), 선형 회귀를 그대로 사용하면 생기는 일(<a class="reference internal" href="#regression-2-iii"><span class="std std-ref">4.3절</span></a>), 로지스틱 회귀 모형과 추정(<a class="reference internal" href="#regression-2-iv"><span class="std std-ref">4.4절</span></a>, <a class="reference internal" href="#regression-2-v"><span class="std std-ref">4.5절</span></a>), 추정한 계수를 확률로 되돌려 해석하는 법(<a class="reference internal" href="#regression-2-vi"><span class="std std-ref">4.6절</span></a>), 모형이 데이터에 맞는지와 개인을 얼마나 가려내는지의 점검(<a class="reference internal" href="#regression-2-vii"><span class="std std-ref">4.7절</span></a>)이다. 오즈비는 이 분야의 논문에서 가장 자주 보게 되는 숫자이고 가장 자주 잘못 해석되는 숫자다. 이 장의 절반은 그것을 해석하는 법에 사용한다.</p>
+<section id="regression-2-i">
+<span id="id1"></span><h2>4.1 질문과 데이터<a class="headerlink" href="#regression-2-i" title="Link to this heading">#</a></h2>
+<p>분석 단위(unit of analysis)는 무릎이고 데이터는 기준 방문이다. 결과는 그 무릎의 잦은 통증이다. OAI는 등록 때 무릎마다 지난 12개월 동안 통증, 쑤심, 뻣뻣함이 있었는지를 묻고, 있었다면 한 달의 대부분의 날에 그랬던 적이 있는지를 물었다. 한 달의 대부분의 날에 증상이 있었던 무릎을 잦은 통증이 있는 무릎으로 둔다. 주된 설명변수는 그 무릎의 기준 KL 등급(<a class="reference internal" href="structure-and-symptoms.html#regression-1-i"><span class="std std-ref">3.1절</span></a>)이고, 나이, 성별, BMI, CES-D를 함께 사용한다. 등록 전에 치환술(total knee replacement)을 받은 무릎은 빼고, 결과와 공변량이 모두 관측된 무릎 8,834개(4,449명)를 사용한다. 한 사람의 두 무릎이 함께 들어가므로 표준오차는 <a class="reference internal" href="structure-and-symptoms.html#regression-1-iii"><span class="std std-ref">3.3절</span></a>과 같이 사람 단위로 군집 강건하게 구한다.</p>
+<p>표 4-1은 기준 KL 등급별로 무릎을 나누어 잦은 통증의 빈도를 정리한 것이다. 행은 KL 0에서 4까지의 등급이고, 무릎 열은 그 등급의 무릎 수, 잦은 통증 열은 그 가운데 잦은 통증이 있는 무릎의 수, 비율 열은 둘의 비를 백분율로 나타낸 것이다. 공변량은 고려하지 않은 단순 집계이며, <a class="reference internal" href="#regression-2-ii"><span class="std std-ref">4.2절</span></a>의 위험, 오즈, 오즈비는 모두 이 비율에서 계산한다.</p>
+<p><strong>표 4-1. 기준 KL 등급별 잦은 무릎 통증</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>KL 등급</p></th>
+<th class="head text-right"><p>무릎</p></th>
+<th class="head text-right"><p>잦은 통증</p></th>
+<th class="head text-right"><p>비율(%)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>0</p></td>
+<td class="text-right"><p>3,413</p></td>
+<td class="text-right"><p>919</p></td>
+<td class="text-right"><p>26.9</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>1</p></td>
+<td class="text-right"><p>1,571</p></td>
+<td class="text-right"><p>487</p></td>
+<td class="text-right"><p>31.0</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>2</p></td>
+<td class="text-right"><p>2,338</p></td>
+<td class="text-right"><p>953</p></td>
+<td class="text-right"><p>40.8</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>3</p></td>
+<td class="text-right"><p>1,221</p></td>
+<td class="text-right"><p>629</p></td>
+<td class="text-right"><p>51.5</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>4</p></td>
+<td class="text-right"><p>291</p></td>
+<td class="text-right"><p>202</p></td>
+<td class="text-right"><p>69.4</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>표에서 잦은 통증의 비율은 KL 등급이 높을수록 크다. KL 0에서 26.9%, KL 4에서 69.4%다. 전체로는 36.1%의 무릎에 잦은 통증이 있으므로 잦은 통증은 드문 결과가 아니다. 이 점은 <a class="reference internal" href="#regression-2-ii"><span class="std std-ref">4.2절</span></a>에서 중요해진다. <a class="reference internal" href="structure-and-symptoms.html#regression-1"><span class="std std-ref">3장</span></a>이 본 어긋남도 이 표에 그대로 있다. X선이 정상인 KL 0 무릎의 4분의 1 이상이 자주 아프고, 말기인 KL 4 무릎의 31%는 자주 아프지 않다.</p>
+</section>
+<section id="regression-2-ii">
+<span id="id2"></span><h2>4.2 위험, 오즈, 오즈비<a class="headerlink" href="#regression-2-ii" title="Link to this heading">#</a></h2>
+<section id="regression-2-ii-1">
+<span id="id3"></span><h3>4.2.1 세 가지 요약<a class="headerlink" href="#regression-2-ii-1" title="Link to this heading">#</a></h3>
+<p>두 집단에서 결과가 일어난 비율이 다를 때 그 차이를 요약하는 방법은 셋이다. 손상이 있는 집단의 비율을 <span class="math notranslate nohighlight">\(p_1\)</span>, 없는 집단의 비율을 <span class="math notranslate nohighlight">\(p_0\)</span>라 하자. 역학에서는 이 비율을 위험이라 부른다.</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{RD} = p_1 - p_0, \qquad \mathrm{RR} = \frac{p_1}{p_0}, \qquad \mathrm{OR} = \frac{p_1 / (1 - p_1)}{p_0 / (1 - p_0)}\]</div>
+<p>위험 차이(risk difference, RD)는 두 비율의 차이이고 위험비(risk ratio, RR)는 두 비율의 비다. 오즈비(odds ratio, OR)는 비율이 아니라 오즈의 비다. 오즈는 결과가 일어날 확률을 일어나지 않을 확률로 나눈 값 <span class="math notranslate nohighlight">\(p / (1 - p)\)</span>이다. 확률이 0.2이면 오즈는 0.25이고, 0.5이면 1, 0.8이면 4다. 확률은 0과 1 사이에 있지만 오즈는 0에서 무한대까지 간다. 확률이 작을 때는 오즈가 확률과 거의 같고, 확률이 커질수록 오즈는 확률보다 훨씬 빨리 커진다.</p>
+</section>
+<section id="regression-2-ii-2">
+<span id="id4"></span><h3>4.2.2 계산<a class="headerlink" href="#regression-2-ii-2" title="Link to this heading">#</a></h3>
+<p>표 4-2는 두 가지 비교에서 세 요약을 계산한 것이다. 첫 행은 X선 골관절염이 있는 무릎(KL 2 이상)과 없는 무릎(KL 0~1)의 비교이고, 둘째 행은 KL 4와 KL 0의 비교다. 표 4-1의 수를 그대로 나눈 값이며 다른 변수는 고려하지 않았다. <span class="math notranslate nohighlight">\(p_1\)</span>과 <span class="math notranslate nohighlight">\(p_0\)</span>는 비교하는 두 집단(앞쪽이 손상이 큰 집단)에서 잦은 통증이 있는 무릎의 비율이고, 위험 차이는 둘의 차이(%포인트), 위험비는 둘의 비다. 오즈 1과 오즈 0은 두 집단의 오즈, 오즈비는 그 비다.</p>
+<p><strong>표 4-2. 두 집단의 비교: 위험 차이, 위험비, 오즈비</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>비교</p></th>
+<th class="head text-right"><p><span class="math notranslate nohighlight">\(p_1\)</span>(%)</p></th>
+<th class="head text-right"><p><span class="math notranslate nohighlight">\(p_0\)</span>(%)</p></th>
+<th class="head text-right"><p>위험 차이(%p)</p></th>
+<th class="head text-right"><p>위험비</p></th>
+<th class="head text-right"><p>오즈 1</p></th>
+<th class="head text-right"><p>오즈 0</p></th>
+<th class="head text-right"><p>오즈비</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>KL 2 이상과 KL 0~1</p></td>
+<td class="text-right"><p>46.34</p></td>
+<td class="text-right"><p>28.21</p></td>
+<td class="text-right"><p>18.13</p></td>
+<td class="text-right"><p>1.64</p></td>
+<td class="text-right"><p>0.86</p></td>
+<td class="text-right"><p>0.39</p></td>
+<td class="text-right"><p>2.20</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>KL 4와 KL 0</p></td>
+<td class="text-right"><p>69.42</p></td>
+<td class="text-right"><p>26.93</p></td>
+<td class="text-right"><p>42.49</p></td>
+<td class="text-right"><p>2.58</p></td>
+<td class="text-right"><p>2.27</p></td>
+<td class="text-right"><p>0.37</p></td>
+<td class="text-right"><p>6.16</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>표의 첫 행에서 X선 골관절염이 있는 무릎은 46.3%, 없는 무릎은 28.2%가 자주 아프다. 위험 차이는 18.1%포인트, 위험비는 1.64, 오즈비는 2.20이다. 둘째 행에서는 위험비가 2.58인데 오즈비는 6.16이다. 같은 두 집단의 같은 비교인데 한 숫자는 2.6이고 다른 숫자는 6.2이다.</p>
+</section>
+<section id="regression-2-ii-3">
+<span id="id5"></span><h3>4.2.3 오즈비는 위험비가 아니다<a class="headerlink" href="#regression-2-ii-3" title="Link to this heading">#</a></h3>
+<p>두 숫자의 관계는 다음 식으로 정해진다.</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{RR} = \frac{\mathrm{OR}}{1 - p_0 + p_0 \cdot \mathrm{OR}}\]</div>
+<p>비교 집단의 위험 <span class="math notranslate nohighlight">\(p_0\)</span>가 0에 가까우면 분모가 1에 가까워 위험비와 오즈비가 거의 같다. 드문 병의 연구에서 오즈비를 위험비처럼 해석해도 되는 것은 이 때문이다. <span class="math notranslate nohighlight">\(p_0\)</span>가 커지면 오즈비는 위험비보다 1에서 더 멀어진다(Zhang and Yu, 1998). 여기서는 KL 0 무릎의 26.9%가 이미 자주 아프다. 그래서 둘째 행의 오즈비(6.2)를 “KL 4 무릎은 잦은 통증이 6배 흔하다”로 해석하면 틀린다. 실제로는 2.6배 흔하다. 위험이 27%인 집단에서 위험이 6배가 되는 것은 불가능하다. 100%를 넘기 때문이다.</p>
+<p>오즈비를 사용하는 이유는 수학적 성질에 있다. 오즈비는 비교 집단의 위험이 얼마든 0에서 무한대까지의 값을 가질 수 있어 회귀 모형에 사용하기에 좋고(<a class="reference internal" href="#regression-2-iv"><span class="std std-ref">4.4절</span></a>), 결과에 따라 표본을 뽑는 환자-대조군 연구(case-control study)에서도 추정할 수 있는 유일한 요약이다. 그 대가로 직관적인 뜻이 없다. 오즈비를 보고할 때는 위험 차이나 위험비를 함께 보고하는 것이 좋고, 그 방법을 <a class="reference internal" href="#regression-2-vi"><span class="std std-ref">4.6절</span></a>에서 다룬다.</p>
+</section>
+</section>
+<section id="regression-2-iii">
+<span id="id6"></span><h2>4.3 선형 회귀를 사용하면<a class="headerlink" href="#regression-2-iii" title="Link to this heading">#</a></h2>
+<p>결과를 0과 1의 숫자로 두고 선형 회귀를 할 수도 있다. 그렇게 하면 회귀식은 결과가 1일 확률을 공변량의 선형 함수로 두는 모형이 된다.</p>
+<div class="math notranslate nohighlight">
+\[P(Y_i = 1 \mid x_i) = \beta_0 + x_i^\top \beta\]</div>
+<p>이 모형의 계수는 해석하기 쉽다. <span class="math notranslate nohighlight">\(\beta_k\)</span>는 <span class="math notranslate nohighlight">\(x_k\)</span>가 한 단위 클 때의 확률 차이, 즉 위험 차이다. 문제는 둘이다. 확률은 0과 1 사이에 있어야 하는데 직선은 그 범위를 벗어난다. 공변량의 값이 극단적인 관측에서 예측 확률이 0보다 작거나 1보다 크게 나올 수 있다. 그리고 확률이 0이나 1에 가까운 곳에서는 공변량의 효과가 줄어들 수밖에 없는데 직선은 그것을 반영하지 못한다. 위험이 90%인 사람의 위험을 20%포인트 더 올리는 요인은 없다. 오차의 분산이 <span class="math notranslate nohighlight">\(p(1-p)\)</span>로 관측마다 다르다는 문제도 있으나 이것은 강건 표준오차로 해결된다.</p>
+<p>이 데이터에 선형 회귀를 피팅하면 KL 4의 계수는 0.44이다. KL 4 무릎은 다른 공변량이 같은 KL 0 무릎보다 잦은 통증의 확률이 44%포인트 높다는 뜻이다. 예측값은 0.07에서 0.99 사이에 있고, 0과 1을 벗어난 것은 없다. 이 데이터에서는 선형 회귀가 크게 틀리지 않는다. 전체 위험이 36%로 0과 1에서 멀고, 공변량의 효과가 예측 확률이 0과 1을 벗어날 만큼 크지 않기 때문이다. 결과가 드물거나 아주 흔할 때, 그리고 예측 확률 자체가 필요할 때는 선형 회귀가 맞지 않는다.</p>
+</section>
+<section id="regression-2-iv">
+<span id="id7"></span><h2>4.4 로지스틱 회귀 모형<a class="headerlink" href="#regression-2-iv" title="Link to this heading">#</a></h2>
+<section id="regression-2-iv-1">
+<span id="id8"></span><h3>4.4.1 로짓 변환<a class="headerlink" href="#regression-2-iv-1" title="Link to this heading">#</a></h3>
+<p>로지스틱 회귀는 확률 대신 오즈의 로그를 공변량의 선형 함수로 둔다.</p>
+<div class="math notranslate nohighlight">
+\[\log\frac{p_i}{1 - p_i} = \beta_0 + x_i^\top \beta\]</div>
+<p>왼쪽을 로짓(logit)이라 한다. 확률이 0에서 1까지 움직일 때 로짓은 음의 무한대에서 양의 무한대까지 움직이므로, 오른쪽이 어떤 값이 되어도 확률로 되돌릴 수 있다. 되돌리는 식은 다음과 같다.</p>
+<div class="math notranslate nohighlight">
+\[p_i = \frac{\exp(\beta_0 + x_i^\top \beta)}{1 + \exp(\beta_0 + x_i^\top \beta)}\]</div>
+<p>이 함수는 S자 모양이다. 가운데에서는 가파르고 양 끝에서는 완만해져 0과 1에 가까워질 뿐 넘지 않는다. <a class="reference internal" href="#regression-2-iii"><span class="std std-ref">4.3절</span></a>에서 직선이 반영하지 못한다고 한 성질이 여기에 들어 있다.</p>
+</section>
+<section id="regression-2-iv-2">
+<span id="id9"></span><h3>4.4.2 계수와 오즈비<a class="headerlink" href="#regression-2-iv-2" title="Link to this heading">#</a></h3>
+<p>계수 <span class="math notranslate nohighlight">\(\beta_k\)</span>는 다른 공변량이 같을 때 <span class="math notranslate nohighlight">\(x_k\)</span>가 한 단위 큰 무릎의 로그 오즈가 얼마나 큰지다. 두 로그 오즈의 차이는 오즈비의 로그이므로 <span class="math notranslate nohighlight">\(\exp(\beta_k)\)</span>가 오즈비다.</p>
+<div class="math notranslate nohighlight">
+\[\exp(\beta_k) = \frac{\mathrm{odds}(x_k + 1)}{\mathrm{odds}(x_k)}\]</div>
+<p>이 모형에서 오즈비는 다른 공변량의 값이 무엇이든 같다. 이것이 로지스틱 회귀의 가정이다. 확률의 차이는 그렇지 않다. 같은 오즈비 2라도 기준 확률이 0.1이면 확률이 0.18이 되어 0.08 커지고, 기준 확률이 0.5이면 0.67이 되어 0.17 커진다. 로지스틱 회귀에서 공변량 하나의 효과를 확률로 말하려면 다른 공변량의 값을 정해야 한다. <a class="reference internal" href="#regression-2-vi"><span class="std std-ref">4.6절</span></a>이 이 문제를 다룬다.</p>
+</section>
+<section id="regression-2-iv-3">
+<span id="id10"></span><h3>4.4.3 최대가능도 추정<a class="headerlink" href="#regression-2-iv-3" title="Link to this heading">#</a></h3>
+<p>선형 회귀는 잔차 제곱합을 최소화해 계수를 구하고 그 답이 식 하나로 나온다. 로지스틱 회귀는 가능도를 최대화한다. 결과 <span class="math notranslate nohighlight">\(y_i\)</span>가 확률 <span class="math notranslate nohighlight">\(p_i\)</span>로 1이 되는 베르누이 변수라고 보면 데이터 전체의 로그가능도는 다음과 같다.</p>
+<div class="math notranslate nohighlight">
+\[\ell(\beta) = \sum_i \left\lbrace y_i \log p_i + (1 - y_i) \log(1 - p_i) \right\rbrace\]</div>
+<p>결과가 1인 무릎에서는 예측 확률 <span class="math notranslate nohighlight">\(p_i\)</span>가 클수록, 결과가 0인 무릎에서는 <span class="math notranslate nohighlight">\(p_i\)</span>가 작을수록 로그가능도가 커진다. 로그가능도를 <span class="math notranslate nohighlight">\(\beta\)</span>로 미분해 0으로 두면 다음 방정식이 나온다.</p>
+<div class="math notranslate nohighlight">
+\[\sum_i x_i (y_i - p_i) = 0\]</div>
+<p>잔차 <span class="math notranslate nohighlight">\(y_i - p_i\)</span>가 모든 공변량과 직교해야 한다는 조건으로, 선형 회귀의 정규방정식과 형태가 같다. 차이는 <span class="math notranslate nohighlight">\(p_i\)</span>가 <span class="math notranslate nohighlight">\(\beta\)</span>의 비선형 함수라는 점이다. 그래서 답이 식 하나로 나오지 않고, 초기값에서 출발해 계수를 조금씩 고쳐 가는 반복 계산으로 구한다. R의 <code class="docutils literal notranslate"><span class="pre">glm</span></code>이 이 계산을 한다. 절편이 있는 모형에서는 위 방정식 가운데 하나가 <span class="math notranslate nohighlight">\(\sum_i (y_i - p_i) = 0\)</span>이므로, 예측 확률의 평균은 언제나 관측된 비율과 같다.</p>
+</section>
+</section>
+<section id="regression-2-v">
+<span id="id11"></span><h2>4.5 추정<a class="headerlink" href="#regression-2-v" title="Link to this heading">#</a></h2>
+<p>표 4-3은 두 모형의 오즈비다. 모형 A는 KL 등급만 넣었고 모형 B는 나이, 성별, BMI, CES-D를 더했다. KL 등급은 KL 0을 기준으로 한 범주로 넣었다. 등급 사이의 간격이 같다고 가정하지 않기 위해서다. 신뢰구간은 로그 오즈비의 군집 강건 표준오차(cluster-robust standard error)로 구해 지수를 취했다. 행은 KL 0에 대한 각 KL 등급과 모형 B의 공변량이고, 열은 모형 A와 모형 B 각각의 오즈비와 95% 신뢰구간의 하한, 상한이다. 모형 A에 없는 공변량의 칸은 비워 두었다.</p>
+<p><strong>표 4-3. 잦은 무릎 통증의 오즈비 (사람 단위 군집 강건 신뢰구간)</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>항</p></th>
+<th class="head text-right"><p>A 오즈비</p></th>
+<th class="head text-right"><p>A 하한</p></th>
+<th class="head text-right"><p>A 상한</p></th>
+<th class="head text-right"><p>B 오즈비</p></th>
+<th class="head text-right"><p>B 하한</p></th>
+<th class="head text-right"><p>B 상한</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>KL 1</p></td>
+<td class="text-right"><p>1.22</p></td>
+<td class="text-right"><p>1.06</p></td>
+<td class="text-right"><p>1.40</p></td>
+<td class="text-right"><p>1.24</p></td>
+<td class="text-right"><p>1.07</p></td>
+<td class="text-right"><p>1.43</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>KL 2</p></td>
+<td class="text-right"><p>1.87</p></td>
+<td class="text-right"><p>1.65</p></td>
+<td class="text-right"><p>2.11</p></td>
+<td class="text-right"><p>1.84</p></td>
+<td class="text-right"><p>1.62</p></td>
+<td class="text-right"><p>2.10</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>KL 3</p></td>
+<td class="text-right"><p>2.88</p></td>
+<td class="text-right"><p>2.49</p></td>
+<td class="text-right"><p>3.34</p></td>
+<td class="text-right"><p>3.10</p></td>
+<td class="text-right"><p>2.66</p></td>
+<td class="text-right"><p>3.63</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>KL 4</p></td>
+<td class="text-right"><p>6.16</p></td>
+<td class="text-right"><p>4.73</p></td>
+<td class="text-right"><p>8.02</p></td>
+<td class="text-right"><p>6.97</p></td>
+<td class="text-right"><p>5.29</p></td>
+<td class="text-right"><p>9.17</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>나이 (10세)</p></td>
+<td class="text-right"><p></p></td>
+<td class="text-right"><p></p></td>
+<td class="text-right"><p></p></td>
+<td class="text-right"><p>0.76</p></td>
+<td class="text-right"><p>0.72</p></td>
+<td class="text-right"><p>0.81</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>여성</p></td>
+<td class="text-right"><p></p></td>
+<td class="text-right"><p></p></td>
+<td class="text-right"><p></p></td>
+<td class="text-right"><p>1.04</p></td>
+<td class="text-right"><p>0.93</p></td>
+<td class="text-right"><p>1.16</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>BMI (5)</p></td>
+<td class="text-right"><p></p></td>
+<td class="text-right"><p></p></td>
+<td class="text-right"><p></p></td>
+<td class="text-right"><p>1.15</p></td>
+<td class="text-right"><p>1.08</p></td>
+<td class="text-right"><p>1.21</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>CES-D (10점)</p></td>
+<td class="text-right"><p></p></td>
+<td class="text-right"><p></p></td>
+<td class="text-right"><p></p></td>
+<td class="text-right"><p>1.45</p></td>
+<td class="text-right"><p>1.34</p></td>
+<td class="text-right"><p>1.57</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>표에서 모형 A의 오즈비는 표 4-1의 비율로 직접 계산한 값과 같다. KL 4의 오즈비(6.16)는 표 4-2의 둘째 행과 동일한 숫자다. 설명변수가 범주 하나뿐이면 로지스틱 회귀는 범주별 비율을 그대로 재현하므로 회귀를 한 것이 표를 만든 것과 다르지 않다.</p>
+<p>모형 B에서 KL 등급의 오즈비는 등급마다 커진다. 나이, 성별, BMI, CES-D가 같을 때 KL 2 무릎의 잦은 통증 오즈는 KL 0의 1.84배, KL 4는 6.97배다. CES-D가 10점 높으면 오즈가 1.45배다. 우울 증상이 많은 사람이 통증을 더 자주 보고한다는, <a class="reference internal" href="../causal/activity-and-pain.html#causal-1"><span class="std std-ref">8장</span></a>에서 본 것과 같은 방향의 결과다. 나이의 오즈비는 0.76로 1보다 작다. X선 손상이 같으면 나이가 많은 사람이 통증을 덜 자주 보고한다는 뜻이다.</p>
+<p>군집(cluster)을 무시한 표준오차와 비교하면, KL 4의 로그 오즈비의 표준오차가 모형 기반으로 0.137, 군집 강건으로 0.140이다. 한 사람의 두 무릎은 통증에서 닮으므로 독립이라고 보면 표준오차가 작게 나온다. <a class="reference internal" href="structure-and-symptoms.html#regression-1-iii"><span class="std std-ref">3.3절</span></a>에서 본 것과 같다.</p>
+</section>
+<section id="regression-2-vi">
+<span id="id12"></span><h2>4.6 확률로 되돌리기<a class="headerlink" href="#regression-2-vi" title="Link to this heading">#</a></h2>
+<section id="regression-2-vi-1">
+<span id="id13"></span><h3>4.6.1 표준화 위험<a class="headerlink" href="#regression-2-vi-1" title="Link to this heading">#</a></h3>
+<p><a class="reference internal" href="#regression-2-ii"><span class="std std-ref">4.2절</span></a>에서 오즈비 하나로는 확률이 얼마나 다른지 알 수 없다고 했다. 모형 B의 오즈비 7.0도 마찬가지다. 확률로 답하려면 모형이 예측하는 확률을 직접 계산한다. 방법은 다음과 같다. 표본의 모든 무릎에 대해 다른 공변량은 그대로 두고 KL 등급만 0으로 바꾸어 예측 확률을 구하고 평균한다. KL 등급을 1, 2, 3, 4로 바꾸어 같은 일을 한다. 이렇게 구한 5개의 평균은 이 표본의 나이, 성별, BMI, CES-D 분포를 그대로 가진 무릎들이 모두 그 KL 등급이었다면 잦은 통증의 비율이 얼마였을지를 모형으로 계산한 값이다. 이것을 표준화 위험(standardized risk)이라 한다(Muller and MacLehose, 2014).</p>
+<div class="math notranslate nohighlight">
+\[\hat p(k) = \frac{1}{n} \sum_i \hat P(Y = 1 \mid \mathrm{KL} = k, \ w_i)\]</div>
+<p><span class="math notranslate nohighlight">\(w_i\)</span>는 무릎 <span class="math notranslate nohighlight">\(i\)</span>의 다른 공변량이다. 표준화 위험끼리 빼면 위험 차이, 나누면 위험비가 된다. 공변량이 같은 두 집단을 비교한 것이므로 표 4-2와 달리 공변량의 차이가 보정되어 있다. 신뢰구간은 사람을 복원 추출로 다시 뽑아 모형을 다시 피팅하는 붓스트랩(bootstrap) 300회로 구했다. 표 4-4의 행은 KL 등급이고, 열은 그 등급의 표준화 위험, KL 0에 대한 위험 차이와 위험비, 그리고 비교를 위한 모형 B의 오즈비다. 괄호 안은 95% 신뢰구간이며 오즈비에는 구간을 붙이지 않았다. KL 0 행은 비교의 기준이다.</p>
+<p><strong>표 4-4. KL 등급별 표준화 위험과 KL 0에 대한 위험 차이, 위험비, 오즈비 (모형 B, 95% 신뢰구간)</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>KL 등급</p></th>
+<th class="head text-right"><p>표준화 위험(%)</p></th>
+<th class="head text-right"><p>위험 차이(%p)</p></th>
+<th class="head text-right"><p>위험비</p></th>
+<th class="head text-right"><p>오즈비</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>0</p></td>
+<td class="text-right"><p>27.0 (25.1, 28.7)</p></td>
+<td class="text-right"><p>기준</p></td>
+<td class="text-right"><p>기준</p></td>
+<td class="text-right"><p>기준</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>1</p></td>
+<td class="text-right"><p>31.2 (28.9, 33.7)</p></td>
+<td class="text-right"><p>4.2 (1.6, 7.3)</p></td>
+<td class="text-right"><p>1.16 (1.06, 1.28)</p></td>
+<td class="text-right"><p>1.24</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>2</p></td>
+<td class="text-right"><p>40.0 (37.8, 42.2)</p></td>
+<td class="text-right"><p>13.0 (10.2, 16.0)</p></td>
+<td class="text-right"><p>1.48 (1.36, 1.62)</p></td>
+<td class="text-right"><p>1.84</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>3</p></td>
+<td class="text-right"><p>52.4 (49.2, 55.2)</p></td>
+<td class="text-right"><p>25.4 (22.0, 29.0)</p></td>
+<td class="text-right"><p>1.94 (1.79, 2.12)</p></td>
+<td class="text-right"><p>3.10</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>4</p></td>
+<td class="text-right"><p>70.6 (65.0, 75.5)</p></td>
+<td class="text-right"><p>43.6 (38.5, 49.1)</p></td>
+<td class="text-right"><p>2.62 (2.39, 2.88)</p></td>
+<td class="text-right"><p>6.97</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>표에서 공변량을 보정한 뒤 KL 4 무릎의 잦은 통증 위험은 70.6%, KL 0은 27.0%다. 위험 차이는 43.6%포인트, 위험비는 2.62, 오즈비는 6.97이다. 세 숫자가 같은 모형에서 나온 같은 비교다. 독자에게 무엇을 전하려는지에 따라 고른다. 구조 손상이 통증과 얼마나 강하게 관련되는지를 다른 연구와 비교하려면 오즈비가 관행이다. 말기 손상이 있는 무릎 100개 가운데 몇 개가 더 자주 아픈지를 말하려면 위험 차이가 맞다.</p>
+</section>
+<section id="regression-2-vi-2">
+<span id="id14"></span><h3>4.6.2 한 무릎의 예측 확률<a class="headerlink" href="#regression-2-vi-2" title="Link to this heading">#</a></h3>
+<p>같은 모형으로 특정한 무릎의 확률도 계산할 수 있다. 61세, BMI 28.5인 여성의 무릎을 예로 들면, CES-D가 5점일 때 예측 확률은 KL 0이면 26%, KL 4이면 71%다. CES-D가 25점이면 각각 42%와 83%다. KL 4와 KL 0의 오즈비는 두 경우에 똑같이 7.0이지만 확률의 차이는 45%포인트와 41%포인트로 다르다. <a class="reference internal" href="#regression-2-iv-2"><span class="std std-ref">4.4.2절</span></a>에서 말한 것이다. 오즈비가 일정하다는 가정은 확률의 차이가 일정하다는 뜻이 아니다.</p>
+</section>
+</section>
+<section id="regression-2-vii">
+<span id="id15"></span><h2>4.7 모형의 점검<a class="headerlink" href="#regression-2-vii" title="Link to this heading">#</a></h2>
+<p>모형이 낸 예측 확률을 사용할 만한지는 두 가지로 따진다(Steyerberg et al., 2010). 보정(calibration)은 예측 확률이 실제 비율과 맞는지를 묻고, 판별력(discrimination)은 결과가 있는 무릎과 없는 무릎을 예측 확률로 구분할 수 있는지를 묻는다. 둘은 다른 성질이다.</p>
+<section id="regression-2-vii-1">
+<span id="id16"></span><h3>4.7.1 보정<a class="headerlink" href="#regression-2-vii-1" title="Link to this heading">#</a></h3>
+<p>예측 확률이 30%인 무릎들을 모으면 그 가운데 30%에 실제로 잦은 통증이 있어야 한다. 이것을 확인하는 간단한 방법은 예측 확률의 크기로 무릎을 10개 집단으로 나누고 집단마다 예측 확률의 평균과 관측된 비율을 비교하는 것이다. 표 4-5는 모형 B로 이 비교를 한 결과다. 행은 예측 확률이 낮은 쪽부터 매긴 십분위이고, 열은 그 집단의 무릎 수, 예측 확률의 평균, 실제로 잦은 통증이 있는 무릎의 비율, 그리고 관측 비율에서 예측 확률의 평균을 뺀 차이(%포인트)다. 차이가 0에 가까울수록 보정이 잘 된 것이다.</p>
+<p><strong>표 4-5. 예측 확률의 십분위별 보정 (모형 B)</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>십분위</p></th>
+<th class="head text-right"><p>무릎</p></th>
+<th class="head text-right"><p>예측 확률의 평균(%)</p></th>
+<th class="head text-right"><p>관측 비율(%)</p></th>
+<th class="head text-right"><p>차이(%p)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>1</p></td>
+<td class="text-right"><p>884</p></td>
+<td class="text-right"><p>18.1</p></td>
+<td class="text-right"><p>17.1</p></td>
+<td class="text-right"><p>-1.1</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>2</p></td>
+<td class="text-right"><p>883</p></td>
+<td class="text-right"><p>22.5</p></td>
+<td class="text-right"><p>25.5</p></td>
+<td class="text-right"><p>3.0</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>3</p></td>
+<td class="text-right"><p>883</p></td>
+<td class="text-right"><p>25.8</p></td>
+<td class="text-right"><p>25.1</p></td>
+<td class="text-right"><p>-0.7</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>4</p></td>
+<td class="text-right"><p>884</p></td>
+<td class="text-right"><p>28.6</p></td>
+<td class="text-right"><p>27.9</p></td>
+<td class="text-right"><p>-0.6</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>5</p></td>
+<td class="text-right"><p>883</p></td>
+<td class="text-right"><p>31.5</p></td>
+<td class="text-right"><p>29.3</p></td>
+<td class="text-right"><p>-2.1</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>6</p></td>
+<td class="text-right"><p>883</p></td>
+<td class="text-right"><p>35.0</p></td>
+<td class="text-right"><p>34.9</p></td>
+<td class="text-right"><p>-0.1</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>7</p></td>
+<td class="text-right"><p>884</p></td>
+<td class="text-right"><p>39.0</p></td>
+<td class="text-right"><p>39.1</p></td>
+<td class="text-right"><p>0.1</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>8</p></td>
+<td class="text-right"><p>883</p></td>
+<td class="text-right"><p>44.0</p></td>
+<td class="text-right"><p>45.6</p></td>
+<td class="text-right"><p>1.6</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>9</p></td>
+<td class="text-right"><p>883</p></td>
+<td class="text-right"><p>50.9</p></td>
+<td class="text-right"><p>51.3</p></td>
+<td class="text-right"><p>0.4</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>10</p></td>
+<td class="text-right"><p>884</p></td>
+<td class="text-right"><p>65.6</p></td>
+<td class="text-right"><p>65.2</p></td>
+<td class="text-right"><p>-0.5</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>표에서 예측 확률의 평균과 관측 비율의 차이는 가장 큰 집단에서 3.0%포인트다. 예측 확률이 낮은 집단에서 실제 비율도 낮고 높은 집단에서 높다. 이 점검에는 한계가 있다. 모형을 피팅한 데이터로 보정을 보면 좋게 나오게 되어 있다. <a class="reference internal" href="#regression-2-iv-3"><span class="std std-ref">4.4.3절</span></a>에서 본 대로 예측 확률의 전체 평균은 관측 비율과 반드시 같다. 보정이 실제로 문제가 되는 것은 모형을 다른 집단에 적용할 때다. 이 장에서 확인하지는 않았지만, OAI에서 만든 모형을 통증이 더 흔한 진료실 환자에게 적용하면 예측 확률이 전반적으로 낮게 나올 가능성이 크다.</p>
+</section>
+<section id="regression-2-vii-2">
+<span id="id17"></span><h3>4.7.2 판별력<a class="headerlink" href="#regression-2-vii-2" title="Link to this heading">#</a></h3>
+<p>판별력은 ROC 곡선으로 본다. 예측 확률이 어떤 기준값 이상이면 “잦은 통증이 있다”고 판정한다고 하자. 실제로 통증이 있는 무릎 가운데 그렇게 판정된 비율이 민감도이고, 통증이 없는 무릎 가운데 없다고 판정된 비율이 특이도다. 기준값을 낮추면 민감도는 오르고 특이도는 내린다. 기준값을 1에서 0까지 옮기며 민감도를 세로축에, 1에서 특이도를 뺀 값을 가로축에 그린 것이 ROC 곡선이다. 그림 4-1은 두 모형의 곡선이다.</p>
+<figure class="align-default" id="id24">
+<img alt="그림 4-1. 잦은 무릎 통증에 대한 두 모형의 ROC 곡선" src="../_images/logistic-regression-fig1-1.png" />
+<figcaption>
+<p><span class="caption-number">그림 4 </span><span class="caption-text"><strong>그림 4-1. 잦은 무릎 통증에 대한 두 모형의 ROC 곡선</strong></span><a class="headerlink" href="#id24" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>곡선 아래의 넓이를 AUC라 한다. AUC에는 직접적인 뜻이 있다. 잦은 통증이 있는 무릎 하나와 없는 무릎 하나를 무작위로 뽑았을 때, 통증이 있는 무릎의 예측 확률이 더 높을 확률이다(Hanley and McNeil, 1982). 0.5는 동전 던지기와 같고 1은 완전한 구분이다. 그림의 대각선이 0.5에 해당한다.</p>
+<p>AUC는 모형 A가 0.62, 모형 B가 0.67이다. 피팅에 사용한 데이터로 판별력을 평가하면 조금 좋게 나오므로, 사람을 5개 묶음으로 나누어 네 묶음으로 피팅하고 나머지 한 묶음을 예측하는 교차검증(cross-validation)으로 다시 구하면 모형 B의 AUC는 0.66이다. 공변량이 몇 개뿐이고 표본이 커서 차이가 거의 없다.</p>
+<p>판별력은 높지 않다. KL 4의 오즈비가 7에 가까운데도 그렇다. 오즈비가 크다는 것과 개인을 잘 가려낸다는 것은 다르다. 그 이유는 표 4-1에 있다. KL 4 무릎은 291개로 전체의 3%뿐이고, 대부분의 무릎은 잦은 통증의 비율이 27~41%인 KL 0~2에 몰려 있다. 무릎 대부분에서 X선은 통증이 있을지 없을지를 거의 알려 주지 못한다. <a class="reference internal" href="structure-and-symptoms.html#regression-1"><span class="std std-ref">3장</span></a>이 순위상관(rank correlation)으로 보인 구조와 증상의 어긋남을 이 장은 AUC로 다시 확인했다. 큰 오즈비를 보고하는 연구를 읽을 때, 그 요인으로 환자를 선별하거나 예측할 수 있다고 넘겨짚지 않아야 한다.</p>
+</section>
+</section>
+<section id="regression-2-viii">
+<span id="id18"></span><h2>4.8 해석<a class="headerlink" href="#regression-2-viii" title="Link to this heading">#</a></h2>
+<section id="regression-2-viii-1">
+<span id="id19"></span><h3>4.8.1 오즈비를 해석할 때<a class="headerlink" href="#regression-2-viii-1" title="Link to this heading">#</a></h3>
+<p>이 장에서 오즈비에 대해 말한 것을 모으면 넷이다. 첫째, 오즈비는 위험비가 아니고 결과가 흔할수록 위험비보다 1에서 멀다(<a class="reference internal" href="#regression-2-ii-3"><span class="std std-ref">4.2.3절</span></a>). 둘째, 오즈비가 같아도 확률의 차이는 기준 확률에 따라 다르다(<a class="reference internal" href="#regression-2-vi-2"><span class="std std-ref">4.6.2절</span></a>). 셋째, 오즈비가 커도 판별력은 낮을 수 있다(<a class="reference internal" href="#regression-2-vii-2"><span class="std std-ref">4.7.2절</span></a>). 넷째는 공변량을 더할 때의 성질이다.</p>
+<p>표 4-3에서 KL 4의 오즈비는 모형 A에서 6.16, 모형 B에서 6.97이다. 선형 회귀라면 이 변화를 공변량이 교란(confounding) 변수였다는 신호로 본다. 오즈비에서는 그렇게만 볼 수 없다. 오즈비는 결과와 관련된 공변량을 모형에 더하면 그 공변량이 설명변수와 전혀 무관해도 1에서 더 멀어진다(Greenland et al., 1999). 공변량으로 사람들을 더 비슷한 집단으로 나누면 집단 안에서의 오즈비가 전체에서의 오즈비보다 커지기 때문이며, 오즈가 확률의 비선형 함수라서 생기는 일이다. 위험 차이와 위험비에는 이런 성질이 없다. 그래서 보정 전후의 오즈비 차이에는 교란과 이 성질이 섞여 있고 둘을 나눌 수 없다. 서로 다른 공변량을 넣은 두 연구의 오즈비를 그대로 비교하기 어려운 이유이기도 하다. 표 4-4의 표준화 위험은 이 문제를 피한다.</p>
+</section>
+<section id="regression-2-viii-2">
+<span id="id20"></span><h3>4.8.2 이 분석으로 알 수 없는 것<a class="headerlink" href="#regression-2-viii-2" title="Link to this heading">#</a></h3>
+<p>이 장의 데이터는 한 시점의 횡단면이다. KL 등급이 높은 무릎이 자주 아프다는 것은 손상이 통증을 만든다는 것과 맞지만 그것을 보인 것은 아니다. 과거의 손상이나 수술이 X선 변화와 통증을 따로 만들었을 수 있고, 무릎이 아파서 덜 쓰는 것이 구조에 영향을 주었을 수도 있다. 사람 사이의 비교이므로 통증을 보고하는 성향처럼 관측하지 않은 사람의 특성도 섞여 있다. 마지막 문제는 <a class="reference internal" href="#regression-2-ix"><span class="std std-ref">4.9절</span></a>의 방법으로 다룰 수 있다.</p>
+<p>결과를 둘로 나눈 데서 오는 손실도 있다. 한 달의 대부분의 날에 아픈 무릎과 매일 심하게 아픈 무릎이 같은 1이 되고, 가끔 아픈 무릎과 전혀 아프지 않은 무릎이 같은 0이 된다. <a class="reference internal" href="structure-and-symptoms.html#regression-1"><span class="std std-ref">3장</span></a>의 WOMAC 점수는 이 차이를 반영한다. 점수가 있을 때 그것을 둘로 나누어 로지스틱 회귀를 하면 정보를 버리는 것이다. 이 장이 로지스틱 회귀를 사용한 것은 “잦은 통증”이 처음부터 예와 아니오로 물은 문항이고, 이 분야의 연구가 그 문항을 결과로 사용해 왔기 때문이다.</p>
+</section>
+</section>
+<section id="regression-2-ix">
+<span id="id21"></span><h2>4.9 (선택) 같은 사람의 두 무릎<a class="headerlink" href="#regression-2-ix" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="structure-and-symptoms.html#regression-1-iv"><span class="std std-ref">3.4절</span></a>은 같은 사람의 두 무릎을 비교해 사람의 특성을 통제했다. 결과가 둘일 때 같은 일을 하는 방법이 조건부 로지스틱 회귀(conditional logistic regression)다. 사람마다 절편을 따로 두는 모형을 생각한다.</p>
+<div class="math notranslate nohighlight">
+\[\log\frac{p_{ij}}{1 - p_{ij}} = \alpha_i + x_{ij}^\top \beta\]</div>
+<p><span class="math notranslate nohighlight">\(i\)</span>는 사람, <span class="math notranslate nohighlight">\(j\)</span>는 무릎이다. <span class="math notranslate nohighlight">\(\alpha_i\)</span>는 그 사람의 통증 보고 성향, 통증 민감도, 우울, 나이처럼 두 무릎에 공통인 모든 것을 나타낸다. 사람이 수천 명이면 <span class="math notranslate nohighlight">\(\alpha_i\)</span>를 모두 추정할 수 없다. 조건부 로지스틱 회귀는 사람마다 잦은 통증이 있는 무릎의 수를 조건으로 둔 가능도를 사용해 <span class="math notranslate nohighlight">\(\alpha_i\)</span>를 추정하지 않고 없앤다. 그 결과 두 무릎의 결과가 같은 사람은 가능도에 기여하지 않는다. 두 무릎이 모두 아프거나 모두 아프지 않은 사람에게서는 KL 등급이 통증과 관련되는지를 알 수 없기 때문이다. 한쪽만 자주 아픈 사람만 정보가 되고, 추정은 그 사람들에게서 아픈 쪽 무릎의 KL 등급이 더 높은 경향이 있는지를 본다.</p>
+<p>표 4-6은 두 무릎이 모두 표본에 있는 사람들로 조건부 로지스틱 회귀를 피팅한 결과다. 모형에는 KL 등급만 넣었고, 나이, 성별, BMI, CES-D처럼 사람에 따라 정해지는 공변량은 <span class="math notranslate nohighlight">\(lpha_i\)</span>에 흡수되어 따로 넣지 않는다. 행은 KL 0에 대한 각 KL 등급이고, 열은 조건부 오즈비와 그 95% 신뢰구간의 하한, 상한, 그리고 비교를 위한 표 4-3의 모형 B 오즈비다.</p>
+<p><strong>표 4-6. 같은 사람의 두 무릎을 비교한 KL 등급의 오즈비 (조건부 로지스틱 회귀)</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>항</p></th>
+<th class="head text-right"><p>조건부 오즈비</p></th>
+<th class="head text-right"><p>하한</p></th>
+<th class="head text-right"><p>상한</p></th>
+<th class="head text-right"><p>표 4-3의 모형 B</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>KL 1</p></td>
+<td class="text-right"><p>1.72</p></td>
+<td class="text-right"><p>1.22</p></td>
+<td class="text-right"><p>2.43</p></td>
+<td class="text-right"><p>1.24</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>KL 2</p></td>
+<td class="text-right"><p>3.56</p></td>
+<td class="text-right"><p>2.47</p></td>
+<td class="text-right"><p>5.14</p></td>
+<td class="text-right"><p>1.84</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>KL 3</p></td>
+<td class="text-right"><p>10.43</p></td>
+<td class="text-right"><p>6.67</p></td>
+<td class="text-right"><p>16.28</p></td>
+<td class="text-right"><p>3.10</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>KL 4</p></td>
+<td class="text-right"><p>50.56</p></td>
+<td class="text-right"><p>24.45</p></td>
+<td class="text-right"><p>104.59</p></td>
+<td class="text-right"><p>6.97</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>두 무릎이 모두 표본에 있는 사람은 4,385명이다. 그 가운데 두 무릎의 결과가 다른 사람이 1,172명이고, 그 가운데 두 무릎의 KL 등급도 다른 606명이 KL 등급의 추정에 정보를 준다. 표에서 KL 4의 오즈비는 같은 사람 안에서 비교한 조건부 추정이 50.6, 모형 B가 7.0이다. 같은 사람의 두 무릎을 비교하면 X선 손상과 잦은 통증의 관계가 사람 사이의 비교보다 훨씬 강하게 나타난다. 사람마다 통증을 보고하는 기준이 달라서 사람 사이의 비교에서는 이 관계가 흐려져 있었다는 해석과 맞는 결과다. 다만 두 오즈비의 크기를 그대로 비교할 때는 <a class="reference internal" href="#regression-2-viii-1"><span class="std std-ref">4.8.1절</span></a>의 주의가 여기에도 적용된다. 조건부 오즈비는 사람이라는 공변량을 통제한 오즈비이므로, 교란이 전혀 없었더라도 모형 B의 오즈비보다 크게 나오는 것이 보통이다. 신뢰구간도 넓다. 정보를 주는 사람이 606명뿐이고 그 가운데 KL 4인 무릎은 더 적기 때문이다.</p>
+</section>
+<section id="regression-2-x">
+<span id="id22"></span><h2>4.10 이 방법을 사용한 연구<a class="headerlink" href="#regression-2-x" title="Link to this heading">#</a></h2>
+<p>Neogi et al. (2009)는 <a class="reference internal" href="#regression-2-ix"><span class="std std-ref">4.9절</span></a>의 설계로 구조와 통증의 관계를 다룬 대표적인 연구다. 두 코호트에서 한 사람의 두 무릎 가운데 한쪽만 자주 아픈 사람을 골라, 아픈 쪽 무릎의 X선 손상이 더 큰지를 조건부 로지스틱 회귀로 분석했다. 사람 사이의 비교에서는 약하게 보이던 구조와 통증의 관계가 사람 안의 비교에서는 강하게 나타난다는 것이 그 연구의 결론이다. <a class="reference internal" href="structure-and-symptoms.html#regression-1-iv"><span class="std std-ref">3.4절</span></a>과 이 장의 <a class="reference internal" href="#regression-2-ix"><span class="std std-ref">4.9절</span></a>이 OAI에서 같은 비교를 했고, 표 4-6의 결과는 그 결론과 동일한 방향이다.</p>
+<p>OAI에서 신체활동을 다룬 Lo et al.의 두 연구도 잦은 무릎 통증을 결과로 두고 오즈비를 보고했다. Lo et al. (2022)는 운동 삼아 걷는 사람에게서 새로 생긴 잦은 무릎 통증의 오즈비가 0.6(95% 신뢰구간 0.4~0.8)이라고 보고했고, Lo et al. (2024)는 근력운동 경험이 있는 사람에게서 잦은 무릎 통증의 오즈비가 0.82(0.68~0.97)라고 보고했다.</p>
+<p>이 숫자를 해석하는 데 <a class="reference internal" href="#regression-2-ii-3"><span class="std std-ref">4.2.3절</span></a>의 식을 사용할 수 있다. 오즈비 0.6을 “통증이 40% 적다”로 해석할 수 있는지는 비교 집단의 위험에 달려 있다. 걷지 않는 사람 가운데 새로 잦은 통증이 생기는 비율이 10%라면 위험비는 0.62이고 오즈비와 거의 같다. 그 비율이 40%라면 위험비는 0.71이다. 오즈비만 보고한 논문을 읽을 때는 비교 집단에서 결과가 얼마나 흔했는지를 본문이나 표에서 찾아 함께 확인한다.</p>
+</section>
+<section id="id23">
+<h2>참고문헌<a class="headerlink" href="#id23" title="Link to this heading">#</a></h2>
+<p>Greenland, S., Robins, J. M., and Pearl, J. (1999). “Confounding and collapsibility in causal inference.” <em>Statistical Science</em> 14(1), 29–46.</p>
+<p>Hanley, J. A., and McNeil, B. J. (1982). “The meaning and use of the area under a receiver operating characteristic (ROC) curve.” <em>Radiology</em> 143(1), 29–36.</p>
+<p>Lo, G. H., Richard, M. J., McAlindon, T. E., Kriska, A. M., Price, L. L., Rockette-Wagner, B., Eaton, C. B., Hochberg, M. C., Kwoh, C. K., Nevitt, M. C., and Driban, J. B. (2024). “Strength training is associated with less knee osteoarthritis: Data from the Osteoarthritis Initiative.” <em>Arthritis &amp; Rheumatology</em> 76(3), 377–383.</p>
+<p>Lo, G. H., Vinod, S., Richard, M. J., Harkey, M. S., McAlindon, T. E., Kriska, A. M., Rockette-Wagner, B., Eaton, C. B., Hochberg, M. C., Jackson, R. D., Kwoh, C. K., Nevitt, M. C., and Driban, J. B. (2022). “Association between walking for exercise and symptomatic and structural progression in individuals with knee osteoarthritis: Data from the Osteoarthritis Initiative cohort.” <em>Arthritis &amp; Rheumatology</em> 74(10), 1660–1667.</p>
+<p>Muller, C. J., and MacLehose, R. F. (2014). “Estimating predicted probabilities from logistic regression: Different methods correspond to different target populations.” <em>International Journal of Epidemiology</em> 43(3), 962–970.</p>
+<p>Neogi, T., Felson, D., Niu, J., Nevitt, M., Lewis, C. E., Aliabadi, P., Sack, B., Torner, J., Bradley, L., and Zhang, Y. (2009). “Association between radiographic features of knee osteoarthritis and pain: Results from two cohort studies.” <em>BMJ</em> 339, b2844.</p>
+<p>Steyerberg, E. W., Vickers, A. J., Cook, N. R., Gerds, T., Gonen, M., Obuchowski, N., Pencina, M. J., and Kattan, M. W. (2010). “Assessing the performance of prediction models: A framework for traditional and novel measures.” <em>Epidemiology</em> 21(1), 128–138.</p>
+<p>Zhang, J., and Yu, K. F. (1998). “What’s the relative risk? A method of correcting odds ratios in cohort studies of common outcomes.” <em>JAMA</em> 280(19), 1690–1691.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./regression"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="structure-and-symptoms.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">이전</p>
+        <p class="prev-next-title">3장. 구조와 증상 — X선 손상과 통증은 얼마나 일치하는가</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../longitudinal/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">다음</p>
+        <p class="prev-next-title">종단 분석</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 내용
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-i">4.1 질문과 데이터</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-ii">4.2 위험, 오즈, 오즈비</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-ii-1">4.2.1 세 가지 요약</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-ii-2">4.2.2 계산</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-ii-3">4.2.3 오즈비는 위험비가 아니다</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-iii">4.3 선형 회귀를 사용하면</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-iv">4.4 로지스틱 회귀 모형</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-iv-1">4.4.1 로짓 변환</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-iv-2">4.4.2 계수와 오즈비</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-iv-3">4.4.3 최대가능도 추정</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-v">4.5 추정</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-vi">4.6 확률로 되돌리기</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-vi-1">4.6.1 표준화 위험</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-vi-2">4.6.2 한 무릎의 예측 확률</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-vii">4.7 모형의 점검</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-vii-1">4.7.1 보정</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-vii-2">4.7.2 판별력</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-viii">4.8 해석</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-viii-1">4.8.1 오즈비를 해석할 때</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-viii-2">4.8.2 이 분석으로 알 수 없는 것</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-ix">4.9 (선택) 같은 사람의 두 무릎</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-2-x">4.10 이 방법을 사용한 연구</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id23">참고문헌</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>© 2026 최필선 · 본문과 그림 <a href='https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko'>CC BY-NC-ND 4.0</a> · 코드 MIT · <a href='https://github.com/pilsunchoi/rehab-data-analysis/blob/main/NOTICE.md'>라이선스 안내</a></p>
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

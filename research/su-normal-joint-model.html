@@ -1,0 +1,1019 @@
+
+<!DOCTYPE html>
+
+
+<html lang="ko" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>B장. 기능 궤적과 치환술 시간의 SU정규 결합모형 — 결합모형을 1분 안에 피팅할 수 있는가 &#8212; 재활 데이터 분석 I</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=27851fe8" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=ae323b5b"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = '표시하려면 클릭';</script>
+    <script>let toggleHintHide = '숨기려면 클릭';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../_static/translations.js?v=e33e7ba0"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'research/su-normal-joint-model';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/custom.js?v=be83e09b"></script>
+    <link rel="index" title="색인" href="../genindex.html" />
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="C장. Nonparanormal 그래프 모형 — 정규 가정을 풀면 증상의 네트워크가 달라지는가" href="nonparanormal.html" />
+    <link rel="prev" title="A장. 결합모형과 동적 예측 — 기능의 궤적으로 치환술을 예측할 수 있는가" href="joint-model.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="ko"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">재활 데이터 분석 I</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../knee.html">무릎 골관절염 — 어떤 질환인가</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../data/index.html">데이터</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../data/data-and-measures.html">1장. 데이터와 측정</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/multiple-imputation.html">2장. 결측의 다중 대체</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../regression/index.html">회귀</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../regression/structure-and-symptoms.html">3장. 구조와 증상</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../regression/logistic-regression.html">4장. 로지스틱 회귀</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../longitudinal/index.html">종단 분석</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../longitudinal/pain-trajectories.html">5장. 통증의 궤적</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../survival/index.html">생존 분석</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../survival/time-to-replacement.html">6장. 인공관절 치환술까지의 시간</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../survival/competing-risks.html">7장. 경쟁 위험</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../causal/index.html">인과 추론</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../causal/activity-and-pain.html">8장. 신체활동과 통증</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal/propensity-score.html">9장. 성향점수</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal/causal-ml.html">10장. 인과 머신러닝</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../graph/index.html">그래프 모형</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../graph/graphical-model.html">11장. 부분상관 네트워크</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">연구</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="joint-model.html">A장. 결합모형과 동적 예측</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">B장. 기능 궤적과 치환술 시간의 SU정규 결합모형</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nonparanormal.html">C장. Nonparanormal 그래프 모형</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/pilsunchoi/rehab-data-analysis" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="소스 저장소"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="이 페이지 다운로드">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/research/su-normal-joint-model.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="소스 파일 다운로드"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="PDF로 인쇄"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="전체 화면으로보기"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>B장. 기능 궤적과 치환술 시간의 SU정규 결합모형 — 결합모형을 1분 안에 피팅할 수 있는가</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> 내용 </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-1">B.1 다변량 정규 결합모형</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-1-1">B.1.1 구조</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-1-2">B.1.2 가능도</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-1-3">B.1.3 동적 예측</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-1-4">B.1.4 선행 연구에서의 위치</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-2-su">B.2 SU정규 분포</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-2-1">B.2.1 정의</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-2-2">B.2.2 다루기 쉬움</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-3-oai">B.3 OAI 피팅</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-3-1">B.3.1 표본과 피팅</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-3-2">B.3.2 궤적과 치환술 시간의 연관</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-3-3-kl">B.3.3 KL 등급과 다른 공변량</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-su">B.4 SU정규와 로그정규</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-1">B.4.1 오차 분포의 모양</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-2">B.4.2 관측 범위 안의 누적 치환술</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-3">B.4.3 관측 범위 밖의 분위수</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-5">B.5 시뮬레이션 검증</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-jmbayes2">B.6 동적 예측: JMbayes2와의 비교</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-1">B.6.1 설계</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-2">B.6.2 결과</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-7">B.7 정리와 한계</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">참고문헌</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="b-su-1">
+<span id="research-2"></span><h1>B장. 기능 궤적과 치환술 시간의 SU정규 결합모형 — 결합모형을 1분 안에 피팅할 수 있는가<a class="headerlink" href="#b-su-1" title="Link to this heading">#</a></h1>
+<p><a class="reference internal" href="joint-model.html#research-1-i"><span class="std std-ref">A.1절</span></a>의 결합모형(joint model)은 기능 점수의 궤적과 치환술(total knee replacement)의 위험을 공통의 무작위 효과(random effects)로 묶었다. 그 모형은 무작위 효과에 대한 적분이 닫힌 형태가 아니어서 마르코프 연쇄 몬테카를로로 추정했고, 무릎 4,000개에 15분 남짓 걸렸으며, 무릎 전체로는 메모리가 모자라 피팅하지 못했다. 재활 현장의 데이터는 OAI보다 크고 측정이 잦은 경우가 많다. 영상이나 착용형 기기로 기능을 측정하면 한 사람의 측정이 수백 번이 된다. 그런 데이터에서 궤적과 사건의 연관이 있는지, 얼마나 큰지를 먼저 빠르게 확인할 수 있는 결합모형이 있으면 쓸모가 있다.</p>
+<p>이 장은 그런 모형 하나를 소개한다. 종단 측정의 무작위 효과와 변환한 사건 시간을 함께 다변량 정규분포로 두면 가능도가 닫힌 형태가 되고, 적분 없이 최대가능도로 추정할 수 있다. 변환으로 로그를 사용하면 로그정규 결합모형이고, 이것은 1990년대의 정보적 중도절단(informative censoring) 문헌에 있다(Schluchter, 1992). 이 장은 그 자리에 SU정규 분포를 사용한다. SU정규는 로그정규를 특수한 경우로 포함하면서 비대칭과 꼬리 두께를 따로 가지는 분포다(Johnson, 1949; Choi and Nam, 2008). 다루기 쉬움은 로그정규와 같고, 유연성은 더 크다.</p>
+<p>장의 구성은 다음과 같다. <a class="reference internal" href="#research-2-i"><span class="std std-ref">B.1절</span></a>은 모형과 가능도, <a class="reference internal" href="#research-2-ii"><span class="std std-ref">B.2절</span></a>은 SU정규 분포를 정의한다. <a class="reference internal" href="#research-2-iii"><span class="std std-ref">B.3절</span></a>은 OAI 무릎 전체로 피팅한 결과, <a class="reference internal" href="#research-2-iv"><span class="std std-ref">B.4절</span></a>은 SU정규와 로그정규가 어디서 같고 어디서 다른지를 본다. <a class="reference internal" href="#research-2-v"><span class="std std-ref">B.5절</span></a>은 시뮬레이션으로 추정이 참값을 복원하는지 확인하고, <a class="reference internal" href="#research-2-vi"><span class="std std-ref">B.6절</span></a>은 <a class="reference internal" href="joint-model.html#research-1"><span class="std std-ref">A장</span></a>의 JMbayes2 결합모형과 동일한 무릎에서 동적 예측(dynamic prediction)을 비교한다.</p>
+<section id="b-1">
+<span id="research-2-i"></span><h2>B.1 다변량 정규 결합모형<a class="headerlink" href="#b-1" title="Link to this heading">#</a></h2>
+<section id="b-1-1">
+<span id="research-2-i-1"></span><h3>B.1.1 구조<a class="headerlink" href="#b-1-1" title="Link to this heading">#</a></h3>
+<p>데이터와 종단 하위모형은 <a class="reference internal" href="joint-model.html#research-1-i"><span class="std std-ref">A.1절</span></a>과 같다. 무릎 <span class="math notranslate nohighlight">\(i\)</span>의 <span class="math notranslate nohighlight">\(j\)</span>번째 WOMAC 기능 점수 <span class="math notranslate nohighlight">\(y_{ij}\)</span>는 측정 시각 <span class="math notranslate nohighlight">\(t_{ij}\)</span>(연), KL 등급, 그 상호작용을 고정효과(fixed effects) <span class="math notranslate nohighlight">\(x_{ij}\)</span>로 갖고, 무릎마다 무작위 절편과 기울기를 갖는다(<a class="reference internal" href="../longitudinal/pain-trajectories.html#longitudinal-1-ii"><span class="std std-ref">5.2절</span></a>).</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} y_{ij} &amp;= x_{ij}^\top\beta + b_{0i} + b_{1i}t_{ij} + \varepsilon_{ij}, \\ b_i &amp;= (b_{0i}, b_{1i})^\top \sim N(0, D), \qquad \varepsilon_{ij} \sim N(0, \sigma^2) \end{aligned} \qquad \text{(B.1)}\end{split}\]</div>
+<p>사건 시간 쪽은 위험함수(hazard function)가 아니라 시간 자체를 모형화한다. 무릎 <span class="math notranslate nohighlight">\(i\)</span>의 참 치환술 시간 <span class="math notranslate nohighlight">\(T_i^{\ast}\)</span>를 가속수명 모형(accelerated failure time model)으로 둔다. <span class="math notranslate nohighlight">\(w_i\)</span>는 나이, 성별, BMI, KL 등급이다.</p>
+<div class="math notranslate nohighlight">
+\[\ln T_i^{\ast} = w_i^\top\gamma + \tau g(Z_i), \qquad Z_i \sim N(0, 1) \qquad \text{(B.2)}\]</div>
+<p><span class="math notranslate nohighlight">\(g\)</span>는 표준정규 확률변수를 오차로 바꾸는 증가함수다. <span class="math notranslate nohighlight">\(g(z) = z\)</span>이면 <span class="math notranslate nohighlight">\(\ln T_i^{\ast}\)</span>가 정규분포이고 로그정규 가속수명 모형이 된다. <a class="reference internal" href="#research-2-ii"><span class="std std-ref">B.2절</span></a>에서 <span class="math notranslate nohighlight">\(g\)</span>를 SU정규로 정한다. 가속수명 모형의 계수는 시간의 비로 해석한다. 다른 공변량이 같을 때 <span class="math notranslate nohighlight">\(w_k\)</span>가 한 단위 크면 치환술까지의 시간이 <span class="math notranslate nohighlight">\(\exp(\gamma_k)\)</span>배다. 1보다 작으면 수술이 이르다는 뜻이다. Cox 모형의 위험비(hazard ratio)와 방향이 반대다.</p>
+<p>두 하위모형은 <span class="math notranslate nohighlight">\(Z_i\)</span>를 통해 연결한다. <span class="math notranslate nohighlight">\(\xi_i\)</span>는 <span class="math notranslate nohighlight">\(b_i\)</span>와 독립인 표준정규 확률변수다.</p>
+<div class="math notranslate nohighlight">
+\[Z_i = \frac{a^\top b_i + \xi_i}{\sqrt{1 + a^\top D a}}, \qquad a = (a_0, a_1)^\top \qquad \text{(B.3)}\]</div>
+<p>분모는 <span class="math notranslate nohighlight">\(Z_i\)</span>의 분산을 1로 맞춘다. 그래서 <span class="math notranslate nohighlight">\(Z_i\)</span>의 주변분포는 연관의 크기와 상관없이 표준정규이고, 식 (B.2)의 주변분포가 그대로 유지된다. <span class="math notranslate nohighlight">\(a_0\)</span>는 무릎의 기능 수준과, <span class="math notranslate nohighlight">\(a_1\)</span>은 기능의 변화 속도와 치환술 시간의 연관이다. <span class="math notranslate nohighlight">\(a = 0\)</span>이면 두 하위모형은 독립이다. <span class="math notranslate nohighlight">\((b_{0i}, b_{1i}, Z_i)\)</span>가 삼변량 정규이므로, 이 모형은 무작위 효과와 변환한 사건 시간 사이에 상관을 둔 다변량 정규 모형이다.</p>
+</section>
+<section id="b-1-2">
+<span id="research-2-i-2"></span><h3>B.1.2 가능도<a class="headerlink" href="#b-1-2" title="Link to this heading">#</a></h3>
+<p>식 (B.1)과 (B.3)에서 <span class="math notranslate nohighlight">\((y_i, Z_i)\)</span>는 다변량 정규다. 그래서 가능도를 적분 없이 쓸 수 있다. <span class="math notranslate nohighlight">\(X_i\)</span>는 무릎 <span class="math notranslate nohighlight">\(i\)</span>의 고정효과 설계행렬, <span class="math notranslate nohighlight">\(R_i\)</span>는 각 행이 <span class="math notranslate nohighlight">\((1, t_{ij})\)</span>인 무작위 효과 설계행렬이다. <span class="math notranslate nohighlight">\(y_i\)</span>의 주변분포는 <span class="math notranslate nohighlight">\(N(X_i\beta, \Sigma_i)\)</span>이고 <span class="math notranslate nohighlight">\(\Sigma_i = R_i D R_i^\top + \sigma^2 I\)</span>다. 측정이 주어졌을 때 무작위 효과는 평균 <span class="math notranslate nohighlight">\(\hat b_i = M_i^{-1}R_i^\top(y_i - X_i\beta)\)</span>, 분산 <span class="math notranslate nohighlight">\(\sigma^2 M_i^{-1}\)</span>인 정규분포를 따르고, <span class="math notranslate nohighlight">\(M_i = \sigma^2 D^{-1} + R_i^\top R_i\)</span>는 <span class="math notranslate nohighlight">\(2 \times 2\)</span> 행렬이다. <a class="reference internal" href="../longitudinal/pain-trajectories.html#longitudinal-1-ii-3"><span class="std std-ref">5.2.3절</span></a>의 BLUP가 이 <span class="math notranslate nohighlight">\(\hat b_i\)</span>다. 식 (B.3)에 넣으면 <span class="math notranslate nohighlight">\(Z_i\)</span>의 조건부 분포도 정규다.</p>
+<div class="math notranslate nohighlight">
+\[Z_i \mid y_i \sim N(\mu_i, v_i), \qquad \mu_i = \frac{a^\top\hat b_i}{\sqrt{1 + a^\top D a}}, \qquad v_i = \frac{1 + \sigma^2 a^\top M_i^{-1} a}{1 + a^\top D a} \qquad \text{(B.4)}\]</div>
+<p>관측된 시간 <span class="math notranslate nohighlight">\(t_i\)</span>를 식 (B.2)로 되돌린 값을 <span class="math notranslate nohighlight">\(z_i = g^{-1}((\ln t_i - w_i^\top\gamma)/\tau)\)</span>, <span class="math notranslate nohighlight">\(q_i = (z_i - \mu_i)/\sqrt{v_i}\)</span>라 하자. <span class="math notranslate nohighlight">\(\delta_i\)</span>는 사건 지시자다. 무릎 <span class="math notranslate nohighlight">\(i\)</span>의 로그가능도 기여는 다음과 같다.</p>
+<div class="math notranslate nohighlight">
+\[\ln L_i = \ln\phi_{n_i}(y_i; X_i\beta, \Sigma_i) + \delta_i\left[\ln\phi(q_i) - \frac{1}{2}\ln v_i + \ln\left|\frac{dz_i}{dt_i}\right|\right] + (1 - \delta_i)\ln\Phi(-q_i) \qquad \text{(B.5)}\]</div>
+<p>첫 항은 <a class="reference internal" href="../longitudinal/pain-trajectories.html#longitudinal-1"><span class="std std-ref">5장</span></a>의 선형 혼합모형(linear mixed model)의 가능도다. 사건이 있으면 둘째 항, 즉 측정이 주어졌을 때 사건 시간의 밀도가 더해지고, 중도절단(censoring)이면 셋째 항, 즉 <span class="math notranslate nohighlight">\(t_i\)</span>까지 사건이 없을 확률이 더해진다. 무릎별 계산은 <span class="math notranslate nohighlight">\(2 \times 2\)</span> 행렬의 역행렬과 행렬식뿐이므로 무릎 전체를 한꺼번에 벡터 연산으로 계산할 수 있다. 추정은 준뉴턴법(BFGS)으로 로그가능도를 최대화하고, 표준오차는 수치 헤세 행렬의 역행렬에서 얻는다.</p>
+<p><a class="reference internal" href="joint-model.html#research-1"><span class="std std-ref">A장</span></a>의 모형과 비교하면 차이가 분명하다. <a class="reference internal" href="joint-model.html#research-1"><span class="std std-ref">A장</span></a>의 가능도는 무작위 효과에 대한 적분이고, 그 안에 다시 위험함수의 시간 적분이 있다. 이 모형에서는 두 적분이 모두 정규분포의 성질로 사라진다. 대가는 연관의 형태다. <a class="reference internal" href="joint-model.html#research-1"><span class="std std-ref">A장</span></a>의 모형은 시각 <span class="math notranslate nohighlight">\(t\)</span>의 위험을 그 시각의 참 기능 수준과 변화율에 연결했다. 이 모형은 무릎의 궤적 전체를 요약하는 무작위 효과를 사건 시간 전체에 연결한다. 연관이 가리키는 대상이 다르므로 <span class="math notranslate nohighlight">\(a\)</span>와 <a class="reference internal" href="joint-model.html#research-1"><span class="std std-ref">A장</span></a>의 <span class="math notranslate nohighlight">\(\alpha\)</span>를 같은 것으로 보지 않는다.</p>
+</section>
+<section id="b-1-3">
+<span id="research-2-i-3"></span><h3>B.1.3 동적 예측<a class="headerlink" href="#b-1-3" title="Link to this heading">#</a></h3>
+<p>식 (B.4)는 측정의 일부만으로도 계산된다. 시각 <span class="math notranslate nohighlight">\(s\)</span>까지의 측정 <span class="math notranslate nohighlight">\(y_i(s)\)</span>만으로 <span class="math notranslate nohighlight">\(\mu_i\)</span>와 <span class="math notranslate nohighlight">\(v_i\)</span>를 구하면, <span class="math notranslate nohighlight">\(s\)</span>까지 치환술 없이 지낸 무릎이 <span class="math notranslate nohighlight">\(s + h\)</span> 안에 치환술을 받을 확률이 닫힌 형태로 나온다. <span class="math notranslate nohighlight">\(z_i(t)\)</span>는 시각 <span class="math notranslate nohighlight">\(t\)</span>를 식 (B.2)로 되돌린 값이다.</p>
+<div class="math notranslate nohighlight">
+\[P\left(T_i^{\ast} \le s + h \mid T_i^{\ast} &gt; s, y_i(s)\right) = 1 - \frac{\Phi\left(-[z_i(s + h) - \mu_i]/\sqrt{v_i}\right)}{\Phi\left(-[z_i(s) - \mu_i]/\sqrt{v_i}\right)} \qquad \text{(B.6)}\]</div>
+<p><a class="reference internal" href="joint-model.html#research-1-ii"><span class="std std-ref">A.2절</span></a>의 예측식과 같은 것을 계산하지만, 무작위 효과의 사후분포에서 표본을 뽑을 필요가 없다. 새 방문에서 점수가 하나 더 관측되면 <span class="math notranslate nohighlight">\(\hat b_i\)</span>와 <span class="math notranslate nohighlight">\(M_i\)</span>만 다시 계산한다. 이 계산은 식 (B.5)의 무릎별 계산과 마찬가지로 <span class="math notranslate nohighlight">\(2 \times 2\)</span> 행렬의 역행렬만 필요로 하므로, 방문마다 예측을 갱신해도 계산량이 거의 늘어나지 않는다.</p>
+</section>
+<section id="b-1-4">
+<span id="research-2-i-4"></span><h3>B.1.4 선행 연구에서의 위치<a class="headerlink" href="#b-1-4" title="Link to this heading">#</a></h3>
+<p>이 구조는 새로운 것이 아니다. 로그정규 버전은 연속 측정의 변화율을 분석할 때 정보적 중도절단을 다루는 방법으로 제안되었다(Schluchter, 1992). 더 일반적으로, 종단 측정과 사건 시간을 가우스 코퓰라로 묶으면 사건 시간의 주변분포함수 <span class="math notranslate nohighlight">\(F\)</span>가 무엇이든 <span class="math notranslate nohighlight">\(\Phi^{-1}(F(T_i^{\ast}))\)</span>와 종단 측정이 다변량 정규가 되고, 정확한 가능도와 동적 예측이 같은 방식으로 계산된다(Zhang et al., 2023). 식 (B.2)와 (B.3)은 그 틀에서 주변분포를 SU정규로, 상관 구조를 무작위 절편과 기울기로 정한 경우다. SU정규를 고르는 이유는 <a class="reference internal" href="#research-2-ii"><span class="std std-ref">B.2절</span></a>에서 본다.</p>
+</section>
+</section>
+<section id="b-2-su">
+<span id="research-2-ii"></span><h2>B.2 SU정규 분포<a class="headerlink" href="#b-2-su" title="Link to this heading">#</a></h2>
+<section id="b-2-1">
+<span id="research-2-ii-1"></span><h3>B.2.1 정의<a class="headerlink" href="#b-2-1" title="Link to this heading">#</a></h3>
+<p>확률변수 <span class="math notranslate nohighlight">\(X\)</span>가 다음을 만족하면 SU정규 분포를 따른다고 한다. <span class="math notranslate nohighlight">\(Z\)</span>는 표준정규 확률변수다.</p>
+<div class="math notranslate nohighlight">
+\[\sinh^{-1}\left(\frac{X - m}{s}\right) = \lambda + \theta Z \qquad \text{(B.7)}\]</div>
+<p><span class="math notranslate nohighlight">\(m\)</span>은 위치, <span class="math notranslate nohighlight">\(s &gt; 0\)</span>는 척도, <span class="math notranslate nohighlight">\(\lambda\)</span>는 비대칭, <span class="math notranslate nohighlight">\(\theta &gt; 0\)</span>는 꼬리 두께를 정한다. <span class="math notranslate nohighlight">\(\lambda = 0\)</span>이면 대칭이고, <span class="math notranslate nohighlight">\(\lambda &gt; 0\)</span>이면 오른쪽 꼬리가 길다. <span class="math notranslate nohighlight">\(\theta\)</span>가 클수록 꼬리가 두껍다. 이 분포는 Johnson (1949)의 <span class="math notranslate nohighlight">\(S_U\)</span> 분포와 같다. Johnson의 표기 <span class="math notranslate nohighlight">\(Z = \gamma + \delta\sinh^{-1}((X - \xi)/\lambda_J)\)</span>와는 <span class="math notranslate nohighlight">\(\theta = 1/\delta\)</span>, <span class="math notranslate nohighlight">\(\lambda = -\gamma/\delta\)</span>, <span class="math notranslate nohighlight">\(m = \xi\)</span>, <span class="math notranslate nohighlight">\(s = \lambda_J\)</span>로 대응한다. 여기서는 로그정규 <span class="math notranslate nohighlight">\(\ln X = \mu + \sigma Z\)</span>와 같은 형태가 되도록 정규 확률변수 쪽에 위치와 척도를 둔 표기를 사용한다(Choi and Nam, 2008).</p>
+<p>식 (B.2)의 <span class="math notranslate nohighlight">\(g\)</span>는 식 (B.7)을 표준화한 것이다.</p>
+<div class="math notranslate nohighlight">
+\[g(z) = \frac{\sinh(\lambda + \theta z) - \sinh\lambda}{\theta\cosh\lambda} \qquad \text{(B.8)}\]</div>
+<p><span class="math notranslate nohighlight">\(g(0) = 0\)</span>이고 <span class="math notranslate nohighlight">\(g'(0) = 1\)</span>이다. 그래서 <span class="math notranslate nohighlight">\(\exp(w_i^\top\gamma)\)</span>는 치환술 시간의 주변 중위값이고, <span class="math notranslate nohighlight">\(\tau\)</span>는 중위값 근처에서 로그정규의 <span class="math notranslate nohighlight">\(\sigma\)</span>와 동일한 척도다. <span class="math notranslate nohighlight">\(\theta \to 0\)</span>이면 <span class="math notranslate nohighlight">\(g(z) \to z\)</span>가 되어 로그정규 모형으로 돌아간다. 로그정규 결합모형은 이 모형에 들어 있는 특수한 경우다.</p>
+</section>
+<section id="b-2-2">
+<span id="research-2-ii-2"></span><h3>B.2.2 다루기 쉬움<a class="headerlink" href="#b-2-2" title="Link to this heading">#</a></h3>
+<p>SU정규를 사용하는 이유는 셋이다. 첫째, 식 (B.8)과 그 역함수 <span class="math notranslate nohighlight">\(g^{-1}(e) = [\sinh^{-1}(\sinh\lambda + \theta e\cosh\lambda) - \lambda]/\theta\)</span>가 모두 초등함수다. 식 (B.5)의 <span class="math notranslate nohighlight">\(z_i\)</span>와 야코비안, 식 (B.6)의 확률, 분위수가 모두 로그정규와 동일한 계산량으로 나온다. 일반적인 코퓰라 모형에서는 주변분포함수의 역함수를 정규 분위수로 다시 바꾸는 <span class="math notranslate nohighlight">\(\Phi^{-1}(F(\cdot))\)</span> 계산이 필요하다. 둘째, 파라미터가 둘 늘어날 뿐이고, 로그정규가 그 안에 있으므로 로그정규로 충분한지를 가능도비로 검정할 수 있다. 셋째, 측정을 조건으로 한 뒤에도 사건 시간이 같은 분포족에 남는다. 식 (B.4)에서 <span class="math notranslate nohighlight">\(Z_i\)</span>의 조건부 분포가 정규이므로, 측정이 주어진 무릎의 치환술 시간은 위치와 척도가 바뀐 SU정규 가속수명 모형으로 해석된다.</p>
+</section>
+</section>
+<section id="b-3-oai">
+<span id="research-2-iii"></span><h2>B.3 OAI 피팅<a class="headerlink" href="#b-3-oai" title="Link to this heading">#</a></h2>
+<section id="b-3-1">
+<span id="research-2-iii-1"></span><h3>B.3.1 표본과 피팅<a class="headerlink" href="#b-3-1" title="Link to this heading">#</a></h3>
+<p>표본은 <a class="reference internal" href="joint-model.html#research-1-i"><span class="std std-ref">A.1절</span></a>의 결합모형과 동일한 정의다. 마지막 WOMAC 방문에서 중도절단하고 사망도 중도절단으로 다룬다. <a class="reference internal" href="joint-model.html#research-1"><span class="std std-ref">A장</span></a>과 달리 표본을 뽑지 않고 무릎 전체를 사용한다. 무릎 8,909개, 치환술 884건, 기능 점수 측정 90,605회다. 파라미터는 로그정규 모형이 25개, SU정규 모형이 27개다. 피팅 시간은 로그정규 49초, SU정규 62초였다. 두 모형 모두 최적화가 수렴했고 헤세 행렬이 양의 정부호였다.</p>
+</section>
+<section id="b-3-2">
+<span id="research-2-iii-2"></span><h3>B.3.2 궤적과 치환술 시간의 연관<a class="headerlink" href="#b-3-2" title="Link to this heading">#</a></h3>
+<p>표 B-1은 세 모형의 최대 로그가능도를 비교한 것이다. 행은 모형이고, 아래로 갈수록 앞 모형에 파라미터를 더한 모형이다. 독립 모형은 로그정규 결합모형에서 <span class="math notranslate nohighlight">\(a = 0\)</span>으로 둔 것으로, <a class="reference internal" href="../longitudinal/pain-trajectories.html#longitudinal-1"><span class="std std-ref">5장</span></a>의 혼합모형(mixed model)과 로그정규 가속수명 모형을 따로 피팅한 것과 같다. 열은 파라미터 수, 최대 로그가능도, 그리고 바로 앞 행의 모형과 비교한 가능도비 통계량(로그가능도 차이의 2배)이다. 각 단계에서 더해지는 파라미터는 둘이므로 가능도비 통계량은 자유도 2의 카이제곱 분포와 비교한다.</p>
+<p><strong>표 B-1. 세 모형의 최대 로그가능도</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>모형</p></th>
+<th class="head text-right"><p>파라미터</p></th>
+<th class="head text-right"><p>로그가능도</p></th>
+<th class="head text-right"><p>앞 모형과의 가능도비 통계량</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>독립 (<span class="math notranslate nohighlight">\(a = 0\)</span>), 로그정규</p></td>
+<td class="text-right"><p>23</p></td>
+<td class="text-right"><p>-311,761.9</p></td>
+<td class="text-right"><p></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>결합, 로그정규</p></td>
+<td class="text-right"><p>25</p></td>
+<td class="text-right"><p>-311,524.1</p></td>
+<td class="text-right"><p>475.6</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>결합, SU정규</p></td>
+<td class="text-right"><p>27</p></td>
+<td class="text-right"><p>-311,513.6</p></td>
+<td class="text-right"><p>21.0</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>궤적과 치환술 시간의 연관은 뚜렷하다. 독립 모형에 연관 파라미터 둘을 더하면 가능도비 통계량이 자유도 2에서 크다(475.6). 표 B-2는 두 결합모형의 연관 파라미터와 형상 파라미터를 함께 제시한 것이다. 행은 식 (B.3)의 연관 파라미터 <span class="math notranslate nohighlight">\(a_0\)</span>, <span class="math notranslate nohighlight">\(a_1\)</span>, 식 (B.2)의 척도 <span class="math notranslate nohighlight">\(\tau\)</span>의 로그, 식 (B.7)의 비대칭 <span class="math notranslate nohighlight">\(\lambda\)</span>와 꼬리 두께 <span class="math notranslate nohighlight">\(\theta\)</span>의 로그다. 열은 모형별 추정값과 표준오차다. 로그정규 모형에는 <span class="math notranslate nohighlight">\(\lambda\)</span>와 <span class="math notranslate nohighlight">\(\theta\)</span>가 없으므로 그 칸은 비어 있다.</p>
+<p><strong>표 B-2. 연관 파라미터와 형상 파라미터의 추정값</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>파라미터</p></th>
+<th class="head text-right"><p>로그정규 추정값</p></th>
+<th class="head text-right"><p>로그정규 표준오차</p></th>
+<th class="head text-right"><p>SU정규 추정값</p></th>
+<th class="head text-right"><p>SU정규 표준오차</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(a_0\)</span>: 기능 수준의 연관</p></td>
+<td class="text-right"><p>-0.045</p></td>
+<td class="text-right"><p>0.003</p></td>
+<td class="text-right"><p>-0.045</p></td>
+<td class="text-right"><p>0.003</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><span class="math notranslate nohighlight">\(a_1\)</span>: 기능 기울기의 연관</p></td>
+<td class="text-right"><p>-0.938</p></td>
+<td class="text-right"><p>0.062</p></td>
+<td class="text-right"><p>-0.945</p></td>
+<td class="text-right"><p>0.062</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(\ln\tau\)</span>: 척도</p></td>
+<td class="text-right"><p>0.122</p></td>
+<td class="text-right"><p>0.026</p></td>
+<td class="text-right"><p>0.092</p></td>
+<td class="text-right"><p>0.088</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><span class="math notranslate nohighlight">\(\lambda\)</span>: 비대칭</p></td>
+<td class="text-right"><p></p></td>
+<td class="text-right"><p></p></td>
+<td class="text-right"><p>0.430</p></td>
+<td class="text-right"><p>0.203</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(\ln\theta\)</span>: 꼬리 두께</p></td>
+<td class="text-right"><p></p></td>
+<td class="text-right"><p></p></td>
+<td class="text-right"><p>-0.669</p></td>
+<td class="text-right"><p>0.204</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>두 연관 파라미터는 모두 음수다. 기능 점수는 높을수록 나쁘므로, 기능이 나쁘고 빨리 나빠지는 무릎일수록 <span class="math notranslate nohighlight">\(Z_i\)</span>가 작고 치환술이 이르다. 크기는 시간의 비로 해석하는 것이 쉽다. 같은 공변량에서 무작위 절편이 10점 나쁜 무릎은 치환술까지의 조건부 중위값이 0.66배이고, 기울기가 연 1점 빠른 무릎은 0.43배다. 무작위 절편의 표준편차가 8.5점, 기울기의 표준편차가 연 0.57점이므로, 기울기의 1점은 무릎 사이의 차이로 보면 큰 값이다. <span class="math notranslate nohighlight">\(Z_i\)</span>와 무작위 절편의 상관(-0.21)과 기울기와의 상관(-0.37)은 모두 음수이고, 두 무작위 효과가 함께 <span class="math notranslate nohighlight">\(Z_i\)</span> 분산의 24%를 설명한다.</p>
+<p>이 결과는 <a class="reference internal" href="joint-model.html#research-1-i"><span class="std std-ref">A.1절</span></a>과 방향이 같다. <a class="reference internal" href="joint-model.html#research-1"><span class="std std-ref">A장</span></a>에서도 같은 시점의 기능 수준과 함께 악화 속도가 치환술의 위험과 강하게 관련되었다. 두 모형의 연관 파라미터는 서로 다른 것을 측정하므로 크기를 직접 비교하지 않는다.</p>
+</section>
+<section id="b-3-3-kl">
+<span id="research-2-iii-3"></span><h3>B.3.3 KL 등급과 다른 공변량<a class="headerlink" href="#b-3-3-kl" title="Link to this heading">#</a></h3>
+<p>생존 하위모형의 계수는 시간의 비다. KL 0에 비해 치환술까지의 시간이 KL 1에서 0.64배, KL 2에서 0.39배, KL 3에서 0.20배, KL 4에서 0.07배다. 이 모형에서 <span class="math notranslate nohighlight">\(\exp(\gamma_k)\)</span>는 중위값만이 아니라 모든 분위수의 비다. 식 (B.2)에서 같은 <span class="math notranslate nohighlight">\(Z_i\)</span>의 분위수를 넣으면 공변량의 차이만 남기 때문이다. 나이, 성별, BMI의 시간 비는 표준오차와 비교하면 1에 가깝다. <a class="reference internal" href="../survival/time-to-replacement.html#survival-1"><span class="std std-ref">표 6-3</span></a>에서 KL 등급과 기능을 통제하면 이 세 공변량의 위험비가 1 가까이에 있던 것과 같다.</p>
+<p>로그정규와 SU정규에서 연관 파라미터는 거의 같고(표 B-2), 표에 싣지 않은 종단 하위모형의 계수와 무작위 효과의 분산도 거의 같다. 달라지는 것은 생존 하위모형의 계수다. KL 4의 시간 비는 로그정규에서 0.066배, SU정규에서 0.075배다. 오차 분포의 모양이 바뀌면 같은 데이터에서 등급 사이의 시간 비도 바뀐다.</p>
+</section>
+</section>
+<section id="b-4-su">
+<span id="research-2-iv"></span><h2>B.4 SU정규와 로그정규<a class="headerlink" href="#b-4-su" title="Link to this heading">#</a></h2>
+<section id="b-4-1">
+<span id="research-2-iv-1"></span><h3>B.4.1 오차 분포의 모양<a class="headerlink" href="#b-4-1" title="Link to this heading">#</a></h3>
+<p>SU정규 모형은 로그정규 모형보다 로그가능도가 크다. 자유도 2의 가능도비 통계량이 크고(21.0), 카이제곱 분포에서 구한 <span class="math notranslate nohighlight">\(p\)</span>값이 작다(&lt;0.001). 로그정규는 <span class="math notranslate nohighlight">\(\theta \to 0\)</span>, 즉 파라미터 공간의 경계에 있으므로 이 <span class="math notranslate nohighlight">\(p\)</span>값은 근사다. 그래도 차이의 크기로 보아 치환술 시간의 오차는 정규분포에서 벗어난다. 형상 파라미터의 추정값은 표 B-2에 있다(<span class="math notranslate nohighlight">\(\hat\lambda\)</span>는 0.43, 표준오차 0.20; <span class="math notranslate nohighlight">\(\hat\theta\)</span>는 0.51). 그림 B-1은 표준화한 오차 <span class="math notranslate nohighlight">\(g(Z)\)</span>의 밀도를 표준정규와 함께 그린 것이다. 실선은 SU정규 추정값으로 구한 식 (B.8)의 분포, 점선은 로그정규 모형이 가정하는 표준정규 분포다. 가로축의 값이 음수일수록 치환술이 이르다.</p>
+<figure class="align-default" id="id2">
+<img alt="그림 B-1. 치환술 시간의 표준화한 오차 분포: SU정규 추정값과 표준정규" src="../_images/su-normal-joint-model-fig1-1.png" />
+<figcaption>
+<p><span class="caption-number">그림 11 </span><span class="caption-text"><strong>그림 B-1. 치환술 시간의 표준화한 오차 분포: SU정규 추정값과 표준정규</strong></span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p><span class="math notranslate nohighlight">\(\hat\lambda\)</span>가 양수이므로 오차의 분포는 오른쪽, 즉 늦은 치환술 쪽으로 기울고, 오른쪽 꼬리가 정규보다 두껍다. 왼쪽에서는 중간 범위(-1~-3)의 밀도가 정규보다 조금 작다. 데이터에서 관측된 것은 분포의 왼쪽 끝이다. 16년 추적에서 치환술은 무릎의 9.9%에만 일어났다. 따라서 형상 파라미터의 차이는 주로 그 왼쪽 끝의 모양에서 나온 것으로 볼 수 있다.</p>
+</section>
+<section id="b-4-2">
+<span id="research-2-iv-2"></span><h3>B.4.2 관측 범위 안의 누적 치환술<a class="headerlink" href="#b-4-2" title="Link to this heading">#</a></h3>
+<p>모형이 데이터에 맞는지는 모형이 함축하는 누적 치환술 비율을 Kaplan-Meier와 비교해 본다. 식 (B.3)에서 <span class="math notranslate nohighlight">\(Z_i\)</span>의 주변분포는 표준정규이므로, 공변량 <span class="math notranslate nohighlight">\(w_i\)</span>의 무릎이 <span class="math notranslate nohighlight">\(t\)</span>까지 치환술을 받을 주변 확률은 <span class="math notranslate nohighlight">\(\Phi(z_i(t))\)</span>다. 이것을 KL 등급 묶음 안의 무릎에 대해 평균하면 그 묶음의 누적 치환술 비율이 된다. 그림 B-2는 KL 등급 묶음마다 이 값을 Kaplan-Meier 추정과 함께 그린 것이다. 실선이 Kaplan-Meier, 파선이 로그정규 결합모형, 점선이 SU정규 결합모형이고, 세로축의 범위는 묶음마다 다르다.</p>
+<figure class="align-default" id="id3">
+<img alt="그림 B-2. KL 등급 묶음별 누적 치환술 비율: Kaplan-Meier와 두 결합모형의 주변분포" src="../_images/su-normal-joint-model-fig2-1.png" />
+<figcaption>
+<p><span class="caption-number">그림 12 </span><span class="caption-text"><strong>그림 B-2. KL 등급 묶음별 누적 치환술 비율: Kaplan-Meier와 두 결합모형의 주변분포</strong></span><a class="headerlink" href="#id3" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>두 모형 모두 세 묶음에서 Kaplan-Meier를 잘 따라간다. 15년 시점의 누적 비율은 KL 3~4에서 Kaplan-Meier 41.7%, 로그정규 40.5%, SU정규 41.8%다. 추적 전체에서 Kaplan-Meier와의 차이는 가장 클 때 로그정규 2.4%포인트, SU정규 1.3%포인트다. 관측된 범위 안에서는 두 모형의 차이가 작고, 어느 쪽도 데이터와 크게 어긋나지 않는다. 로그가능도의 차이는 이 그림에서 눈에 띄는 차이로 나타나지 않는다.</p>
+</section>
+<section id="b-4-3">
+<span id="research-2-iv-3"></span><h3>B.4.3 관측 범위 밖의 분위수<a class="headerlink" href="#b-4-3" title="Link to this heading">#</a></h3>
+<p>두 모형이 달라지는 곳은 데이터가 없는 곳이다. 표 B-3은 나이, 성별, BMI가 기준값(61세, 남성, BMI 28.5)인 무릎에서 치환술 시간의 주변 분위수를 KL 등급별로 제시한 것이다. 행은 KL 등급과 분위의 조합이고, 열은 로그정규 모형과 SU정규 모형이 함축하는 분위수(년)와 두 값의 비(SU정규 / 로그정규)다. 비가 1에서 멀수록 두 모형의 차이가 크다. KL 2 이상의 5%와 10% 분위수는 추적 기간 안에 있다. KL 0의 분위수 전부, KL 2의 25%와 50% 분위수, KL 3의 50% 분위수는 추적 기간(16년)을 넘는다.</p>
+<p><strong>표 B-3. 기준 프로필 무릎의 치환술 시간 분위수</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>KL 등급</p></th>
+<th class="head text-left"><p>분위</p></th>
+<th class="head text-right"><p>로그정규(년)</p></th>
+<th class="head text-right"><p>SU정규(년)</p></th>
+<th class="head text-right"><p>SU정규 / 로그정규</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>0</p></td>
+<td class="text-left"><p>5%</p></td>
+<td class="text-right"><p>21.01</p></td>
+<td class="text-right"><p>21.26</p></td>
+<td class="text-right"><p>1.01</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>0</p></td>
+<td class="text-left"><p>10%</p></td>
+<td class="text-right"><p>31.67</p></td>
+<td class="text-right"><p>31.19</p></td>
+<td class="text-right"><p>0.99</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>0</p></td>
+<td class="text-left"><p>25%</p></td>
+<td class="text-right"><p>62.88</p></td>
+<td class="text-right"><p>57.54</p></td>
+<td class="text-right"><p>0.92</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>0</p></td>
+<td class="text-left"><p>50%</p></td>
+<td class="text-right"><p>134.72</p></td>
+<td class="text-right"><p>116.09</p></td>
+<td class="text-right"><p>0.86</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>2</p></td>
+<td class="text-left"><p>5%</p></td>
+<td class="text-right"><p>7.84</p></td>
+<td class="text-right"><p>8.22</p></td>
+<td class="text-right"><p>1.05</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>2</p></td>
+<td class="text-left"><p>10%</p></td>
+<td class="text-right"><p>11.82</p></td>
+<td class="text-right"><p>12.06</p></td>
+<td class="text-right"><p>1.02</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>2</p></td>
+<td class="text-left"><p>25%</p></td>
+<td class="text-right"><p>23.47</p></td>
+<td class="text-right"><p>22.26</p></td>
+<td class="text-right"><p>0.95</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>2</p></td>
+<td class="text-left"><p>50%</p></td>
+<td class="text-right"><p>50.28</p></td>
+<td class="text-right"><p>44.90</p></td>
+<td class="text-right"><p>0.89</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>3</p></td>
+<td class="text-left"><p>5%</p></td>
+<td class="text-right"><p>3.90</p></td>
+<td class="text-right"><p>4.22</p></td>
+<td class="text-right"><p>1.08</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>3</p></td>
+<td class="text-left"><p>10%</p></td>
+<td class="text-right"><p>5.88</p></td>
+<td class="text-right"><p>6.20</p></td>
+<td class="text-right"><p>1.05</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>3</p></td>
+<td class="text-left"><p>25%</p></td>
+<td class="text-right"><p>11.67</p></td>
+<td class="text-right"><p>11.43</p></td>
+<td class="text-right"><p>0.98</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>3</p></td>
+<td class="text-left"><p>50%</p></td>
+<td class="text-right"><p>25.00</p></td>
+<td class="text-right"><p>23.06</p></td>
+<td class="text-right"><p>0.92</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>4</p></td>
+<td class="text-left"><p>5%</p></td>
+<td class="text-right"><p>1.39</p></td>
+<td class="text-right"><p>1.59</p></td>
+<td class="text-right"><p>1.14</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>4</p></td>
+<td class="text-left"><p>10%</p></td>
+<td class="text-right"><p>2.09</p></td>
+<td class="text-right"><p>2.33</p></td>
+<td class="text-right"><p>1.11</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>4</p></td>
+<td class="text-left"><p>25%</p></td>
+<td class="text-right"><p>4.15</p></td>
+<td class="text-right"><p>4.30</p></td>
+<td class="text-right"><p>1.03</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>4</p></td>
+<td class="text-left"><p>50%</p></td>
+<td class="text-right"><p>8.90</p></td>
+<td class="text-right"><p>8.67</p></td>
+<td class="text-right"><p>0.97</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>추적 기간 안의 분위수에서는 두 모형의 차이가 작다. KL 3 무릎의 10% 분위수는 로그정규 5.9년, SU정규 6.2년이다. 추적 기간을 넘는 분위수에서는 차이가 커진다. KL 2 무릎의 중위값은 로그정규 50.3년, SU정규 44.9년이다. 이 값들은 관측되지 않은 시간으로의 외삽이므로 어느 쪽도 믿을 만한 추정이 아니다. 요점은 외삽이 분포의 가정에 달려 있다는 것이다. 로그정규는 오른쪽 꼬리의 모양을 왼쪽 꼬리의 모양에서 대칭으로 정하고, SU정규는 그것을 비대칭 파라미터로 따로 둔다. 같은 데이터에서 중위값이 몇 년씩 다르게 나온다는 것은, 로그정규 모형의 외삽이 데이터보다 가정에서 나왔다는 뜻으로 볼 수 있다.</p>
+</section>
+</section>
+<section id="b-5">
+<span id="research-2-v"></span><h2>B.5 시뮬레이션 검증<a class="headerlink" href="#b-5" title="Link to this heading">#</a></h2>
+<p>추정 방법이 맞는지는 시뮬레이션으로 확인한다. <a class="reference internal" href="#research-2-iii"><span class="std std-ref">B.3절</span></a>의 SU정규 추정값을 참값으로 두고, 같은 무릎, 같은 방문 일정, 같은 공변량에서 식 (B.1)~(B.3)으로 데이터를 생성했다. 중도절단 시간은 실제 데이터의 중도절단 시간에서 뽑았고, 치환술을 받은 무릎은 그 뒤의 측정을 지웠다. 이렇게 만든 데이터를 다시 추정하기를 20번 반복했다. 표 B-4는 그 가운데 주요 파라미터 8개의 결과다. 행은 종단 하위모형의 시간 계수(KL 0), 오차 표준편차 <span class="math notranslate nohighlight">\(\sigma\)</span>의 로그, 생존 하위모형의 KL 4 계수, <span class="math notranslate nohighlight">\(\tau\)</span>의 로그, 연관 파라미터 <span class="math notranslate nohighlight">\(a_0\)</span>, <span class="math notranslate nohighlight">\(a_1\)</span>, 형상 파라미터 <span class="math notranslate nohighlight">\(\lambda\)</span>와 <span class="math notranslate nohighlight">\(\theta\)</span>의 로그다. 열은 참값, 반복 추정값의 평균과 표준편차, 각 반복에서 구한 표준오차의 중위값, 그리고 95% 신뢰구간이 참값을 포함한 반복의 비율이다. 추정이 맞다면 평균은 참값에, 표준오차의 중위값은 추정값의 표준편차에 가깝고, 포함 비율은 0.95에 가깝다.</p>
+<p><strong>표 B-4. 시뮬레이션 검증: SU정규 추정값을 참값으로 둔 반복 추정</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>파라미터</p></th>
+<th class="head text-right"><p>참값</p></th>
+<th class="head text-right"><p>추정값의 평균</p></th>
+<th class="head text-right"><p>추정값의 표준편차</p></th>
+<th class="head text-right"><p>표준오차의 중위값</p></th>
+<th class="head text-right"><p>95% 구간 포함 비율</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>종단: 시간 (KL 0)</p></td>
+<td class="text-right"><p>0.101</p></td>
+<td class="text-right"><p>0.101</p></td>
+<td class="text-right"><p>0.013</p></td>
+<td class="text-right"><p>0.014</p></td>
+<td class="text-right"><p>0.95</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><span class="math notranslate nohighlight">\(\ln\sigma\)</span></p></td>
+<td class="text-right"><p>1.790</p></td>
+<td class="text-right"><p>1.790</p></td>
+<td class="text-right"><p>0.003</p></td>
+<td class="text-right"><p>0.003</p></td>
+<td class="text-right"><p>0.95</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>생존: KL 4</p></td>
+<td class="text-right"><p>-2.595</p></td>
+<td class="text-right"><p>-2.557</p></td>
+<td class="text-right"><p>0.084</p></td>
+<td class="text-right"><p>0.103</p></td>
+<td class="text-right"><p>1.00</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><span class="math notranslate nohighlight">\(\ln\tau\)</span></p></td>
+<td class="text-right"><p>0.092</p></td>
+<td class="text-right"><p>0.093</p></td>
+<td class="text-right"><p>0.072</p></td>
+<td class="text-right"><p>0.083</p></td>
+<td class="text-right"><p>0.95</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(a_0\)</span></p></td>
+<td class="text-right"><p>-0.045</p></td>
+<td class="text-right"><p>-0.046</p></td>
+<td class="text-right"><p>0.003</p></td>
+<td class="text-right"><p>0.003</p></td>
+<td class="text-right"><p>0.95</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><span class="math notranslate nohighlight">\(a_1\)</span></p></td>
+<td class="text-right"><p>-0.945</p></td>
+<td class="text-right"><p>-0.980</p></td>
+<td class="text-right"><p>0.102</p></td>
+<td class="text-right"><p>0.093</p></td>
+<td class="text-right"><p>0.95</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(\lambda\)</span></p></td>
+<td class="text-right"><p>0.430</p></td>
+<td class="text-right"><p>0.442</p></td>
+<td class="text-right"><p>0.190</p></td>
+<td class="text-right"><p>0.185</p></td>
+<td class="text-right"><p>1.00</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><span class="math notranslate nohighlight">\(\ln\theta\)</span></p></td>
+<td class="text-right"><p>-0.669</p></td>
+<td class="text-right"><p>-0.666</p></td>
+<td class="text-right"><p>0.185</p></td>
+<td class="text-right"><p>0.187</p></td>
+<td class="text-right"><p>1.00</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>파라미터 27개 모두에서 추정값의 평균이 참값에 가깝다. 평균과 참값의 차이는 가장 클 때 추정값 표준편차의 0.55배다. 표준오차의 중위값은 추정값의 표준편차와 맞고, 95% 구간의 포함 비율은 파라미터에 따라 85~100%다. 반복이 20번이므로 포함 비율 한 칸의 차이는 5%포인트다. 헤세 행렬은 반복의 100%에서 양의 정부호였다. 구현이 식 (B.5)와 맞고, 이 크기의 데이터에서 형상 파라미터까지 식별된다는 확인이다. 치환술이 무릎의 약 10%에만 일어나 분포의 왼쪽 일부만 관측되는데도 <span class="math notranslate nohighlight">\(\lambda\)</span>와 <span class="math notranslate nohighlight">\(\theta\)</span>가 복원된다.</p>
+</section>
+<section id="b-6-jmbayes2">
+<span id="research-2-vi"></span><h2>B.6 동적 예측: JMbayes2와의 비교<a class="headerlink" href="#b-6-jmbayes2" title="Link to this heading">#</a></h2>
+<section id="b-6-1">
+<span id="research-2-vi-1"></span><h3>B.6.1 설계<a class="headerlink" href="#b-6-1" title="Link to this heading">#</a></h3>
+<p><a class="reference internal" href="joint-model.html#research-1-ii"><span class="std std-ref">A.2절</span></a>과 동일한 설계로 예측을 비교한다. <a class="reference internal" href="joint-model.html#research-1"><span class="std std-ref">A장</span></a>의 JMbayes2 모형은 무작위로 고른 무릎 4,000개로 피팅했고, 4년 시점에 치환술 없이 남은 무릎 가운데 피팅에 사용하지 않은 2,500개에서 2년 안의 치환술 확률을 예측했다. 여기서도 두 결합모형을 그 4,000개 무릎으로 다시 피팅하고, 같은 2,500개 무릎에서 식 (B.6)으로 예측한다. 4년까지의 측정만 사용한다. 랜드마크 Cox 모형도 같은 피팅 무릎 가운데 4년에 남은 무릎으로 피팅하고, 4년까지의 마지막 기능 점수를 기준 공변량과 함께 넣는다. 결합모형에서 <span class="math notranslate nohighlight">\(a = 0\)</span>으로 둔 예측은 측정을 사용하지 않는 기준이다. 5개 예측 모두 평가 무릎을 피팅에 사용하지 않았다. 피팅 시간은 무릎 4,000개에서 로그정규 8초, SU정규 11초였다. 같은 무릎으로 JMbayes2는 16분이 걸렸다.</p>
+</section>
+<section id="b-6-2">
+<span id="research-2-vi-2"></span><h3>B.6.2 결과<a class="headerlink" href="#b-6-2" title="Link to this heading">#</a></h3>
+<p>판별력(discrimination)은 <a class="reference internal" href="joint-model.html#research-1-ii-2"><span class="std std-ref">A.2.2절</span></a>의 시간의존 AUC(time-dependent AUC)로 측정한다. 4년에서 6년 사이에 치환술을 받은 무릎이 사례, 6년까지 치환술이 없었던 무릎이 대조이고, 그 사이에 중도절단된 무릎은 뺀다. 이 장의 표본 정의는 <a class="reference internal" href="joint-model.html#research-1-i"><span class="std std-ref">A.1절</span></a>의 결합모형을 따르므로, 사례와 대조의 수가 <a class="reference internal" href="joint-model.html#research-1"><span class="std std-ref">표 A-2</span></a>와 조금 다를 수 있다. 표 B-5는 5가지 예측을 행으로 놓고, 열에 평가 무릎의 사례와 대조에서 구한 AUC, 예측 확률의 평균, 사례의 관측 비율을 제시한 것이다. 관측 비율은 모든 행에서 같으며, 예측 확률의 평균과 비교하는 기준이다.</p>
+<p><strong>표 B-5. 4년 시점에서 2년 안의 치환술 예측 (평가 무릎 2,500개 가운데 사례 40, 대조 2,366)</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>예측</p></th>
+<th class="head text-right"><p>AUC</p></th>
+<th class="head text-right"><p>예측 확률의 평균(%)</p></th>
+<th class="head text-right"><p>관측 비율(%)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>SU정규 결합모형</p></td>
+<td class="text-right"><p>0.891</p></td>
+<td class="text-right"><p>1.772</p></td>
+<td class="text-right"><p>1.663</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>로그정규 결합모형</p></td>
+<td class="text-right"><p>0.894</p></td>
+<td class="text-right"><p>1.850</p></td>
+<td class="text-right"><p>1.663</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>JMbayes2 결합모형</p></td>
+<td class="text-right"><p>0.887</p></td>
+<td class="text-right"><p>1.399</p></td>
+<td class="text-right"><p>1.663</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>랜드마크 Cox</p></td>
+<td class="text-right"><p>0.869</p></td>
+<td class="text-right"><p>1.821</p></td>
+<td class="text-right"><p>1.663</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>기준 공변량만 (<span class="math notranslate nohighlight">\(a = 0\)</span>)</p></td>
+<td class="text-right"><p>0.830</p></td>
+<td class="text-right"><p>1.896</p></td>
+<td class="text-right"><p>1.663</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>표에서 기능 점수의 이력을 사용한 예측은 판별력이 더 높게 나타난다. 측정을 사용하지 않는 예측의 AUC(0.830)에 비해 4년까지의 측정을 사용하는 예측은 모두 AUC가 높다. 이 차이를 검정하지는 않았으므로 이력이 판별력을 높인다는 것은 이 표본에서의 관찰이다. 측정을 사용하는 네 예측 사이의 차이는 작다. SU정규 결합모형(0.891), 로그정규 결합모형(0.894), JMbayes2(0.887), 랜드마크 Cox(0.869)다. 사례가 40건뿐이어서 이 정도 차이는 표본의 우연으로 생길 수 있는 범위 안에 있다. 예측 확률의 평균을 관측 비율(1.66%)과 비교하면, 이 장의 두 결합모형은 관측 비율에 가깝고(SU정규 1.77%) JMbayes2는 조금 낮다(1.40%). 평균 하나의 비교이므로 보정을 점검한 것은 아니다.</p>
+<p>판별력이 같다면 남는 차이는 계산이다. 이 장의 결합모형은 JMbayes2와 동일한 무릎에서 비슷한 판별력을 내면서 피팅이 초 단위이고, 무릎 전체로도 1분 남짓에 피팅된다. 그리고 SU정규와 로그정규의 예측은 거의 같다. <a class="reference internal" href="#research-2-iv"><span class="std std-ref">B.4절</span></a>에서 본 것처럼 두 모형은 관측 범위 안에서 거의 같은 분포를 함축하고, 4년 시점의 2년 예측은 그 범위 안에 있다. 두 모형의 예측이 크게 달라지는 것은 추적 기간 밖으로 외삽할 때일 것이다.</p>
+</section>
+</section>
+<section id="b-7">
+<span id="research-2-vii"></span><h2>B.7 정리와 한계<a class="headerlink" href="#b-7" title="Link to this heading">#</a></h2>
+<p>이 장의 결과는 넷이다. 첫째, 종단 측정의 무작위 효과와 변환한 사건 시간을 다변량 정규로 두는 결합모형은 가능도가 닫힌 형태이고, OAI 무릎 전체에서 1분 남짓에 피팅된다. 둘째, 그 모형으로도 기능 궤적과 치환술 시간의 연관이 뚜렷하게 추정된다. 기능이 나쁘고 빨리 나빠지는 무릎일수록 치환술이 이르다는 <a class="reference internal" href="joint-model.html#research-1"><span class="std std-ref">A장</span></a>의 결론과 같다. 셋째, 치환술 시간의 오차는 정규분포에서 벗어나고, SU정규가 로그정규보다 데이터에 맞는다. 그 차이는 관측 범위 안의 누적 치환술과 예측에서는 작고, 관측 범위 밖의 분위수에서 커진다. 넷째, 동적 예측의 판별력은 JMbayes2 결합모형, 랜드마크 Cox와 비슷하다.</p>
+<p>재활의 관점에서 이 모형의 쓸모는 빠른 확인이다. 측정이 많은 데이터에서 궤적과 사건의 연관이 있는지, 어떤 궤적의 요약(수준인지 속도인지)이 사건과 관련되는지를 몇 분 안에 볼 수 있다. 연관이 확인되면 위험의 시간 구조를 직접 모형화하는 <a class="reference internal" href="joint-model.html#research-1"><span class="std std-ref">A장</span></a>의 모형으로 넘어가면 된다. SU정규는 그 확인을 로그정규와 동일한 비용으로 하면서, 사건 시간의 분포를 정규성 가정에 묶어 두지 않는다. 치환술까지 남은 시간의 분포, 예컨대 낮은 등급 무릎의 중위값처럼 분포의 모양 자체가 질문일 때 그 차이가 의미를 갖는다.</p>
+<p>한계는 다섯이다. 첫째, 종단 하위모형이 정규 오차를 가정한다. <a class="reference internal" href="../data/data-and-measures.html#data-1-iii"><span class="std std-ref">1.3절</span></a>에서 본 것처럼 기능 점수에는 바닥 효과(floor effect)가 있다. 이 모형에서는 다변량 정규 구조가 가능도 전체의 근거이므로 그 영향이 <a class="reference internal" href="joint-model.html#research-1"><span class="std std-ref">A장</span></a>의 모형보다 클 수 있다. 둘째, 한 사람의 두 무릎을 독립으로 다루었다. 표준오차가 작게 나왔을 것이다. 셋째, 연관 파라미터는 궤적 전체와 사건 시간 전체의 상관이어서, 위험이 그 시각의 상태에 따라 변하는 구조와는 다르다. 참 구조가 <a class="reference internal" href="joint-model.html#research-1"><span class="std std-ref">A장</span></a>의 모형과 같다면 <span class="math notranslate nohighlight">\(a\)</span>가 무엇을 측정하는지 분명하지 않다. 넷째, SU정규와 로그정규의 가능도비 검정(likelihood ratio test)은 경계 문제 때문에 근사다. 다섯째, 같은 틀에서 다른 주변분포(예컨대 Weibull)를 사용한 가우스 코퓰라 결합모형과는 비교하지 않았다.</p>
+</section>
+<section id="id1">
+<h2>참고문헌<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<p>Choi, P., and Nam, K. (2008). “Asymmetric and leptokurtic distribution for heteroscedastic asset returns: The <span class="math notranslate nohighlight">\(S_U\)</span>-normal distribution.” <em>Journal of Empirical Finance</em> 15(1), 41–63.</p>
+<p>Johnson, N. L. (1949). “Systems of frequency curves generated by methods of translation.” <em>Biometrika</em> 36(1/2), 149–176.</p>
+<p>Schluchter, M. D. (1992). “Methods for the analysis of informatively censored longitudinal data.” <em>Statistics in Medicine</em> 11(14–15), 1861–1870.</p>
+<p>Zhang, Z., Charalambous, C., and Foster, P. (2023). “Joint modelling of longitudinal measurements and survival times via a multivariate copula approach.” <em>Journal of Applied Statistics</em> 50(13), 2739–2759.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./research"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="joint-model.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">이전</p>
+        <p class="prev-next-title">A장. 결합모형과 동적 예측 — 기능의 궤적으로 치환술을 예측할 수 있는가</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="nonparanormal.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">다음</p>
+        <p class="prev-next-title">C장. Nonparanormal 그래프 모형 — 정규 가정을 풀면 증상의 네트워크가 달라지는가</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 내용
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-1">B.1 다변량 정규 결합모형</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-1-1">B.1.1 구조</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-1-2">B.1.2 가능도</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-1-3">B.1.3 동적 예측</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-1-4">B.1.4 선행 연구에서의 위치</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-2-su">B.2 SU정규 분포</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-2-1">B.2.1 정의</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-2-2">B.2.2 다루기 쉬움</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-3-oai">B.3 OAI 피팅</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-3-1">B.3.1 표본과 피팅</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-3-2">B.3.2 궤적과 치환술 시간의 연관</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-3-3-kl">B.3.3 KL 등급과 다른 공변량</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-su">B.4 SU정규와 로그정규</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-1">B.4.1 오차 분포의 모양</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-2">B.4.2 관측 범위 안의 누적 치환술</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-3">B.4.3 관측 범위 밖의 분위수</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-5">B.5 시뮬레이션 검증</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-jmbayes2">B.6 동적 예측: JMbayes2와의 비교</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-1">B.6.1 설계</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-2">B.6.2 결과</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-7">B.7 정리와 한계</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">참고문헌</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>© 2026 최필선 · 본문과 그림 <a href='https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko'>CC BY-NC-ND 4.0</a> · 코드 MIT · <a href='https://github.com/pilsunchoi/rehab-data-analysis/blob/main/NOTICE.md'>라이선스 안내</a></p>
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

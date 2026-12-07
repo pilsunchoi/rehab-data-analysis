@@ -1,0 +1,869 @@
+
+<!DOCTYPE html>
+
+
+<html lang="ko" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>8장. 신체활동과 통증 — 움직이면 덜 아픈가, 아파서 덜 움직이는가 &#8212; 재활 데이터 분석 I</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=27851fe8" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=ae323b5b"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = '표시하려면 클릭';</script>
+    <script>let toggleHintHide = '숨기려면 클릭';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../_static/translations.js?v=e33e7ba0"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'causal/activity-and-pain';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/custom.js?v=be83e09b"></script>
+    <link rel="index" title="색인" href="../genindex.html" />
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="9장. 성향점수 — 근력운동을 시작하면 통증이 달라지는가" href="propensity-score.html" />
+    <link rel="prev" title="인과 추론" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="ko"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">재활 데이터 분석 I</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../knee.html">무릎 골관절염 — 어떤 질환인가</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../data/index.html">데이터</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../data/data-and-measures.html">1장. 데이터와 측정</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/multiple-imputation.html">2장. 결측의 다중 대체</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../regression/index.html">회귀</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../regression/structure-and-symptoms.html">3장. 구조와 증상</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../regression/logistic-regression.html">4장. 로지스틱 회귀</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../longitudinal/index.html">종단 분석</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../longitudinal/pain-trajectories.html">5장. 통증의 궤적</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../survival/index.html">생존 분석</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../survival/time-to-replacement.html">6장. 인공관절 치환술까지의 시간</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../survival/competing-risks.html">7장. 경쟁 위험</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">인과 추론</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">8장. 신체활동과 통증</a></li>
+<li class="toctree-l2"><a class="reference internal" href="propensity-score.html">9장. 성향점수</a></li>
+<li class="toctree-l2"><a class="reference internal" href="causal-ml.html">10장. 인과 머신러닝</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../graph/index.html">그래프 모형</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../graph/graphical-model.html">11장. 부분상관 네트워크</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../research/index.html">연구</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../research/joint-model.html">A장. 결합모형과 동적 예측</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../research/su-normal-joint-model.html">B장. 기능 궤적과 치환술 시간의 SU정규 결합모형</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../research/nonparanormal.html">C장. Nonparanormal 그래프 모형</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/pilsunchoi/rehab-data-analysis" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="소스 저장소"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="이 페이지 다운로드">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/causal/activity-and-pain.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="소스 파일 다운로드"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="PDF로 인쇄"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="전체 화면으로보기"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>8장. 신체활동과 통증 — 움직이면 덜 아픈가, 아파서 덜 움직이는가</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> 내용 </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#causal-1-i">8.1 세 가지 질문</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#causal-1-ii">8.2 교란과 통제</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#causal-1-ii-1">8.2.1 교란</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#causal-1-ii-2">8.2.2 기준 방문의 횡단면 회귀</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#causal-1-iii">8.3 사람 사이의 차이와 사람 안의 변화</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#causal-1-iii-1">8.3.1 분해</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#causal-1-iii-2">8.3.2 고정효과</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#causal-1-iii-3">8.3.3 추정</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#causal-1-iv">8.4 시간의 순서</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#causal-1-iv-1">8.4.1 시차 모형</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#causal-1-iv-2">8.4.2 추정</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#causal-1-v">8.5 측정오차</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#causal-1-v-1">8.5.1 감쇠</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#causal-1-v-2">8.5.2 고정효과는 측정오차에 더 약하다</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#causal-1-v-3">8.5.3 민감도 분석</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#causal-1-vi">8.6 많이 움직이면 해로운가</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#causal-1-vii">8.7 정리와 한계</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">참고문헌</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="causal-1">
+<span id="id1"></span><h1>8장. 신체활동과 통증 — 움직이면 덜 아픈가, 아파서 덜 움직이는가<a class="headerlink" href="#causal-1" title="Link to this heading">#</a></h1>
+<p>운동치료(exercise therapy)는 무릎 골관절염(osteoarthritis) 진료지침(clinical guidelines)의 첫 단계이고, 무작위 대조 시험은 운동이 통증을 줄인다는 근거를 쌓아 왔다(Fransen et al., 2015). 그런데 일상에서 많이 움직이는 사람이 덜 아픈지는 다른 질문이다. 시험의 운동은 처방되고 감독된 운동이고, 일상의 활동량은 그 사람이 스스로 고른 결과다. 아픈 사람은 덜 움직이고, 건강한 사람은 더 움직이며 덜 아프다. 관찰 데이터에서 활동량과 통증의 연관을 보면 이 모든 것이 섞인다.</p>
+<p>이 장은 관찰 데이터로 그 섞임을 얼마나 풀 수 있는지를 다룬다. 소개하는 방법은 넷이다. 교란(confounding)과 그 통제(<a class="reference internal" href="#causal-1-ii"><span class="std std-ref">8.2절</span></a>), 사람 사이의 차이와 사람 안의 변화를 나누는 분해와 고정효과(<a class="reference internal" href="#causal-1-iii"><span class="std std-ref">8.3절</span></a>), 시간의 순서를 이용하는 시차 모형(<a class="reference internal" href="#causal-1-iv"><span class="std std-ref">8.4절</span></a>), 그리고 측정오차(measurement error)가 이 모든 추정을 0 쪽으로 치우치게 하는 정도를 가늠하는 민감도 분석(<a class="reference internal" href="#causal-1-v"><span class="std std-ref">8.5절</span></a>)이다. 어느 방법도 무작위 배정을 대신하지 못한다. 각 방법이 무엇을 통제하고 무엇을 남기는지를 분명히 하는 것이 이 장의 목표다.</p>
+<p>데이터는 PASE를 측정한 방문(0, 12, 24, 36, 48, 72, 96, 168개월)의 사람·방문 관측이다. <a class="reference internal" href="../data/data-and-measures.html#data-1-iii-3"><span class="std std-ref">1.3.3절</span></a>의 PASE(Washburn et al., 1993)와 WOMAC 통증을 사용한다. PASE는 사람의 값이므로 분석 단위(unit of analysis)는 사람이고, 통증은 두 무릎 가운데 더 아픈 쪽의 WOMAC 통증(0~20)이다. 어느 한쪽 무릎이라도 치환술(total knee replacement)을 받은 뒤의 방문은 뺐다. 사람 4,502명의 관측 28,895개다. PASE는 50점 단위로 넣는다. 50점은 기준 방문 표준편차의 약 0.6배다. 데이터는 <code class="docutils literal notranslate"><span class="pre">R/oai.R</span></code>의 <code class="docutils literal notranslate"><span class="pre">activity_table</span></code>이 만든다.</p>
+<section id="causal-1-i">
+<span id="id2"></span><h2>8.1 세 가지 질문<a class="headerlink" href="#causal-1-i" title="Link to this heading">#</a></h2>
+<p>활동량과 통증의 관계에는 서로 다른 세 질문이 겹쳐 있다. 첫째는 사람 사이의 질문이다. 평소에 많이 움직이는 사람은 덜 움직이는 사람보다 덜 아픈가. 둘째는 사람 안의 질문이다. 같은 사람이 평소보다 많이 움직인 해에 통증은 어떠했는가. 셋째는 방향의 질문이다. 움직임이 뒤의 통증을 바꾸는가, 통증이 뒤의 움직임을 바꾸는가.</p>
+<p>재활에서 알고 싶은 것은 둘째와 셋째에 가깝다. 한 사람에게 더 움직이라고 권할 때 그 사람의 통증이 어떻게 될지가 관심이기 때문이다. 첫째 질문의 답은 사람 사이의 비교이므로, 움직이는 사람과 움직이지 않는 사람이 활동량 말고도 여러 면에서 다르다는 문제를 안고 있다. 아래의 장들은 첫째에서 셋째로 갈수록 그 문제를 하나씩 통제한다.</p>
+</section>
+<section id="causal-1-ii">
+<span id="id3"></span><h2>8.2 교란과 통제<a class="headerlink" href="#causal-1-ii" title="Link to this heading">#</a></h2>
+<section id="causal-1-ii-1">
+<span id="id4"></span><h3>8.2.1 교란<a class="headerlink" href="#causal-1-ii-1" title="Link to this heading">#</a></h3>
+<p>활동량 <span class="math notranslate nohighlight">\(X\)</span>와 통증 <span class="math notranslate nohighlight">\(Y\)</span>의 연관이 <span class="math notranslate nohighlight">\(X\)</span>가 <span class="math notranslate nohighlight">\(Y\)</span>에 미치는 효과와 다를 수 있는 가장 흔한 이유는 둘에 함께 영향을 주는 제3의 변수 <span class="math notranslate nohighlight">\(Z\)</span>다. 이것을 교란이라 한다. 우울은 그 예다. 우울한 사람은 덜 움직이고, 같은 무릎이라도 통증을 더 강하게 느끼고 보고한다. 우울을 무시하면 활동량과 통증 사이에 활동량의 효과가 아닌 음의 연관이 생긴다.</p>
+<p>교란의 크기는 회귀에서 빠진 변수의 치우침(omitted variable bias)으로 쓸 수 있다. 참 모형이 <span class="math notranslate nohighlight">\(Y = \beta_0 + \beta X + \gamma Z + e\)</span>일 때 <span class="math notranslate nohighlight">\(Z\)</span>를 빼고 <span class="math notranslate nohighlight">\(Y\)</span>를 <span class="math notranslate nohighlight">\(X\)</span>에 회귀하면 그 계수의 기댓값은 다음과 같다(Wooldridge, 2010).</p>
+<div class="math notranslate nohighlight">
+\[E(\tilde\beta) = \beta + \gamma \delta, \qquad \delta = \frac{\mathrm{Cov}(X, Z)}{\mathrm{Var}(X)}\]</div>
+<p><span class="math notranslate nohighlight">\(\delta\)</span>는 <span class="math notranslate nohighlight">\(Z\)</span>를 <span class="math notranslate nohighlight">\(X\)</span>에 회귀한 계수다. 우울(<span class="math notranslate nohighlight">\(Z\)</span>)이 통증을 높이고(<span class="math notranslate nohighlight">\(\gamma &gt; 0\)</span>) 활동량과 음의 관계에 있으면(<span class="math notranslate nohighlight">\(\delta &lt; 0\)</span>) 치우침 <span class="math notranslate nohighlight">\(\gamma\delta\)</span>는 음수이고, 활동량의 계수는 실제보다 더 음수로 나온다. 교란 변수를 회귀에 넣으면 이 치우침이 사라진다. 다만 넣을 수 있는 것은 관측한 변수뿐이다.</p>
+</section>
+<section id="causal-1-ii-2">
+<span id="id5"></span><h3>8.2.2 기준 방문의 횡단면 회귀<a class="headerlink" href="#causal-1-ii-2" title="Link to this heading">#</a></h3>
+<p>표 8-1은 기준 방문에서 통증을 PASE에 회귀한 계수를 통제 변수를 차례로 늘리며 제시한 것이다. 모형 A는 PASE만, 모형 B는 나이, 성별, BMI, KL 등급(두 무릎 가운데 높은 쪽)을 더했고, 모형 C는 우울(CES-D, 0~60, 10점 단위)과 동반질환 지수를 더했다. 행은 세 모형이고, 계수는 PASE 50점당 통증 점수의 차이다. 한 사람이 관측 하나이므로 표준오차는 이분산 강건 표준오차이고, 하한과 상한은 그 표준오차로 구한 95% 신뢰구간이다. 표 아래의 주에는 분석한 사람 수와 기준 방문의 PASE와 통증의 상관을 적었다.</p>
+<p><strong>표 8-1. 기준 방문의 통증과 PASE (50점당 통증 점수의 차이)</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>모형</p></th>
+<th class="head text-right"><p>계수</p></th>
+<th class="head text-right"><p>표준오차</p></th>
+<th class="head text-right"><p>하한</p></th>
+<th class="head text-right"><p>상한</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>A. PASE만</p></td>
+<td class="text-right"><p>-0.092</p></td>
+<td class="text-right"><p>0.036</p></td>
+<td class="text-right"><p>-0.162</p></td>
+<td class="text-right"><p>-0.022</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>B. + 나이, 성별, BMI, KL</p></td>
+<td class="text-right"><p>-0.068</p></td>
+<td class="text-right"><p>0.037</p></td>
+<td class="text-right"><p>-0.141</p></td>
+<td class="text-right"><p>0.004</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>C. + 우울, 동반질환</p></td>
+<td class="text-right"><p>-0.013</p></td>
+<td class="text-right"><p>0.035</p></td>
+<td class="text-right"><p>-0.082</p></td>
+<td class="text-right"><p>0.056</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>주: 사람 4,402명. 기준 방문의 PASE와 통증의 상관: -0.041</p>
+<p>표에서 PASE의 계수는 통제 변수를 늘릴수록 0 쪽으로 움직인다. 보정하지 않으면 PASE가 50점 많은 사람의 통증이 0.092점 낮고, 나이, 성별, BMI, KL 등급을 통제하면 0.068점, 우울과 동반질환까지 통제하면 0.013점 낮고 그 신뢰구간은 0을 넓게 포함한다. 모형 C에서 우울(CES-D 10점)의 계수는 1.18점으로, 같은 모형의 PASE 50점 계수보다 훨씬 크다. 모형 B에서 C로 가며 사라진 활동량의 계수는 대부분 위 식의 <span class="math notranslate nohighlight">\(\gamma\delta\)</span>, 즉 우울과 동반질환을 통한 교란이었다고 볼 수 있다. 기준 방문의 횡단면에서 활동량과 통증의 연관은 관측한 교란을 통제하는 것만으로 거의 남지 않는다.</p>
+<p>이 계수를 활동량의 효과로 해석하지 않는 이유는 두 가지다. 관측하지 않은 교란(직업, 다른 관절의 문제, 통증 민감도)은 여전히 남아 있다. 그리고 횡단면 회귀는 방향을 가리지 못한다. 통증이 활동량을 줄여도 같은 음의 계수가 나온다. 활동량과 통증이 모두 우울에 영향을 줄 수도 있으므로, 우울을 통제하는 것이 오히려 치우침을 만들 가능성도 있다. 무엇을 통제할지는 데이터가 아니라 변수들 사이의 인과 구조에 대한 판단으로 정한다(Hernán and Robins, 2020).</p>
+</section>
+</section>
+<section id="causal-1-iii">
+<span id="id6"></span><h2>8.3 사람 사이의 차이와 사람 안의 변화<a class="headerlink" href="#causal-1-iii" title="Link to this heading">#</a></h2>
+<section id="causal-1-iii-1">
+<span id="id7"></span><h3>8.3.1 분해<a class="headerlink" href="#causal-1-iii-1" title="Link to this heading">#</a></h3>
+<p>반복 측정이 있으면 관측되지 않은 사람의 특성을 통제하는 방법이 생긴다. 사람 <span class="math notranslate nohighlight">\(i\)</span>의 방문 <span class="math notranslate nohighlight">\(t\)</span>의 활동량 <span class="math notranslate nohighlight">\(x_{it}\)</span>를 그 사람의 평균 <span class="math notranslate nohighlight">\(\bar x_i\)</span>와 평균에서 벗어난 값 <span class="math notranslate nohighlight">\(x_{it} - \bar x_i\)</span>로 나눈다. 앞의 것은 사람 사이에서만 달라지고, 뒤의 것은 사람 안에서만 달라진다.</p>
+<div class="math notranslate nohighlight">
+\[y_{it} = \beta_0 + \beta_B \bar x_i + \beta_W (x_{it} - \bar x_i) + \beta_t t + w_i^\top \gamma + u_i + \varepsilon_{it}\]</div>
+<p><span class="math notranslate nohighlight">\(\beta_B\)</span>는 평소 활동량이 다른 사람 사이의 통증 차이이고, <span class="math notranslate nohighlight">\(\beta_W\)</span>는 같은 사람이 평소보다 활동적이었던 방문의 통증 차이다. <span class="math notranslate nohighlight">\(u_i\)</span>는 사람의 무작위 효과(random effects)다. 두 계수를 한 모형에서 따로 추정하는 이 방법을 Mundlak (1978)의 이름을 따 사람 평균을 넣는 모형, 또는 혼성 모형(hybrid model)이라 한다. 관측되지 않은 사람의 특성(통증 민감도, 성격, 직업)이 평소 활동량과 관련되면 그 영향은 <span class="math notranslate nohighlight">\(\beta_B\)</span>에만 들어가고 <span class="math notranslate nohighlight">\(\beta_W\)</span>에는 들어가지 않는다. 사람 안의 변화는 그 사람의 고정된 특성과 무관하게 달라지는 몫이기 때문이다.</p>
+</section>
+<section id="causal-1-iii-2">
+<span id="id8"></span><h3>8.3.2 고정효과<a class="headerlink" href="#causal-1-iii-2" title="Link to this heading">#</a></h3>
+<p><span class="math notranslate nohighlight">\(\beta_W\)</span>는 사람마다 절편을 따로 두는 고정효과(fixed effects) 모형으로도 같은 값을 얻는다. 사람 <span class="math notranslate nohighlight">\(i\)</span>의 모든 관측에서 그 사람의 평균을 빼면 사람마다 고정된 것이 모두 사라진다.</p>
+<div class="math notranslate nohighlight">
+\[y_{it} - \bar y_i = \beta_W (x_{it} - \bar x_i) + \beta_t (t - \bar t_i) + (\varepsilon_{it} - \bar\varepsilon_i)\]</div>
+<p>나이, 성별, KL 등급처럼 사람마다 하나인 변수도 함께 사라지므로 따로 넣을 수 없다. 고정효과 추정량은 관측되지 않은 고정된 교란을 모두 통제한다는 강점이 있고, 사람 사이의 정보를 모두 버린다는 대가가 있다(Allison, 2009). 활동량이 사람 사이에서는 크게 다르고 사람 안에서는 조금씩만 변하면, 고정효과 추정은 남은 작은 변동에만 기대므로 불확실성이 커진다.</p>
+</section>
+<section id="causal-1-iii-3">
+<span id="id9"></span><h3>8.3.3 추정<a class="headerlink" href="#causal-1-iii-3" title="Link to this heading">#</a></h3>
+<p>표 8-2는 같은 데이터에 네 가지 추정을 함께 제시한 것이다. 통합 최소제곱은 모든 관측을 하나로 놓고 회귀한 것으로 사람 사이와 사람 안이 섞인 계수다. 사람 사이는 사람마다 평균을 내어 사람 평균끼리 회귀한 것, 고정효과는 사람 평균을 뺀 값끼리 회귀한 것이다. 혼성 모형은 위의 식을 사람의 무작위 절편과 기울기를 둔 혼합모형(mixed model)으로 피팅한 것이고, 두 계수가 함께 나온다. 통합 최소제곱과 고정효과의 표준오차는 사람 단위로 군집 강건하게 구했다. 통제 변수는 연수와(고정효과가 아니면) 나이, 성별, BMI, KL 등급이다. 표의 행은 이 추정들이고 혼성 모형은 두 행을 차지한다. 계수는 PASE 50점당 통증 점수의 차이이고, 하한과 상한은 계수와 표준오차로 구한 95% 신뢰구간이다.</p>
+<p><strong>표 8-2. PASE 50점당 통증의 차이: 네 가지 추정</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>추정</p></th>
+<th class="head text-right"><p>계수</p></th>
+<th class="head text-right"><p>표준오차</p></th>
+<th class="head text-right"><p>하한</p></th>
+<th class="head text-right"><p>상한</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>통합 최소제곱</p></td>
+<td class="text-right"><p>-0.123</p></td>
+<td class="text-right"><p>0.023</p></td>
+<td class="text-right"><p>-0.167</p></td>
+<td class="text-right"><p>-0.078</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>사람 사이 (사람 평균끼리)</p></td>
+<td class="text-right"><p>-0.161</p></td>
+<td class="text-right"><p>0.041</p></td>
+<td class="text-right"><p>-0.240</p></td>
+<td class="text-right"><p>-0.081</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>고정효과 (사람 안)</p></td>
+<td class="text-right"><p>-0.044</p></td>
+<td class="text-right"><p>0.014</p></td>
+<td class="text-right"><p>-0.071</p></td>
+<td class="text-right"><p>-0.017</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>혼성 모형: 사람 사이</p></td>
+<td class="text-right"><p>-0.177</p></td>
+<td class="text-right"><p>0.036</p></td>
+<td class="text-right"><p>-0.248</p></td>
+<td class="text-right"><p>-0.106</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>혼성 모형: 사람 안</p></td>
+<td class="text-right"><p>-0.042</p></td>
+<td class="text-right"><p>0.013</p></td>
+<td class="text-right"><p>-0.067</p></td>
+<td class="text-right"><p>-0.017</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>표에서 사람 사이의 계수와 사람 안의 계수는 크기가 다르다. 혼성 모형에서 평소 활동량이 50점 많은 사람은 통증이 0.177점 낮고, 같은 사람이 평소보다 50점 더 활동적이었던 방문에는 통증이 0.042점 낮다. 고정효과 추정(-0.044)은 혼성 모형의 사람 안 계수와 거의 같다. 두 방법이 같은 변동을 사용하기 때문이다. 통합 최소제곱은 둘 사이에 있다. 사람 사이와 사람 안의 정보를 그 변동의 크기에 따라 섞은 값이기 때문이다. PASE 분산 가운데 사람 사이의 몫은 61%다.</p>
+<p>사람 사이의 계수가 사람 안의 계수보다 몇 배 큰 것은 두 가지로 해석할 수 있다. 하나는 사람 사이 비교에 관측되지 않은 교란이 남아 있다는 해석이다. 평소에 활동적인 사람은 건강, 성격, 생활 여건에서 통증이 적을 이유를 따로 갖고 있을 수 있고, 그 몫이 <span class="math notranslate nohighlight">\(\beta_B\)</span>에 들어간다. 다른 하나는 활동량의 효과가 오래 쌓여야 나타난다는 해석이다. 수년 동안 활동적이었던 것의 효과는 사람 사이에서 보이지만, 한 해의 변동은 그만큼의 효과를 내지 못한다. 두 해석은 이 데이터로 구분되지 않는다. 그리고 <a class="reference internal" href="#causal-1-v"><span class="std std-ref">8.5절</span></a>에서 보듯 측정오차는 사람 안의 계수를 더 많이 줄인다.</p>
+</section>
+</section>
+<section id="causal-1-iv">
+<span id="id10"></span><h2>8.4 시간의 순서<a class="headerlink" href="#causal-1-iv" title="Link to this heading">#</a></h2>
+<section id="causal-1-iv-1">
+<span id="id11"></span><h3>8.4.1 시차 모형<a class="headerlink" href="#causal-1-iv-1" title="Link to this heading">#</a></h3>
+<p>같은 방문에서 측정한 활동량과 통증은 방향을 가리지 못한다. 연속한 두 방문을 짝지어 앞 방문의 값으로 뒤 방문의 값을 설명하면 원인이 결과보다 먼저라는 조건 하나는 맞출 수 있다. 두 식을 함께 피팅한다.</p>
+<div class="math notranslate nohighlight">
+\[y_{i,t+1} = a_0 + a_1 y_{it} + a_2 x_{it} + w_i^\top a + e_{i,t+1}, \qquad x_{i,t+1} = c_0 + c_1 x_{it} + c_2 y_{it} + w_i^\top c + f_{i,t+1}\]</div>
+<p><span class="math notranslate nohighlight">\(a_2\)</span>는 앞 방문의 통증이 같을 때 활동량이 많았던 사람의 다음 방문 통증의 차이이고, <span class="math notranslate nohighlight">\(c_2\)</span>는 앞 방문의 활동량이 같을 때 통증이 높았던 사람의 다음 방문 활동량의 차이다. 두 계수를 교차 계수라 하고, 이런 짝을 교차 지연 모형(cross-lagged model)이라 부른다. 앞 방문의 결과 변수(<span class="math notranslate nohighlight">\(y_{it}\)</span>, <span class="math notranslate nohighlight">\(x_{it}\)</span>)를 넣는 것은 두 변수가 원래 상관되어 있다는 사실을 통제하기 위해서다. 단위가 다른 두 교차 계수를 비교할 때는 두 변수의 표준편차로 표준화한다.</p>
+<p>교차 지연 모형에는 알려진 한계가 있다. 사람마다 안정적인 수준의 차이(활동적인 사람, 잘 아픈 사람)를 따로 두지 않으면, 교차 계수에 사람 사이의 차이가 섞여 사람 안의 시간적 효과로 잘못 해석될 수 있다(Hamaker et al., 2015). 아래의 추정은 기준 특성을 통제하지만 사람마다의 고정된 수준은 따로 두지 않았다.</p>
+</section>
+<section id="causal-1-iv-2">
+<span id="id12"></span><h3>8.4.2 추정<a class="headerlink" href="#causal-1-iv-2" title="Link to this heading">#</a></h3>
+<p>간격이 2년 이내인 연속 방문의 짝을 사용한다(0과 12, 12와 24, 24와 36, 36과 48, 48과 72, 72와 96개월). 간격(연)과 기준 특성을 통제하고, 표준오차는 사람 단위로 군집 강건하게 구했다. 표 8-3의 위 두 행은 통증 식, 아래 두 행은 활동량 식의 계수다. 결과 열은 식의 결과 변수, 항 열은 앞 방문의 변수이고, 활동량 식의 결과는 50점 단위다. 하한과 상한은 군집 강건 표준오차로 구한 95% 신뢰구간이다.</p>
+<p><strong>표 8-3. 교차 지연 모형의 계수</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>결과</p></th>
+<th class="head text-left"><p>항</p></th>
+<th class="head text-right"><p>계수</p></th>
+<th class="head text-right"><p>표준오차</p></th>
+<th class="head text-right"><p>하한</p></th>
+<th class="head text-right"><p>상한</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>다음 방문의 통증</p></td>
+<td class="text-left"><p>앞 방문의 통증 (1점)</p></td>
+<td class="text-right"><p>0.629</p></td>
+<td class="text-right"><p>0.009</p></td>
+<td class="text-right"><p>0.611</p></td>
+<td class="text-right"><p>0.647</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>다음 방문의 통증</p></td>
+<td class="text-left"><p>앞 방문의 PASE (50점)</p></td>
+<td class="text-right"><p>-0.024</p></td>
+<td class="text-right"><p>0.012</p></td>
+<td class="text-right"><p>-0.047</p></td>
+<td class="text-right"><p>-0.001</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>다음 방문의 PASE (50점 단위)</p></td>
+<td class="text-left"><p>앞 방문의 PASE (50점)</p></td>
+<td class="text-right"><p>0.529</p></td>
+<td class="text-right"><p>0.009</p></td>
+<td class="text-right"><p>0.512</p></td>
+<td class="text-right"><p>0.546</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>다음 방문의 PASE (50점 단위)</p></td>
+<td class="text-left"><p>앞 방문의 통증 (1점)</p></td>
+<td class="text-right"><p>-0.013</p></td>
+<td class="text-right"><p>0.003</p></td>
+<td class="text-right"><p>-0.019</p></td>
+<td class="text-right"><p>-0.007</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>표에서 두 교차 계수는 모두 음수다. 앞 방문의 통증이 같을 때 PASE가 50점 많았던 사람은 다음 방문의 통증이 0.024점 낮고, 앞 방문의 PASE가 같을 때 통증이 1점 높았던 사람은 다음 방문의 PASE가 0.66점 낮다. 표준편차 단위로 바꾸면 통증에서 활동량으로 가는 계수(-0.028)가 활동량에서 통증으로 가는 계수(-0.011)보다 절대값으로 2.5배 크다. 추정에 사용한 방문 짝은 21,663개(사람 4,457명)다.</p>
+<p>두 방향 모두 작지만, 통증이 뒤의 활동량을 줄이는 쪽이 더 크고 더 분명하다. 횡단면에서 본 음의 연관의 일부는 아파서 덜 움직이는 역인과(reverse causation)에서 온 것일 수 있다. 활동량이 뒤의 통증을 줄이는 방향의 계수는 작고 신뢰구간의 끝이 0에 닿아 있다. 이 데이터로는 일상의 활동량이 늘면 통증이 줄어든다는 결론을 끌어낼 근거가 약하다.</p>
+</section>
+</section>
+<section id="causal-1-v">
+<span id="id13"></span><h2>8.5 측정오차<a class="headerlink" href="#causal-1-v" title="Link to this heading">#</a></h2>
+<section id="causal-1-v-1">
+<span id="id14"></span><h3>8.5.1 감쇠<a class="headerlink" href="#causal-1-v-1" title="Link to this heading">#</a></h3>
+<p>PASE는 지난 7일의 활동을 기억으로 답한 값이다. 그 주가 평소와 달랐을 수 있고, 기억과 응답 습관의 오차도 들어간다. 관측한 활동량 <span class="math notranslate nohighlight">\(x_{it}\)</span>가 참 활동량 <span class="math notranslate nohighlight">\(\xi_{it}\)</span>에 서로 독립인 오차 <span class="math notranslate nohighlight">\(\nu_{it}\)</span>가 더해진 것이라 하자. 오차가 있는 변수를 설명변수로 사용하면 그 계수는 다음과 같이 줄어든다(Fuller, 1987).</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{plim}\ \hat\beta = \lambda \beta, \qquad \lambda = \frac{\mathrm{Var}(\xi)}{\mathrm{Var}(\xi) + \mathrm{Var}(\nu)}\]</div>
+<p><span class="math notranslate nohighlight">\(\lambda\)</span>는 신뢰도로, 관측 변동 가운데 참 변동의 몫이다. 신뢰도가 0.5면 계수는 절반으로 줄어든다. 결과 변수의 측정오차는 계수를 치우치게 하지 않고 표준오차만 키운다.</p>
+</section>
+<section id="causal-1-v-2">
+<span id="id15"></span><h3>8.5.2 고정효과는 측정오차에 더 약하다<a class="headerlink" href="#causal-1-v-2" title="Link to this heading">#</a></h3>
+<p>사람 안의 추정에서는 이 감쇠(attenuation)가 더 심해진다(Griliches and Hausman, 1986). 사람 평균을 빼면 참 활동량의 사람 사이 변동은 모두 사라지지만, 방문마다 새로 생기는 측정오차는 거의 그대로 남는다. 그래서 사람 안의 변동에서 참 변동의 몫, 즉 사람 안 신뢰도 <span class="math notranslate nohighlight">\(\lambda_W\)</span>는 전체 신뢰도 <span class="math notranslate nohighlight">\(\lambda\)</span>보다 낮다. <a class="reference internal" href="#causal-1-iii"><span class="std std-ref">8.3절</span></a>에서 사람 안의 계수가 작았던 이유의 일부가 여기 있을 수 있다.</p>
+</section>
+<section id="causal-1-v-3">
+<span id="id16"></span><h3>8.5.3 민감도 분석<a class="headerlink" href="#causal-1-v-3" title="Link to this heading">#</a></h3>
+<p>PASE의 신뢰도를 이 데이터로 직접 추정할 수는 없다. 같은 주의 활동을 두 번 측정한 데이터가 없기 때문이다. 대신 신뢰도에 여러 값을 가정하고 계수가 어떻게 바뀌는지 본다. 표 8-4는 혼성 모형의 두 계수를 가정한 신뢰도로 나눈 값이다. 사람 사이의 계수에는 사람 평균의 신뢰도를, 사람 안의 계수에는 사람 안 신뢰도를 사용한다. 사람 평균은 여러 방문의 평균이어서 오차가 줄어들므로 사람 안 신뢰도보다 높게 가정했다. 행은 가정한 두 신뢰도의 조합이고, 뒤의 두 열이 보정한 사람 사이 계수와 사람 안 계수(PASE 50점당 통증 점수의 차이)다.</p>
+<p><strong>표 8-4. 측정오차를 보정한 PASE 50점당 통증의 차이 (가정한 신뢰도별)</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>사람 평균 신뢰도</p></th>
+<th class="head text-right"><p>사람 안 신뢰도</p></th>
+<th class="head text-right"><p>사람 사이 계수</p></th>
+<th class="head text-right"><p>사람 안 계수</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>1.0</p></td>
+<td class="text-right"><p>1.0</p></td>
+<td class="text-right"><p>-0.177</p></td>
+<td class="text-right"><p>-0.042</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>0.9</p></td>
+<td class="text-right"><p>0.6</p></td>
+<td class="text-right"><p>-0.197</p></td>
+<td class="text-right"><p>-0.070</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>0.8</p></td>
+<td class="text-right"><p>0.4</p></td>
+<td class="text-right"><p>-0.222</p></td>
+<td class="text-right"><p>-0.104</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>0.7</p></td>
+<td class="text-right"><p>0.2</p></td>
+<td class="text-right"><p>-0.253</p></td>
+<td class="text-right"><p>-0.209</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>표의 첫 행은 측정오차가 없다고 본 경우로 표 8-2의 혼성 모형 계수와 같다. 사람 안 신뢰도를 0.2로 낮게 잡아도 보정한 사람 안 계수는 -0.209점으로, PASE 50점당 통증 1점에 미치지 않는다. 20점 척도에서 이 크기는 작다. 측정오차가 연관을 작게 보이게 하는 것은 분명하지만, 그것만으로 일상의 활동량과 통증 사이에 큰 관계가 숨어 있다고 보기는 어렵다. 측정오차를 직접 다루려면 가속도계처럼 활동량을 객관적으로 측정한 데이터가 필요하다. OAI의 일부 대상자에게는 가속도계 데이터가 있으나 이 책은 사용하지 않았다.</p>
+</section>
+</section>
+<section id="causal-1-vi">
+<span id="id17"></span><h2>8.6 많이 움직이면 해로운가<a class="headerlink" href="#causal-1-vi" title="Link to this heading">#</a></h2>
+<p>활동량과 통증의 관계가 직선이 아닐 수 있다. 무릎에 부담이 큰 활동을 많이 하면 오히려 통증이 늘어날 수 있다는 우려가 있기 때문이다. <a class="reference internal" href="#causal-1-iv"><span class="std std-ref">8.4절</span></a>의 통증 식에서 PASE를 사분위 범주로 바꾸어 넣으면 이 우려를 점검할 수 있다. 표 8-5는 가장 낮은 사분위를 기준으로 한 다음 방문 통증의 차이다. 행은 둘째부터 넷째 사분위이고, 앞 방문의 통증과 방문 간격, 기준 특성을 통제했다. 하한과 상한은 군집 강건 표준오차로 구한 95% 신뢰구간이고, 표 아래의 주에 사분위 경계를 적었다.</p>
+<p><strong>표 8-5. 앞 방문의 PASE 사분위와 다음 방문 통증의 차이</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>항</p></th>
+<th class="head text-right"><p>계수</p></th>
+<th class="head text-right"><p>표준오차</p></th>
+<th class="head text-right"><p>하한</p></th>
+<th class="head text-right"><p>상한</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>PASE 사분위 2 (1 대비)</p></td>
+<td class="text-right"><p>-0.013</p></td>
+<td class="text-right"><p>0.048</p></td>
+<td class="text-right"><p>-0.108</p></td>
+<td class="text-right"><p>0.082</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>PASE 사분위 3 (1 대비)</p></td>
+<td class="text-right"><p>-0.063</p></td>
+<td class="text-right"><p>0.051</p></td>
+<td class="text-right"><p>-0.163</p></td>
+<td class="text-right"><p>0.037</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>PASE 사분위 4 (1 대비)</p></td>
+<td class="text-right"><p>-0.105</p></td>
+<td class="text-right"><p>0.054</p></td>
+<td class="text-right"><p>-0.210</p></td>
+<td class="text-right"><p>0.000</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>주: 사분위 경계(PASE) 0, 94, 146, 208, 580.</p>
+<p>표에서 PASE가 높은 사분위일수록 다음 방문의 통증 차이는 0에서 음의 쪽으로 움직인다. 가장 높은 사분위는 가장 낮은 사분위보다 다음 방문의 통증이 0.105점 낮다(95% 신뢰구간 -0.210~0.000). 많이 움직이는 사람에게서 통증이 늘어난다는 신호는 없다. 다만 PASE 총점은 걷기, 집안일, 일을 합친 값이어서, 무릎에 부담을 주는 특정 활동의 효과는 이 총점으로 가려낼 수 없다.</p>
+</section>
+<section id="causal-1-vii">
+<span id="id18"></span><h2>8.7 정리와 한계<a class="headerlink" href="#causal-1-vii" title="Link to this heading">#</a></h2>
+<p>이 장의 결과는 세 가지다. 첫째, 활동적인 사람은 덜 아프지만 그 연관은 작고, 기준 방문의 횡단면에서는 우울과 동반질환을 통제하면 거의 사라진다. 횡단면의 연관은 대부분 교란으로 볼 수 있다. 둘째, 같은 사람 안에서 활동량이 많았던 방문의 통증 차이는 사람 사이의 차이보다 훨씬 작다. 셋째, 시간의 순서를 맞추면 통증이 뒤의 활동량을 줄이는 방향이 활동량이 뒤의 통증을 줄이는 방향보다 크다. 많이 움직이는 것이 통증을 늘린다는 신호는 없다.</p>
+<p>재활의 관점에서 이 결과는 운동치료의 효과를 부정하지 않는다. 시험에서 확인된 것은 처방된 운동의 효과이고, 여기서 본 것은 스스로 고른 일상 활동량과 통증의 연관이다. 두 결과가 다른 것은 질문이 다르기 때문이다. 오히려 이 장의 결과는 통증이 사람을 덜 움직이게 한다는 쪽을 가리키므로, 통증을 줄이는 것이 활동을 유지하는 데 중요하다는 해석과 맞는다.</p>
+<p>한계는 넷이다. 첫째, 관찰 데이터다. 고정효과와 시차 모형(lagged model)은 일부 교란과 역인과를 통제할 뿐, 시간에 따라 변하는 교란(그해의 질병, 생활 사건)은 남는다. 둘째, 활동량은 자기 보고(self-report)이고 종류를 가리지 않는다. 셋째, 통증은 더 아픈 무릎의 값이고 바닥 효과(floor effect)가 있다. 넷째, 치환술 뒤의 방문을 뺐으므로 통증이 심해진 사람이 먼저 빠진다(<a class="reference internal" href="../data/data-and-measures.html#data-1-iv-4"><span class="std std-ref">1.4.4절</span></a>, <a class="reference internal" href="../longitudinal/pain-trajectories.html#longitudinal-1-iv"><span class="std std-ref">5.4절</span></a>).</p>
+</section>
+<section id="id19">
+<h2>참고문헌<a class="headerlink" href="#id19" title="Link to this heading">#</a></h2>
+<p>Allison, P. D. (2009). <em>Fixed Effects Regression Models</em>. Sage.</p>
+<p>Fransen, M., McConnell, S., Harmer, A. R., Van der Esch, M., Simic, M., and Bennell, K. L. (2015). “Exercise for osteoarthritis of the knee: A Cochrane systematic review.” <em>British Journal of Sports Medicine</em> 49(24), 1554–1557.</p>
+<p>Fuller, W. A. (1987). <em>Measurement Error Models</em>. Wiley.</p>
+<p>Griliches, Z., and Hausman, J. A. (1986). “Errors in variables in panel data.” <em>Journal of Econometrics</em> 31(1), 93–118.</p>
+<p>Hamaker, E. L., Kuiper, R. M., and Grasman, R. P. P. P. (2015). “A critique of the cross-lagged panel model.” <em>Psychological Methods</em> 20(1), 102–116.</p>
+<p>Hernán, M. A., and Robins, J. M. (2020). <em>Causal Inference: What If</em>. Chapman and Hall/CRC.</p>
+<p>Mundlak, Y. (1978). “On the pooling of time series and cross section data.” <em>Econometrica</em> 46(1), 69–85.</p>
+<p>Washburn, R. A., Smith, K. W., Jette, A. M., and Janney, C. A. (1993). “The Physical Activity Scale for the Elderly (PASE): Development and evaluation.” <em>Journal of Clinical Epidemiology</em> 46(2), 153–162.</p>
+<p>Wooldridge, J. M. (2010). <em>Econometric Analysis of Cross Section and Panel Data</em> (2nd ed.). MIT Press.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./causal"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">이전</p>
+        <p class="prev-next-title">인과 추론</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="propensity-score.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">다음</p>
+        <p class="prev-next-title">9장. 성향점수 — 근력운동을 시작하면 통증이 달라지는가</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 내용
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#causal-1-i">8.1 세 가지 질문</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#causal-1-ii">8.2 교란과 통제</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#causal-1-ii-1">8.2.1 교란</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#causal-1-ii-2">8.2.2 기준 방문의 횡단면 회귀</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#causal-1-iii">8.3 사람 사이의 차이와 사람 안의 변화</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#causal-1-iii-1">8.3.1 분해</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#causal-1-iii-2">8.3.2 고정효과</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#causal-1-iii-3">8.3.3 추정</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#causal-1-iv">8.4 시간의 순서</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#causal-1-iv-1">8.4.1 시차 모형</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#causal-1-iv-2">8.4.2 추정</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#causal-1-v">8.5 측정오차</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#causal-1-v-1">8.5.1 감쇠</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#causal-1-v-2">8.5.2 고정효과는 측정오차에 더 약하다</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#causal-1-v-3">8.5.3 민감도 분석</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#causal-1-vi">8.6 많이 움직이면 해로운가</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#causal-1-vii">8.7 정리와 한계</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">참고문헌</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>© 2026 최필선 · 본문과 그림 <a href='https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko'>CC BY-NC-ND 4.0</a> · 코드 MIT · <a href='https://github.com/pilsunchoi/rehab-data-analysis/blob/main/NOTICE.md'>라이선스 안내</a></p>
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
